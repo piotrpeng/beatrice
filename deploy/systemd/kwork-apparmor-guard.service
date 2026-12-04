@@ -1,0 +1,14 @@
+[Unit]
+Description=Kwork AppArmor guard for bwrap sandbox
+DefaultDependencies=no
+Before=docker.service containerd.service
+After=apparmor.service systemd-modules-load.service
+ConditionPathExists=/etc/apparmor.d/bwrap-userns-restrict
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/kwork-apparmor-guard
+
+[Install]
+WantedBy=multi-user.target docker.service

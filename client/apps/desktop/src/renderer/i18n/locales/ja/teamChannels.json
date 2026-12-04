@@ -1,0 +1,69 @@
+{
+  "platform": {
+    "dingtalk": "DingTalk",
+    "weaver": "Weaver E10"
+  },
+  "state": {
+    "connected": "接続済み",
+    "connecting": "接続中",
+    "error": "接続エラー",
+    "disconnected": "切断済み"
+  },
+  "field": {
+    "app_key": "AppKey（Client ID）",
+    "app_secret": "AppSecret（Client Secret）",
+    "robot_token": "ロボットトークン",
+    "callback_secret": "コールバックシークレット"
+  },
+  "connectHint": {
+    "dingtalk": "DingTalk オープンプラットフォームで社内アプリと Stream モードのロボットを作成し、認証情報を入力してください。",
+    "weaver": "E10 管理画面の「ロボット設定」で組織ロボットを作成し、トークンとカスタムコールバックのシークレットを入力してください。"
+  },
+  "callbackUrl": "E10 ロボットの「カスタムコールバック」にこのアドレスを入力してください：",
+  "connectTitle": "{{platform}} に接続",
+  "connect": "接続",
+  "cancel": "キャンセル",
+  "disconnect": "切断",
+  "disconnectTitle": "{{platform}} のロボットを切断しますか？",
+  "disconnectDesc": "切断するとロボットはメッセージを受け取らなくなります。既存のチャットとタスクは残ります。",
+  "disconnectFailed": "切断できませんでした",
+  "connectFailed": "接続できませんでした",
+  "fieldRequired": "入力してください",
+  "appInUse": "この認証情報は別のデジタル社員が使用中です",
+  "alreadyConnected": "このデジタル社員はすでにこのプラットフォームに接続しています。先に切断してください。",
+  "credentialsInvalid": "DingTalk がこの AppKey / AppSecret を受け付けませんでした。確認してからもう一度接続してください。",
+  "minLength": "{{count}} 文字以上",
+  "notConnected": "未接続",
+  "connectedAt": "{{date}} に接続",
+  "weaverGroups": "グループ：{{groups}}",
+  "employeeIntro": "メンバーは直接メッセージしたり、グループで @ したり、/issue でタスクを作成できます。プラットフォームごとにロボットを 1 つ接続します。",
+  "settingsIntro": "新しいロボットはデジタル社員の詳細「機能 → 連携」から接続します。",
+  "connectedEmployees": "接続済みのデジタル社員",
+  "noneConnected": "{{platform}} に接続しているデジタル社員はまだいません",
+  "dingtalk": {
+    "botConnected": "接続済みボット：",
+    "botIdentityUnavailable": "識別情報を取得できません",
+    "identityLabel": "連携済みの Staff ID：{{identity}}",
+    "permissionPrefix": "DingTalk オープンプラットフォームで、このボットのアプリに",
+    "permissionSuffix": "権限を付与し、このボットが追加されている DingTalk グループでもう一度 @メンションしてください。",
+    "groupsTitle": "最近のグループ",
+    "groupsDescription": "チームスペースのメンバーが DingTalk アカウントを連携し、グループでこのボットを @メンションすると表示されます。通常は直近 90 日間に利用されたグループだけを表示します。",
+    "groupsLoading": "グループを読み込み中…",
+    "groupsEmpty": "ボットが参加しているグループでメンションすると、そのグループがここに表示されます。",
+    "groupsNoRecent": "直近 90 日間に利用されたグループはありません。",
+    "groupsInactive": "長期間未使用（{{count}}）",
+    "groupsLoadMore": "さらに読み込む",
+    "groupsError": "DingTalk グループを読み込めませんでした。",
+    "groupsRetry": "再試行",
+    "groupUntitled": "名称未設定の DingTalk グループ",
+    "conversationIdLabel": "DingTalk グループ会話 ID",
+    "groupLastActive": "最終アクティブ {{time}}",
+    "groupMentions": "{{count}} 件のメンション",
+    "groupForget": "一覧から削除",
+    "groupForgetTitle": "このグループを一覧から削除しますか？",
+    "groupForgetDesc": "{{appName}} の一覧からのみ削除します。会話やメッセージは残り、ボットが再度 @メンションされると一覧に戻ります。",
+    "groupForgetConfirm": "一覧から削除",
+    "groupForgetSuccess": "グループを一覧から削除しました",
+    "groupForgetFailed": "グループを一覧から削除できませんでした"
+  }
+}

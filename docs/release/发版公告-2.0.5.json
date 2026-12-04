@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "contentByLocale": {
+    "zh-CN": {
+      "intro": "本次更新修复 Windows 客户端升级后无法进入主界面的问题。请用原服务器和账号登录。",
+      "topics": [
+        {
+          "id": "packaged-worker",
+          "category": "fix",
+          "title": "修复 2.0.4 迁移线程因缺少依赖而无法启动的问题"
+        },
+        {
+          "id": "legacy-owner",
+          "category": "fix",
+          "title": "客户端自动核对旧会话归属，归属不明的资料保留在旧库，升级过程无需选择单账号或多账号"
+        }
+      ]
+    },
+    "en": {
+      "intro": "This update fixes a migration error that prevented the Windows client from opening after an upgrade. Sign in with the original server and account.",
+      "topics": [
+        {
+          "id": "packaged-worker",
+          "category": "fix",
+          "title": "Fix the missing dependency that prevented the 2.0.4 migration worker from starting"
+        },
+        {
+          "id": "legacy-owner",
+          "category": "fix",
+          "title": "Automatically verify old conversations and keep unverified data in the old database, without asking users to classify the profile"
+        }
+      ]
+    }
+  }
+}

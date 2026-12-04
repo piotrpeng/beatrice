@@ -1,0 +1,27 @@
+# Docker build context is the repo root (see docker-compose.yml `context: ../..`).
+# Keep it to what the Dockerfiles actually COPY: server/**, deploy/docker/**, and
+# client/ workspace manifests + the packages the node bundles are built from.
+# Everything below is either never referenced by a COPY or is regenerated inside the image.
+.git
+.gitattributes
+.cindy-worktrees
+.task-worktrees
+.cindy-upstream
+**/node_modules
+**/.vite
+**/dist/**/*.map
+data
+交付物
+docs
+scripts
+deploy/docker/*.log
+client/apps/**
+!client/apps/desktop/package.json
+client/packages/*/dist
+.kwork-worktrees
+client/android
+client/ios
+client/docs
+client/scripts
+client/tools
+client/node_modules

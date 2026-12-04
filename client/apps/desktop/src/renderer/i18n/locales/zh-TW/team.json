@@ -1,0 +1,170 @@
+{
+  "switcher": {
+    "pinSpace": "固定{{name}}",
+    "unpinSpace": "取消固定{{name}}",
+    "label": "切換模式",
+    "solo": "個人",
+    "team": "團隊",
+    "spaces": "團隊空間",
+    "createSpace": "新建團隊空間",
+    "unreadInSpace": "{{name}} {{count}} 則未讀"
+  },
+  "nav": {
+    "ariaLabel": "團隊導覽",
+    "inbox": "收件匣",
+    "myIssues": "我的任務",
+    "chat": "對話",
+    "goals": "目標",
+    "issues": "任務",
+    "projects": "專案",
+    "autopilots": "自動化",
+    "employees": "數位員工",
+    "squads": "小隊",
+    "skills": "Skill",
+    "usage": "用量",
+    "settings": "設定",
+    "unpin": "取消置頂",
+    "unread": "未讀",
+    "showMorePins": "再顯示 {{count}} 項…",
+    "showFewerPins": "收起",
+    "groups": {
+      "work": "工作",
+      "aiTeam": "AI 團隊",
+      "pinned": "置頂"
+    }
+  },
+  "settings": {
+    "general": "空間資訊",
+    "members": "成員",
+    "templates": "團隊模板",
+    "labels": "標籤",
+    "properties": "屬性",
+    "workflows": "狀態與工作流程",
+    "quick-actions": "快捷操作",
+    "wakeups": "喚醒",
+    "notifications": "通知",
+    "code": "程式碼",
+    "mcp": "MCP 伺服器",
+    "groups": {
+      "workspace": "團隊空間",
+      "issues": "任務與工作流程",
+      "personal": "個人",
+      "connections": "連線"
+    },
+    "resizeAside": "拖曳調整右欄寬度，按兩下還原",
+    "preferences": "偏好設定",
+    "search": "搜尋設置",
+    "searchClear": "清除搜尋",
+    "searchEmpty": "沒有符合的設置",
+    "searchResults": "{{count}} 個結果",
+    "adminOnly": "只有所有者和管理員可以修改",
+    "readOnly": {
+      "title": "你只能檢視此頁",
+      "description": "只有所有者和管理員可以修改這些設置。",
+      "contact": "只有所有者和管理員可以修改這些設置。如需修改，請聯絡 {{names}}。",
+      "separator": "、"
+    },
+    "scope": {
+      "account": "帳號",
+      "device": "僅這台電腦",
+      "space": "團隊空間「{{name}}」"
+    },
+    "saveState": {
+      "saving": "儲存中…",
+      "saved": "已儲存",
+      "error": "儲存失敗"
+    },
+    "run": {
+      "title": "執行"
+    },
+    "channels": "訊息管道"
+  },
+  "search": {
+    "trigger": "搜尋",
+    "placeholder": "搜尋，或輸入要做的事…",
+    "empty": "沒有找到結果",
+    "failed": "搜尋失敗，請稍後再試",
+    "groups": {
+      "views": "檢視",
+      "new": "新建",
+      "pages": "頁面",
+      "commands": "命令",
+      "members": "成員",
+      "spaces": "團隊空間",
+      "projects": "專案",
+      "issues": "任務",
+      "cancelled": "已取消",
+      "recent": "最近",
+      "employees": "數位員工",
+      "squads": "小隊",
+      "autopilots": "自動化"
+    },
+    "builtinViews": {
+      "all_issues": "全部任務",
+      "my_work": "我的工作",
+      "working": "執行中",
+      "subscribed": "已訂閱",
+      "snoozed": "已延後"
+    },
+    "commands": {
+      "newIssue": "新增任務",
+      "newProject": "新增專案",
+      "copyIdentifier": "複製編號（{{identifier}}）",
+      "foldAllComments": "收起全部評論",
+      "unfoldAllComments": "展開全部評論",
+      "light": "切換到淺色主題",
+      "dark": "切換到深色主題",
+      "system": "跟隨系統主題",
+      "currentTheme": "目前主題",
+      "copyLink": "複製任務連結",
+      "chat": "和數位員工對話",
+      "askEmployee": "和數位員工私聊這個任務"
+    },
+    "copied": "已複製 {{identifier}}",
+    "linkCopied": "已複製任務連結，貼到評論或描述裡會變成任務卡片",
+    "typeToFindIssue": "輸入關鍵字查找任務",
+    "typeToFindPeople": "輸入關鍵字查找成員和數位員工",
+    "types": {
+      "issue": "任務",
+      "project": "專案",
+      "employee": "數位員工",
+      "autopilot": "自動化"
+    },
+    "footer": {
+      "navigate": "選擇",
+      "select": "執行",
+      "openInWindow": "在新視窗開啟",
+      "commands": "命令",
+      "issues": "任務",
+      "people": "人和數位員工"
+    }
+  },
+  "list": {
+    "filter": "篩選",
+    "filterCount_other": "{{count}} 項篩選",
+    "clearFilters": "清除篩選",
+    "display": "顯示",
+    "sortBy": "排序",
+    "direction": "排序方向",
+    "asc": "升冪",
+    "desc": "降冪",
+    "columns": "欄",
+    "selected_other": "已選 {{count}} 項",
+    "clearSelection": "取消選擇",
+    "selectAll": "全選",
+    "select": "選取 {{name}}",
+    "resultCount": "{{shown}} / {{total}}",
+    "resultTitle": "目前結果 / 全部",
+    "view": "檢視",
+    "viewTable": "表格",
+    "viewCards": "卡片",
+    "clearSearch": "清除搜尋",
+    "clearFiltersAndSearch": "清除篩選和搜尋"
+  },
+  "state": {
+    "loading": "載入中",
+    "loadFailed": "載入失敗",
+    "retry": "重試",
+    "error": "載入失敗"
+  }
+}

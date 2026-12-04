@@ -1,0 +1,187 @@
+{
+  "readAll": "すべての会話を既読にする",
+  "readAllFailed": "会話を既読にできませんでした",
+  "untitled": "新しい会話",
+  "list": {
+    "title": "会話",
+    "new": "新しい会話",
+    "pinned": "ピン留め済み",
+    "unread": "未読",
+    "menu": "{{title}} のその他の操作",
+    "archived": "アーカイブ済み",
+    "pinnedGroup": "ピン留め",
+    "recent": "最近",
+    "empty": "まだチャットはありません",
+    "typing": "返信中…",
+    "you": "あなた：",
+    "noMessages": "メッセージはまだありません",
+    "failed": "返信に失敗しました",
+    "noEmployees": "このスペースにはまだデジタル社員がいません",
+    "createEmployee": "デジタル社員を作成",
+    "back": "会話一覧に戻る",
+    "needEmployee": "先にデジタル社員を作成してください",
+    "issueChat": "タスクについてのチャット",
+    "quickBar": "よく使うデジタル社員",
+    "addPinned": "よく使うデジタル社員を追加",
+    "unpinEmployee": "よく使うから外す",
+    "stopAria": "現在の実行を停止",
+    "stop": "停止",
+    "stopTitle": "この実行を停止しますか？",
+    "stopKeep": "実行を続ける",
+    "stopConfirm": "実行を停止",
+    "deleteTitle": "チャットを削除",
+    "deleteCancel": "キャンセル",
+    "deleting": "削除中…",
+    "awaiting": "あなたの対応待ち"
+  },
+  "menu": {
+    "rename": "名前を変更",
+    "pin": "ピン留め",
+    "unpin": "ピン留めを解除",
+    "archive": "アーカイブ",
+    "unarchive": "アーカイブを解除",
+    "delete": "削除"
+  },
+  "delete": {
+    "title": "この会話を削除しますか？",
+    "description": "「{{title}}」とそのすべてのメッセージが完全に削除され、未完了の実行も停止します。この操作は元に戻せません。",
+    "confirm": "削除"
+  },
+  "failure": {
+    "generic": "このターンは失敗しました",
+    "dismiss": "無視"
+  },
+  "message": {
+    "stopped": "停止しました。"
+  },
+  "status": {
+    "label": "実行ステータス"
+  },
+  "steps": {
+    "loading": "ステップを読み込み中…",
+    "none": "このターンには中間ステップがありません",
+    "details": "詳細を表示",
+    "failed": "ステップを読み込めませんでした",
+    "retry": "再試行"
+  },
+  "stage": {
+    "retrying": "再試行中",
+    "queued": "キュー待ち",
+    "nodeBusy": "ノード混雑、待機中",
+    "employeeBusy": "デジタル従業員の同時実行枠が空くまで待機中",
+    "waiting": "作業ディレクトリを待機中",
+    "starting": "起動中"
+  },
+  "window": {
+    "employeeSettings": "デジタル社員の設定",
+    "newChat": "新しい会話",
+    "menu": "会話の操作",
+    "messages": "メッセージ",
+    "notFound": "この会話は存在しないか、あなたのものではありません。",
+    "noEmployees": "会話を始めるには、まずデジタル社員を作成してください。",
+    "loadingOlder": "以前のメッセージを読み込み中…",
+    "renameHint": "クリックして名前を変更"
+  },
+  "project": {
+    "label": "プロジェクトコンテキスト",
+    "none": "プロジェクトなし"
+  },
+  "starters": {
+    "title": "会話スターター",
+    "capabilities": {
+      "label": "どんなことを手伝えますか？",
+      "prompt": "あなたが最も得意なサポートは何ですか？簡潔に教えてください。"
+    },
+    "firstTask": {
+      "label": "最初のタスクを提案",
+      "prompt": "あなたに割り当てられる有用なタスクを 3 つ提案してください。"
+    },
+    "recommend": {
+      "label": "操作を提案",
+      "prompt": "あなたが知っている私のチームスペースの情報を確認し、最初にやるべき有用な操作を提案してください。"
+    },
+    "customize": "会話スターターをカスタマイズ"
+  },
+  "blocked": {
+    "archived": "この会話はアーカイブ済みで読み取り専用です。続けて送信するにはアーカイブを解除してください。",
+    "employeeArchived": "{{name}} はアーカイブ済みのため、メッセージを受け取れません。",
+    "noAccess": "{{name}} を利用する権限がありません。",
+    "noEmployee": "このデジタル社員は利用できません。"
+  },
+  "queue": {
+    "title": "キュー内のメッセージ",
+    "clear": "すべてクリア",
+    "edit": "編集（入力欄に戻す）",
+    "remove": "削除",
+    "steer": "割り込み指示",
+    "steerHint": "現在のターンを中断して、このメッセージを先に処理します",
+    "steerWaiting": "現在の返信が始まると割り込み指示が使えます",
+    "steerFailed": "割り込み指示を利用できません。キューを更新しています。"
+  },
+  "slash": {
+    "label": "スキルを選択",
+    "group": "スキル"
+  },
+  "wakeups": {
+    "heading": "フォローアップ（{{count}} 件進行中）",
+    "cancel": "フォローアップを取り消す",
+    "retry": "報告を再試行",
+    "active": "待機中",
+    "fired": "実行済み",
+    "expired": "期限に到達",
+    "cancelled": "取り消し済み",
+    "failed": "開始できませんでした",
+    "reportFailed": "報告失敗",
+    "reportPending": "報告は実行待ち"
+  },
+  "input": {
+    "sendCurrentRun": "実行中のターンに送信",
+    "sendAfterRun": "現在のターンが終了してから送信",
+    "label": "メッセージ",
+    "placeholder": "{{name}} にメッセージ…",
+    "disabled": "現在は送信できません",
+    "stop": "停止",
+    "send": "送信",
+    "add": "追加",
+    "attach": "添付ファイル",
+    "uploading": "アップロード中…",
+    "removeProject": "プロジェクトコンテキストを削除",
+    "removeAttachment": "{{name}} を削除",
+    "switchEmployee": "デジタル社員を切り替え",
+    "removeIssueRef": "タスク参照を削除",
+    "sendWaitUpload": "添付ファイルのアップロードが終わるまで送信できません",
+    "regeneratePrediction": "別の候補",
+    "regeneratePredictionFailed": "新しい候補を取得できませんでした。しばらくしてからもう一度お試しください。"
+  },
+  "dock": {
+    "title": "個別チャット",
+    "new": "新しいチャット",
+    "expand": "チャットページで開く",
+    "close": "閉じる",
+    "minimize": "最小化",
+    "resize": "ドラッグして幅を調整",
+    "history": "チャット履歴",
+    "newReply": "新しい返信",
+    "othersRunning": "ほかに {{count}} 件のチャットが返信中",
+    "othersRunningShort": "{{count}} 件返信中",
+    "othersUnread": "ほかに {{count}} 件のチャットに新しい返信"
+  },
+  "floating": {
+    "quickEmployee": "クイック会話のデジタル社員",
+    "autoEmployee": "自動選択",
+    "title": "チャット",
+    "default": "チャットを開く",
+    "unread": "未読 {{count}} 件、チャットを開く",
+    "running": "社員が返信中です。チャットを開く",
+    "expand": "展開",
+    "restore": "復元",
+    "setting": "フローティングチャットを表示",
+    "settingTitle": "チャット"
+  },
+  "kwork": {
+    "title": "チームアシスタント {{appName}} を有効にする",
+    "hint": "目標を伝えると、タスクに分けて適切な担当に割り当てます。",
+    "engine": "{{appName}} のエンジン",
+    "enable": "有効にする"
+  }
+}

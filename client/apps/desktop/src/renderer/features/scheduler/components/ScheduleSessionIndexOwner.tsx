@@ -1,0 +1,16 @@
+// Modified by the Kwork project.
+import { useMatch } from 'react-router-dom';
+import { useAutomationScheduleSessionIndex } from '@/features/cc-agent/hooks/useAutomationScheduleSessionIndex';
+
+/** 每个任务窗口只持有一份索引；副窗口折叠侧栏时仍提供失败历史和已读状态。 */
+export function ScheduleSessionIndexOwner() {
+  const match = useMatch('/cc-agent/:sessionId');
+  const orcaMatch = useMatch('/cc-agent/orca/:sessionId');
+  const filesMatch = useMatch('/cc-agent/files/:sessionId');
+  // files 路由下用户注视的也是该会话（ExpandedView 的 viewedSessionId 同一口径），
+  // 可见成功同样不该给它点 done 角标。
+  useAutomationScheduleSessionIndex(
+    orcaMatch?.params.sessionId ?? match?.params.sessionId ?? filesMatch?.params.sessionId,
+  );
+  return null;
+}

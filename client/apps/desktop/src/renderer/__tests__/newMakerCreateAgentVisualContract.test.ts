@@ -1,0 +1,396 @@
+// Modified by the Kwork project.
+import { colorRegistry } from '../themes/color-registry';
+import '../themes/colors';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+import { describe, expect, it } from 'vitest';
+
+const source = readFileSync(resolve(__dirname, '..', 'features', 'cc-agent', 'NewMakerDraftRoute.tsx'), 'utf8');
+const brandLockupSource = readFileSync(resolve(__dirname, '..', 'components', 'branding', 'ThemeBrandLockup.tsx'), 'utf8');
+const chatInputSource = readFileSync(resolve(__dirname, '..', 'components', 'new-chat', 'ChatInput.tsx'), 'utf8');
+const sendButtonSource = readFileSync(resolve(__dirname, '..', 'components', 'new-chat', 'SendButton.tsx'), 'utf8');
+const vendorSwitcherSource = readFileSync(resolve(__dirname, '..', 'components', 'new-chat', 'VendorSegmentedSwitcher.tsx'), 'utf8');
+const agentSelectSource = readFileSync(resolve(__dirname, '..', 'components', 'new-chat', 'AgentSelect.tsx'), 'utf8');
+const permissionSelectorSource = readFileSync(resolve(__dirname, '..', 'components', 'new-chat', 'PermissionSelector.tsx'), 'utf8');
+const modelSelectorSource = readFileSync(resolve(__dirname, '..', 'components', 'new-chat', 'ModelSelector.tsx'), 'utf8');
+const worktreeChipsRowSource = readFileSync(resolve(__dirname, '..', 'components', 'new-chat', 'WorktreeChipsRow.tsx'), 'utf8');
+const userInfoSectionSource = readFileSync(resolve(__dirname, '..', 'components', 'sidebar', 'UserInfoSection.tsx'), 'utf8');
+const sidebarTopNavSource = readFileSync(resolve(__dirname, '..', 'components', 'sidebar', 'SidebarTopNav.tsx'), 'utf8');
+const vendorIconSource = readFileSync(resolve(__dirname, '..', 'components', 'sidebar', 'VendorIcon.tsx'), 'utf8');
+const extraDirsButtonSource = readFileSync(resolve(__dirname, '..', 'components', 'new-chat', 'ExtraDirsButton.tsx'), 'utf8');
+const colorsSource = readFileSync(resolve(__dirname, '..', 'themes', 'colors.ts'), 'utf8');
+const globalsSource = readFileSync(resolve(__dirname, '..', 'styles', 'globals.css'), 'utf8');
+
+describe('NewMakerDraftRoute CREATE AGENT visual contract', () => {
+  it('keeps the approved CREATE AGENT shell while preserving the functional composer', () => {
+    expect(source).toContain('data-testid="create-agent-shell"');
+    expect(source).toContain('data-testid="create-agent-main"');
+    expect(source).toContain('data-testid="create-agent-mode-pill"');
+    expect(source).not.toContain('data-testid="create-agent-brand-header"');
+    expect(source).toContain('<ChatInput');
+    // 本仓不采用上游「统一面板启用时撤掉工具条引擎下拉」的形态:草稿页的换引擎入口
+    // 固定是 AgentSelect,不随统一面板去留(已入库验收用例 D-13 依赖「选择引擎」按钮与按
+    // 引擎过滤的模型列表)。
+    expect(source).not.toContain('<VendorSegmentedSwitcher');
+    expect(source).not.toContain('unifiedModelPanelActive ? undefined : (');
+    expect(source).toMatch(/middleToolbarSlot=\{\s*\n\s*<AgentSelect/);
+    expect(source).toMatch(/compactMiddleToolbarSlot=\{\s*\n\s*<AgentSelect/);
+    expect(source).not.toContain('<HomeUsageDashboard');
+    expect(source).not.toContain('newChat.createAgent.more');
+    expect(source).not.toContain('data-testid="create-agent-sidebar"');
+    expect(source).not.toContain('<aside');
+    expect(source).not.toContain('createAgentSidebarNav');
+    expect(source).not.toContain('createAgentSidebarProjects');
+    // 2026-07-19 用户裁决:488cb33 对齐 Figma 时误删 branch/worktree 高级入口
+    // (功能回归,wt* 状态与 send 管线一直健在)。恢复为 advancedOnly 变体挂在
+    // mode pill 右侧;2026-07-28 用户裁决把 worktree 开关从齿轮 popover 提为
+    // 一级勾选 chip(齿轮删除),仍不回退到旧 folder chip 布局。
+    expect(source).toContain('variant="advancedOnly"');
+    expect(source).toMatch(/<WorktreeChipsRow[\s\S]*?variant="advancedOnly"/);
+    expect(source).not.toContain('h-2.5 w-2.5 rounded-full');
+    expect(source).not.toContain('surface-translucent-sidebar');
+    expect(source).not.toContain('agent-island-annie');
+    expect(source).not.toContain('<ThemeBrandLockup');
+    expect(brandLockupSource).toContain('head-image-dark.png');
+  });
+
+  it('centers the CREATE AGENT content group without reintroducing route chrome', () => {
+    expect(source).toContain('items-center justify-start');
+    const shellBlock = source.slice(
+      source.indexOf('data-testid="create-agent-shell"'),
+      source.indexOf('data-testid="create-agent-main"'),
+    );
+    expect(shellBlock).toContain('overflow-x-hidden overflow-y-auto');
+    expect(shellBlock).not.toContain('overflow-hidden');
+    // 用户改稿 2026-07-21:摘掉 268px 封顶(Figma 定稿画框高度的遗留),大窗口下顶距随 28vh
+    // 等比增长,内容组不再"偏高";96px 下限保留,小窗口行为不变。比例为可调参数。
+    // 用户改稿 2026-07-21 二连:①摘 268px 封顶(顶距随 28vh 等比);②叠加 --content-header-h
+    // 占位补偿——内容组距窗口顶恒为 max(96px,28vh)+46px(="有顶栏时"位置),顶栏显隐零跳动。
+    // 比例调参:25.5%→28%(用户实机拍板 2026-07-21)。
+    expect(source).toContain('pt-[calc(max(96px,28vh)_+_46px_-_var(--content-header-h,46px))]');
+    expect(source).not.toContain('pt-[clamp(96px,25.5vh,268px)]');
+    // 内容列宽度从死锁 800px 改为跟随 useProportionalWidth 的 inputWidth(与进行中
+    // 对话页同源,封顶 914+20=934px):大屏留出左右呼吸空间、发送后同一 ChatInput 无宽度跳变。
+    expect(source).toContain('relative flex w-full flex-col items-start');
+    expect(source).toContain('style={{ maxWidth: inputWidth || 800 }}');
+    expect(source).not.toContain('max-w-[800px]');
+    expect(source).toContain('data-testid="create-agent-composer-tray"');
+    expect(source).toContain('justify-start');
+    expect(source).toMatch(
+      /<HomeSuggestionList[\s\S]*?narrow=\{isDraftNarrow\}[\s\S]*?onSelect=\{handleHomeSuggestion\}/,
+    );
+    expect(source).not.toMatch(/data-testid="create-agent-quick-starts"/);
+  });
+
+  it('preserves New Maker behavior-critical props on ChatInput', () => {
+    const chatInputIndex = source.indexOf('<ChatInput');
+    expect(chatInputIndex).toBeGreaterThan(-1);
+    const chatInputBlock = source.slice(chatInputIndex, source.indexOf('<NewGoalDialog', chatInputIndex));
+
+    for (const invariant of [
+      'onSend={handleSend}',
+      'externalDragOver={pageDragOver}',
+      'sessionId={undefined}',
+      'initialWorkingDir={effectiveWorkingDir}',
+      'remoteHostId={effectiveRemoteHostId ?? null}',
+      'deviceLinkDeviceId={effectiveDeviceLinkDeviceId}',
+      'modelMemoryOverride={deviceLinkDraftMemory}',
+      'initialModel={draftInitialModel}',
+      'initialEffort={draftInitialEffort}',
+      'initialPermissionMode={chatInitialPermissionMode}',
+      'initialProviderId={chatInitialProviderId}',
+      'planModeEnabled={effectivePlanMode}',
+      'fastMode={effectiveFastMode}',
+      'onWorkingDirChange={handleWorkingDirChange}',
+      'onModelDidChange={handleModelDidChange}',
+      'onEffortDidChange={handleEffortDidChange}',
+      'onPermissionModeDidChange={handlePermissionModeDidChange}',
+      'onProviderDidChange={handleProviderDidChange}',
+      'vendorKey={normalizeDbAgentKind(draft.vendor)}',
+      // #807 第二十二轮:仍然由调用方显式持有(ChatInput 不 fallback 内部一份),但远程草稿下
+      // 包了一层闸门 —— 拒绝路径型附件,因为那是控制端绝对路径,发到对端读不到或读到无关文件。
+      'attachmentState={guardedAttachmentState}',
+      'draftKey={draftKey}',
+      'extraDirs={effectiveExtraDirs}',
+      // #807 第二十二轮**刻意收窄**原来「+ 始终能加引用目录」这条:远程草稿不下传 onChange,
+      // ExtraDirsButton 据此不渲染引用目录段。原因是它开的是控制端原生目录对话框,选出的本机
+      // 路径发到对端会被 validateExtraDirs 静默丢掉、或撞上对端同名的无关目录 —— chip 显示的
+      // 并非真实授予的上下文。AWB(remoteHostId=awb) 同理。本机草稿行为不变。
+      'isDeviceLinkDraft || usesAwbNodeCatalog',
+      'onNewGoal={(text) =>',
+      'rememberedEffortByModel={isDeviceLinkDraft ? undefined : draft.effortByModel}',
+      'onRememberedEffortChange={',
+      'isDeviceLinkDraft ? undefined : handleRememberedEffortChange',
+      'placeholder="Hi Kwork!"',
+      // 本仓保留 AgentSelect 作为草稿页的换引擎入口（D-13 依赖它按选定引擎过滤模型列表），
+      // 不采用上游「撤掉 AgentSelect、靠统一面板换引擎」的默认形态。
+      'middleToolbarSlot={',
+    ]) {
+      expect(chatInputBlock).toContain(invariant);
+    }
+  });
+
+  it('uses home suggestion rows instead of the old four quick-start cards', () => {
+    expect(source).toContain('<HomeSuggestionList');
+    expect(source).not.toContain('SearchCode');
+    expect(source).not.toContain('MessageSquareCode');
+    expect(source).not.toContain('createAgentQuickStarts');
+    expect(source).not.toContain('shadow-[');
+    expect(source).not.toContain('boxShadow');
+  });
+
+  it('fills suggestions into the home composer instead of sending them', () => {
+    const suggestionBlock = source.slice(
+      source.indexOf('const [suggestionPreview, setSuggestionPreview]'),
+      source.indexOf('// 注意:不要给 ChatInput 加 key 强制 remount'),
+    );
+    expect(suggestionBlock).toContain('saveComposerDraft(draftKey, {');
+    expect(source).toContain('const draftKey = floating ? floatingDraftKey : NEW_MAKER_DRAFT_KEY;');
+    expect(suggestionBlock).toContain('text: plainTextToTiptapDoc(t(homeSuggestionPromptKey(id)))');
+    expect(suggestionBlock).not.toContain('handleSend(');
+    // 悬停预览只走 ChatInput 的只读 overlay,不写草稿。
+    expect(source).toContain('previewPrompt={suggestionPreview}');
+    expect(source).toContain('onPreviewChange={setSuggestionPreview}');
+  });
+
+  it('lets the wallpaper show through the whole draft page, not just the inner column', () => {
+    const shell = source.slice(source.indexOf('data-testid="create-agent-shell"'));
+    expect(shell.slice(0, 300)).toContain('app-wallpaper-surface');
+  });
+
+  it('uses exact CREATE AGENT avatar tokens from the Figma slices', () => {
+    // head_image 切图方案(用户裁决 2026-07-17):边框烧入图,仅投影走 CSS
+    expect(brandLockupSource).toContain('head-image-dark.png');
+    expect(brandLockupSource).toContain('head-image-light.png');
+    expect(brandLockupSource).toContain("drop-shadow(0 2px 3.65px rgba(0, 0, 0, 0.15))");
+    expect(brandLockupSource).toContain('BRAND_ICON_SIZE = 50');
+    expect(brandLockupSource).toContain('BRAND_LOGO_WIDTH = 150');
+    expect(brandLockupSource).toContain('BRAND_LOGO_HEIGHT = 39');
+    expect(brandLockupSource).not.toMatch(/logoScale\s*[=:]/);
+    expect(source).not.toContain('create-agent-avatar-glass-bg');
+  });
+
+  it('keeps the decorative head image unselectable', () => {
+    expect(brandLockupSource).toContain('pointer-events-none');
+    expect(brandLockupSource).toContain('select-none');
+    expect(brandLockupSource).toContain('draggable={false}');
+  });
+
+  it('keeps global sidebar chrome out of the route body', () => {
+    expect(source).not.toContain('TODO-E4D');
+    expect(source).not.toContain('cindy-avatar-account.png');
+  });
+
+  it('uses CREATE AGENT private tokens for composer controls', () => {
+    expect(source).toContain('text-[var(--create-agent-control-text)]');
+    expect(source).toContain('text-[var(--create-agent-control-icon)]');
+    expect(source).toContain('<Folder');
+    expect(source).toContain('align="start"');
+    expect(source).toContain('visualVariant="create-agent"');
+
+    expect(chatInputSource).toContain("visualVariant={isCreateAgentVariant ? 'create-agent' : 'default'}");
+    // 聚焦描边已拆分:输入框容器走 chat-input-border-focus(CINDY 30% 弱化),
+    // create-agent-focus-ring 专供键盘 focus-visible ring(PR#174 review 2026-07-20)。
+    expect(chatInputSource).toContain('focus-within:border-[var(--chat-input-border-focus)]');
+    expect(chatInputSource).not.toContain('focus-within:border-[var(--create-agent-focus-ring)]');
+    expect(chatInputSource).toContain("'min-w-0 flex-nowrap justify-between gap-2 overflow-hidden'");
+    const permissionSelectorIndex = chatInputSource.indexOf('<PermissionSelector');
+    const middleToolbarSlotIndex = chatInputSource.indexOf('{middleToolbarSlot}');
+    const modelSelectorIndex = chatInputSource.indexOf('<ModelSelector');
+    expect(middleToolbarSlotIndex).toBeGreaterThan(permissionSelectorIndex);
+    expect(middleToolbarSlotIndex).toBeLessThan(modelSelectorIndex);
+
+    // 发送按钮已统一到 send-btn-*(create-agent 与会话内共用,2026-07-22),SendButton 不再消费
+    // create-agent-send-* 私有 token;send-btn-* 的正向断言见下方「keeps default composer send buttons」。
+    expect(sendButtonSource).not.toContain('create-agent-send-bg');
+    expect(sendButtonSource).not.toContain('create-agent-send-icon');
+    expect(sendButtonSource).not.toContain('create-agent-focus-ring');
+    expect(sendButtonSource).toContain('function CreateAgentSendIcon');
+    expect(sendButtonSource).toContain('fill="currentColor"');
+
+    // Claude|Codex 分段切换是新建对话框独有控件,不在统一范围,仍用 create-agent 分段 token
+    expect(vendorSwitcherSource).toContain('bg-[var(--create-agent-segment-track-bg)]');
+    expect(vendorSwitcherSource).toContain('text-[var(--create-agent-segment-inactive-text)]');
+    expect(vendorSwitcherSource).toContain('border-[var(--create-agent-control-border)]');
+
+    // 引擎下拉:trigger 是描边控件(与协同按钮同族,区别于裸态的权限/模型 trigger),
+    // 面板行走共享菜单行(DESIGN §4 Composer dropdown rows);定宽 h-30,引擎数量增加不改工具条布局。
+    expect(agentSelectSource).toContain("'h-[30px]'");
+    expect(agentSelectSource).toContain('border-[var(--create-agent-control-border)]');
+    expect(agentSelectSource).toContain('bg-[var(--create-agent-control-bg)]');
+    expect(agentSelectSource).toContain('COMPOSER_MENU_ROW');
+    expect(agentSelectSource).toContain('text-[var(--cmd-palette-item-meta)]');
+    // 选项表来自单一来源,新增引擎不需要改控件;隐藏未注册引擎的语义与分段器一致
+    expect(agentSelectSource).toContain('visibleOptions.map');
+    expect(agentSelectSource).toContain('hiddenVendors');
+
+    // 权限/模型 trigger 已统一为裸态无框(create-agent 与会话内共用同一套),不再用 create-agent-control 边框
+    expect(permissionSelectorSource).not.toContain('border-[var(--create-agent-control-border)]');
+    expect(permissionSelectorSource).toContain('border border-transparent bg-transparent');
+    expect(permissionSelectorSource).toContain('hover:border-[var(--border-default)]');
+    expect(permissionSelectorSource).toContain('min-w-[72px] max-w-full shrink');
+    expect(permissionSelectorSource).toContain("'truncate'");
+    expect(modelSelectorSource).not.toContain('border-[var(--create-agent-control-border)]');
+    expect(modelSelectorSource).toContain('border border-transparent bg-transparent');
+    expect(modelSelectorSource).toContain("'h-[30px] max-w-full shrink overflow-hidden px-2.5'");
+    expect(modelSelectorSource).toContain("isUltraCompactToolbar ? 'min-w-[64px]' : 'min-w-[72px]'");
+    expect(modelSelectorSource).not.toContain('w-[206px] min-w-[160px] max-w-[206px] shrink');
+    expect(modelSelectorSource).not.toContain('max-w-[180px] truncate');
+
+    expect(colorsSource).toContain("'create-agent-send-bg'");
+    expect(colorRegistry.resolveDefault('create-agent-send-bg', 'light')).toBe('#3C3F43');
+    expect(colorRegistry.resolveDefault('create-agent-send-bg', 'dark')).toBe('#EEEEEE');
+    expect(colorsSource).toContain("'create-agent-send-icon'");
+    expect(colorRegistry.resolveDefault('create-agent-send-icon', 'light')).toBe('#FCFCFC');
+    expect(colorsSource).not.toContain("'create-agent-send-border'");
+    expect(colorsSource).toContain("'create-agent-send-bg-hover'");
+    expect(colorRegistry.resolveDefault('create-agent-send-bg-hover', 'light')).toBe('#2E3237');
+    expect(colorRegistry.resolveDefault('create-agent-send-bg-hover', 'dark')).toBe('#E2E2E2');
+    expect(colorsSource).toContain("'create-agent-send-bg-pressed'");
+    expect(colorRegistry.resolveDefault('create-agent-send-bg-pressed', 'light')).toBe('#25282C');
+    expect(colorRegistry.resolveDefault('create-agent-send-bg-pressed', 'dark')).toBe('#D4D4D4');
+    expect(colorsSource).toContain("'create-agent-send-disabled-bg'");
+    expect(colorRegistry.resolveDefault('create-agent-send-disabled-bg', 'dark')).toBe('#444242');
+    expect(colorsSource).toContain("'create-agent-send-disabled-icon'");
+    expect(colorRegistry.resolveDefault('create-agent-send-disabled-icon', 'dark')).toBe('#585555');
+    expect(colorsSource).toContain("'create-agent-segment-inactive-text'");
+    expect(colorRegistry.resolveDefault('create-agent-segment-inactive-text', 'light')).toBe('#9A9DA3');
+    expect(colorRegistry.resolveDefault('create-agent-segment-inactive-text', 'dark')).toBe('#6F6F6F');
+    expect(colorsSource).toContain("'create-agent-control-border'");
+    expect(colorRegistry.resolveDefault('create-agent-control-border', 'light')).toBe('#DCDFE3');
+    expect(colorRegistry.resolveDefault('create-agent-control-border', 'dark')).toBe('#434343');
+    expect(colorsSource).toContain("'create-agent-control-icon'");
+    expect(colorRegistry.resolveDefault('create-agent-control-icon', 'light')).toBe('#3C3F43');
+
+    expect(chatInputSource).toContain("'min-w-0 flex-nowrap justify-between gap-2 overflow-hidden'");
+    expect(chatInputSource).toContain("'min-w-0 flex-nowrap justify-between gap-1 overflow-hidden'");
+    expect(chatInputSource).toContain("'flex min-w-0 shrink items-center gap-2'");
+    expect(chatInputSource).toContain("'flex min-w-0 shrink items-center justify-end gap-2'");
+    expect(chatInputSource).toContain("'flex min-w-0 shrink items-center gap-1'");
+    expect(chatInputSource).toContain("'flex min-w-0 shrink items-center justify-end gap-1'");
+    expect(chatInputSource).not.toContain("'contents'");
+    expect(chatInputSource).not.toContain("grid-cols-[minmax(0,max-content)_minmax(0,1fr)]");
+    expect(chatInputSource).not.toContain("isCreateAgentVariant ? 'flex-wrap gap-2' : 'min-w-0 gap-1'");
+    expect(chatInputSource).not.toContain("'flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2'");
+    expect(source).toContain('className="shrink-0"');
+    expect(extraDirsButtonSource).toContain(
+      "'flex h-[30px] shrink-0 items-center rounded-full border border-transparent'",
+    );
+    expect(permissionSelectorSource).toContain("'h-[30px] min-w-[72px] max-w-full shrink px-2.5'");
+    expect(permissionSelectorSource).not.toContain("'h-[30px] min-w-[90px] max-w-none shrink-0");
+    expect(permissionSelectorSource).not.toContain("'h-[30px] min-w-[72px] max-w-full shrink border border-[var(--create-agent-control-border)]");
+    expect(permissionSelectorSource).not.toContain("'h-[30px] min-w-max shrink-0 px-2.5");
+    // 2026-07 动效统一:过渡集扩为 color/background-color/transform,承载
+    // active 按压缩放(DESIGN.md §14.4 按压原型);rounded-full 收进骨架(统一 send-btn-* 后壳形恒定)。
+    expect(sendButtonSource).toContain(
+      "'flex shrink-0 items-center justify-center rounded-full transition-[color,background-color,transform]'",
+    );
+    expect(modelSelectorSource).toContain("'h-[30px] max-w-full shrink overflow-hidden px-2.5'");
+    expect(modelSelectorSource).not.toContain("'h-[30px] min-w-max shrink-0");
+    expect(modelSelectorSource).not.toContain("'h-[30px] w-[206px] min-w-[160px] max-w-[206px]");
+    expect(modelSelectorSource).toContain("? 'truncate'");
+    expect(modelSelectorSource).toContain("? 'truncate'");
+    expect(modelSelectorSource).toContain('<ChevronDown');
+    expect(modelSelectorSource).toContain("'shrink-0'");
+    // 本机会话可选附件,但远程或身份尚未回流的已建会话不能摄入控制端绝对路径。
+    expect(chatInputSource).toContain('const localAttachmentPickerEnabled =');
+    expect(chatInputSource).toContain('{localAttachmentPickerEnabled && (');
+    expect(chatInputSource).toContain('if (files.length === 0) return;');
+    expect(chatInputSource).toContain('await addFiles(files);');
+    expect(chatInputSource).toContain("id: 'attach-files'");
+    expect(chatInputSource).not.toContain('(extraDirs !== undefined && onExtraDirsChange)');
+    expect(chatInputSource).not.toContain(
+      "vendorKey === 'cc' && extraDirs !== undefined && onExtraDirsChange",
+    );
+    expect(chatInputSource).toContain(
+      'hasReferenceDirs={!settingsLocked && onExtraDirsChange !== undefined}',
+    );
+    expect(extraDirsButtonSource).not.toContain("const isCc = agentKind === 'cc'");
+    // ×N 角标在 create-agent(新建草稿)也要外显(2026-07-25 用户定稿):引用目录
+    // 扩大 agent 可见范围,收起态不允许静默。不得回退到 icon-only 紧凑态。
+    expect(extraDirsButtonSource).toContain('count > 0 && hasReferenceDirs');
+    expect(extraDirsButtonSource).not.toContain(
+      'count > 0 && hasReferenceDirs && !isCreateAgentVariant',
+    );
+  });
+
+  it('keeps the worktree checkmark readable in both themes', () => {
+    expect(worktreeChipsRowSource).toContain(
+      'border-[var(--create-agent-send-bg)] bg-[var(--create-agent-send-bg)] text-[var(--create-agent-send-icon)]',
+    );
+    expect(worktreeChipsRowSource).not.toContain(
+      'border-primary bg-primary text-primary-foreground',
+    );
+  });
+
+  it('keeps the worktree control visible for a detached HEAD checkout', () => {
+    // currentBranch=null 是合法的 detached HEAD，不等于“不是 git 仓库”。
+    // 未勾选时仍展示 HEAD;确认不合格(2026-08-07 裁决)才隐藏——探测中/失败
+    // (confirmedIneligible === null)且记忆 ON 时仍显示,由发送侧 fail closed。
+    expect(worktreeChipsRowSource).toContain(
+      "const branchLabel = sourceBranch || branches.current || currentBranch || 'HEAD';",
+    );
+    expect(worktreeChipsRowSource).toContain('confirmedIneligible !== true');
+    expect(worktreeChipsRowSource).toContain('&& (enabled || !!detect.data?.isGitRepo)');
+    expect(worktreeChipsRowSource).not.toContain(
+      'const showBranchChip = !advancedHidden && !!branchLabel',
+    );
+  });
+
+  it('aligns the real sidebar colors and user capsule with the CREATE AGENT Figma frame', () => {
+    expect(sidebarTopNavSource).toContain('text-[var(--sidebar-nav-text)]');
+    expect(vendorIconSource).toContain('text-[hsl(var(--sidebar-muted))]');
+
+    expect(userInfoSectionSource).toContain(
+      'rounded-full border border-[var(--sidebar-user-card-border)]',
+    );
+    expect(userInfoSectionSource).toContain('bg-[var(--sidebar-user-card-bg)]');
+    expect(userInfoSectionSource).toContain('text-[var(--sidebar-user-card-text)]');
+
+    expect(colorsSource).toContain("'sidebar-nav-text'");
+    expect(colorsSource).toContain("'sidebar-list-muted'");
+    expect(colorsSource).toContain("'sidebar-user-card-bg'");
+    expect(colorsSource).toContain('rgba(255, 255, 255, 0.20)');
+    expect(colorsSource).toContain('rgba(255, 255, 255, 0.05)');
+  });
+
+  it('uses the focus-blue caret accent for editable carets', () => {
+    expect(globalsSource).toContain('caret-color: var(--caret-accent);');
+    expect(globalsSource).toContain('.cm-editor .cm-cursor');
+    expect(globalsSource).toContain('border-left-color: var(--caret-accent) !important;');
+    expect(colorsSource).toContain("'caret-accent'");
+    expect(colorsSource).toContain('CINDY overrides to focus blue #417CDD per user decision 2026-07-18');
+  });
+
+  it('keeps default composer send buttons aligned with the neutral inverse rule', () => {
+    expect(sendButtonSource).toContain('bg-[var(--send-btn-bg)] text-[var(--send-btn-icon)]');
+    expect(sendButtonSource).toContain('hover:bg-[var(--send-btn-hover-bg)]');
+    expect(sendButtonSource).toContain('active:bg-[var(--send-btn-pressed-bg)]');
+    expect(sendButtonSource).toContain('bg-[var(--send-btn-icon)]');
+    // bg/text 已无条件设 send-btn-*(create-agent 与会话内共用),disabled 仅叠 opacity-40(见上方 267 行)
+    expect(sendButtonSource).toContain("'cursor-not-allowed opacity-40'");
+    expect(sendButtonSource).not.toContain('stop-btn-bg');
+    expect(sendButtonSource).not.toContain('stop-btn-icon');
+    expect(sendButtonSource).not.toContain('hover:opacity-85');
+    expect(sendButtonSource).not.toContain('rounded-[8px]');
+    expect(sendButtonSource).not.toContain('bg-[var(--send-btn-disabled-bg)] text-[var(--send-btn-disabled-icon)]');
+
+    expect(colorsSource).toContain("'send-btn-bg'");
+    expect(colorRegistry.resolveDefault('send-btn-bg', 'light')).toBe('var(--accent-cta-bg)');
+    expect(colorRegistry.resolveDefault('send-btn-bg', 'dark')).toBe('var(--accent-cta-bg)');
+    expect(colorsSource).toContain("'send-btn-icon'");
+    expect(colorRegistry.resolveDefault('send-btn-icon', 'light')).toBe('var(--surface-on-card)');
+    expect(colorRegistry.resolveDefault('send-btn-icon', 'dark')).toBe('var(--surface-on-card)');
+    expect(colorsSource).not.toContain("'stop-btn-bg'");
+    expect(colorsSource).not.toContain("'stop-btn-icon'");
+  });
+
+  it('does not own global sidebar glass or selected-state tokens', () => {
+    expect(colorsSource).not.toContain("'sidebar-glass-bg'");
+    expect(colorsSource).not.toContain("'sidebar-glass-overlay-linear'");
+    expect(colorsSource).not.toContain("'sidebar-glass-overlay-radial'");
+    // sidebar-item-active-border 已由主题层按补编 §3 合法注册,不再列入禁项
+    expect(colorsSource).not.toContain("'sidebar-item-active-text'");
+  });
+});

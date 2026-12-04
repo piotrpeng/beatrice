@@ -1,0 +1,131 @@
+# Cindy 上游接入 —— 落点拒收清单
+#
+# 由 scripts/upstream_gate.py 读取,两个方向都用同一份:
+#   入口:挑之前判候选 commit,命中 [reject] 直接判 D 档,不进人工/AI 阅读队列
+#   出口:接完之后扫 diff,命中 [reject] 直接失败
+#
+# 路径写成**上游相对路径**(apps/... / packages/...),脚本会自动脱掉本仓的
+# client/ 前缀,所以两边通用。* 匹配任意字符(含 /),不用写 **。
+#
+# 加行的判据只有一条:**这段代码在 AWB 产品模式下不会被执行**。
+# 「看着用不上」不是判据 —— 那是 C 档,交给人判。
+# 误杀了就删掉对应行,不要绕过脚本。
+
+[reject]
+
+# ── 本仓不存在的子系统 ────────────────────────────────────────────────
+apps/mobile/*
+packages/maker-pi-manager/*
+apps/desktop/src/main/vision-bridge/*
+apps/desktop/src/main/contacts/*
+
+# ── Pi 引擎(产品模式已藏入口)─────────────────────────────────────────
+packages/maker-core/src/agents/pi/*
+
+# ── device-link / 被控(AWB 编译 flavor 不装载 runtime)─────────────────
+packages/device-link/*
+packages/device-link-protocol/*
+apps/desktop/src/renderer/features/remote-device/*
+
+# ── IM / Cindy 云 IM 通道 ─────────────────────────────────────────────
+packages/lizi-im/*
+packages/wechat-ilink/*
+packages/slack-hook-protocol/*
+apps/desktop/src/renderer/components/feishuBot/*
+apps/desktop/src/renderer/components/settings/ImBotSection.tsx
+apps/desktop/src/renderer/components/settings/ImDefaultSettingsSection.tsx
+
+# ── 语音输入(设置 tab 与输入框按钮都已去掉)───────────────────────────
+packages/voice-input-core/*
+apps/desktop/src/main/voice-input/*
+apps/desktop/src/renderer/voice-input/*
+
+# ── 退役平台:iOS Simulator(整包与全部桌面接线已删)───────────────────
+# 下面三组路径在本仓已被删除,上游还在。接入命中即失败:cherry-pick 落不进
+# 不存在的文件,漏判则会把退役能力重新装回包里。
+packages/ios-simulator-runtime/*
+packages/lizi-mcps/src/ios-simulator/*
+apps/desktop/forge-ios-simulator-helper.ts
+apps/desktop/resources/ios-simulator/*
+apps/desktop/scripts/*wda*
+apps/desktop/scripts/*ios-simulator*
+apps/desktop/src/main/mcp-integrations/*ios*imulator*
+apps/desktop/src/main/maker-host/*ios*imulator*
+apps/desktop/src/main/maker-ipc/*ios*imulator*
+apps/desktop/src/main/*Simulator*
+apps/desktop/src/renderer/features/right-sidebar/plugins/ios-simulator/*
+apps/desktop/src/renderer/features/right-sidebar/*ios*imulator*
+apps/desktop/src/renderer/features/right-sidebar/lib/*ios*imulator*
+apps/desktop/src/shared/*ios*imulator*
+apps/desktop/src/renderer/__tests__/composerHostCapability.test.ts
+apps/desktop/src/renderer/__tests__/ghostComposerPlacement.test.ts
+
+# ── 退役平台:Android 设备自动化(含 Platform Tools 整目录)──────────────
+# 用户明确不用 Android 设备自动化,即便是打进 Windows 包的那部分也下架。
+apps/android-platform-tools-bin/*
+apps/desktop/scripts/ensure-android-platform-tools.mjs
+apps/desktop/src/main/*android*
+apps/desktop/src/renderer/components/settings/*android*
+packages/lizi-mcps/src/android/*
+
+# ── 未分发的桌面能力 ──────────────────────────────────────────────
+# macOS arm64 使用内网 ZIP，Intel 安装包和 DMG 不分发。
+apps/desktop/native/sqlite-vec/darwin-x64/*
+apps/desktop/native/sqlite-vec/linux-arm64/*
+apps/desktop/native/voice-input/macos-*
+apps/desktop/resources/dmg/*
+apps/desktop/src/main/voice-input/MacModifierShortcutListener.ts
+apps/desktop/src/renderer/hooks/useVoiceInputShortcutRecoveryToast.ts
+
+# ── Ghost / .cindy 插件市场(/plugins 换成 AwbClaudePluginPage)─────────
+apps/desktop/src/main/ghost-panel-window/*
+packages/cindy-tools/src/ghost/*
+apps/desktop/src/renderer/features/plugin/Ghost*
+apps/desktop/src/renderer/features/plugin/*Marketplace*
+apps/desktop/src/renderer/features/plugin/MarketPluginDetailView.tsx
+
+# ── 退役功能:工具调用死循环检测 ─────────────────────────────────────
+# 按工具调用形态猜死循环并自动中断,误杀正常工作,两个引擎都已删。
+# session.ts / claude-code/index.ts 里的接线要人工剔除,这里只拦检测器本体。
+packages/maker-core/src/agents/shared/loop-guard*
+packages/maker-core/src/session.tool-loop.test.ts
+
+# ── 已藏的设置项(SettingsView 在产品模式下不渲染)─────────────────────
+apps/desktop/src/renderer/components/settings/CollaborationSection.tsx
+apps/desktop/src/renderer/components/settings/AgentResourceSection.tsx
+apps/desktop/src/renderer/components/settings/GitSafetySection.tsx
+apps/desktop/src/renderer/components/settings/ExperimentalSection.tsx
+apps/desktop/src/renderer/components/settings/TerminalShellSection.tsx
+apps/desktop/src/renderer/components/settings/contacts/*
+# 读本机 ~/.ssh 的远程主机页,产品模式换成 AwbRemoteHostsSection
+apps/desktop/src/renderer/components/settings/RemoteSection.tsx
+
+
+# 命中即提示,但不自动判 D —— 这些落点能接,只是照抄一定出事。
+[warn]
+
+# 本仓改名 kwork-brain,上游落点要人工重映射,别让 cherry-pick 造出旧目录
+apps/desktop/src/main/cindy-brain/*
+apps/desktop/src/renderer/cindy-brain/*
+
+# 迁移必须重编号(手册坑 9):本仓 journal 与上游编号已分叉
+apps/desktop/drizzle/*
+
+# subtree cherry-pick 把大文件整份合空的高发区(手册踩过三次)
+apps/desktop/src/preload/*
+
+# Codex 引擎已接入 AWB。上游改动能接,
+# 但传输选择、凭证/鉴权、远程分支这几处本仓有自己的实现,照抄会覆盖掉。
+packages/maker-core/src/agents/codex/*
+apps/desktop/src/main/maker-host/codex-remote-transport.ts
+apps/desktop/src/main/maker-host/codex-gateway-config.ts
+
+
+# 新增行里出现这些符号 = 很可能把已藏引擎/子系统的调用一起带进来了。
+# 只提示,不判 D —— 共享枚举里合法提到 pi 的地方不少。
+[content-warn]
+maker-pi-manager
+@cindy/device-link
+@cindy/voice-input-core
+@cindy/lizi-im
+ios-simulator-runtime

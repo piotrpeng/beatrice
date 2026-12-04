@@ -1,0 +1,1 @@
+ALTER TABLE `session_manual_pr_refs` ADD `removed_at` integer;

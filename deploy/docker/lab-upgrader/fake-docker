@@ -1,0 +1,35 @@
+#!/bin/bash
+# lab 靶机上的假 docker：按 upgrade-node.yml 用到的几条子命令记账，不碰任何真容器。
+# 状态：containers/<容器名> 里是它当前的镜像；calls.log 记下每次调用，验收用例从这里核对。
+# 镜像 tag 带 broken 的「起不来」：exec 就绪探测永远失败，用来验回滚。
+set -euo pipefail
+state=/var/lib/fake-docker
+echo "$*" >> "$state/calls.log"
+cmd=$1; shift
+last=${!#}
+case $cmd in
+  load)
+    tag=$(head -n1 "$2")
+    [[ $tag == kwork-execution-node:* ]] || { echo "invalid image archive" >&2; exit 1; }
+    echo "$tag" >> "$state/images"
+    echo "Loaded image: $tag" ;;
+  inspect)
+    cat "$state/containers/$last" ;;
+  stop)
+    [[ -f $state/containers/$last ]] ;;
+  rm)
+    if [[ $1 == -f ]]; then rm -f "$state/containers/$last"; else rm "$state/containers/$last"; fi ;;
+  run)
+    name=""
+    while (($#)); do [[ $1 == --name ]] && { name=$2; break; }; shift; done
+    [[ -n $name ]] || { echo "fake docker needs --name" >&2; exit 1; }
+    [[ ! -f $state/containers/$name ]] || { echo "container $name exists" >&2; exit 1; }
+    echo "$last" > "$state/containers/$name"
+    echo "fake-$name" ;;
+  exec)
+    image=$(cat "$state/containers/$1")
+    [[ $image != *broken* ]] || { echo "not ready" >&2; exit 7; }
+    echo '{"status":"ready"}' ;;
+  *)
+    echo "fake docker: unsupported $cmd" >&2; exit 1 ;;
+esac

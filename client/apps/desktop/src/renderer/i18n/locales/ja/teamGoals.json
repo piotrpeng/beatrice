@@ -1,0 +1,340 @@
+{
+  "page": {
+    "title": "目標",
+    "new": "新規目標",
+    "count_one": "{{count}} 件の目標",
+    "count_other": "{{count}} 件の目標",
+    "empty": "目標はまだありません",
+    "emptyDescription": "目標は達成したい成果です。そのためのタスクと進捗がここに並びます。"
+  },
+  "group": {
+    "paused": "一時停止中"
+  },
+  "status": {
+    "running": "進行中",
+    "achieved": "達成済み",
+    "cancelled": "キャンセル済み"
+  },
+  "field": {
+    "title": "タイトル",
+    "description": "説明",
+    "owner": "担当者",
+    "ownerNone": "AI 社員またはチームを選択",
+    "employees": "AI 社員",
+    "squads": "チーム",
+    "dueDate": "期限",
+    "goal": "目標",
+    "status": "ステータス",
+    "proposer": "提案者",
+    "ladder": "進め方の段階",
+    "tokenBudget": "トークン上限"
+  },
+  "create": {
+    "title": "新規目標",
+    "budgetHint": "空欄なら上限なし。上限を設定すると、使い切った時点で一時停止します。"
+  },
+  "action": {
+    "cancel": "キャンセル",
+    "create": "作成",
+    "reopen": "再オープン",
+    "reopenNote": "まだ足りないこと（任意）",
+    "pause": "一時停止",
+    "cancelGoal": "目標をキャンセル",
+    "cancelTitle": "「{{name}}」をキャンセルしますか？",
+    "cancelHint": "担当者は推進をやめます。既存のタスクはそのまま残ります。",
+    "edit": "編集"
+  },
+  "picker": {
+    "none": "目標なし"
+  },
+  "detail": {
+    "notFound": "この目標は存在しないか削除されました。",
+    "properties": "プロパティ",
+    "usage": "使用量",
+    "usageSummary": "{{runs}} 回の実行 · {{cost}}",
+    "usageTokens": "{{tokens}} tokens",
+    "noUsage": "まだ使用していません",
+    "issues": "タスク",
+    "noIssues": "まだタスクはありません。",
+    "progress": "進捗",
+    "budgetUsage": "上限と使用量",
+    "budget": "トークン上限",
+    "used": "使用済み",
+    "burn": "直近 24 時間",
+    "conditionCount_other": "{{count}} 件",
+    "issueProgress": "{{done}} / {{total}} 完了",
+    "dueIn_other": "残り {{count}} 日",
+    "dueToday": "今日が期限",
+    "overdue_other": "{{count}} 日超過",
+    "none": "なし"
+  },
+  "tree": {
+    "unassigned": "未割り当て",
+    "running": "実行中"
+  },
+  "timeline": {
+    "title": "進捗",
+    "comment": "コメント",
+    "commentPlaceholder": "デジタル社員に方向修正や補足を伝える…",
+    "send": "コメント",
+    "system": "システム",
+    "commented": "コメント"
+  },
+  "event": {
+    "achieved": "目標を達成",
+    "reopened": "再オープン",
+    "cancelled": "キャンセル",
+    "paused": "目標を一時停止",
+    "resumed": "目標を再開",
+    "checks_passed": "再チェック成功：全てのチェックが通りました",
+    "checks_failed": "再チェック失敗",
+    "merge_requested": "AI 社員がマージリクエストを提出",
+    "merge_approved": "マージを承認",
+    "merge_rejected": "マージを却下",
+    "merged": "マージ済み",
+    "merge_failed": "マージ失敗",
+    "question": "AI 社員から質問",
+    "verifier_proposed": "担当者が判据を提出しました",
+    "verifier_confirmed": "判据を確定しました",
+    "verified": "判据がすべて通りました",
+    "escalated": "あなたの判断を仰ぎます",
+    "ladder": "進め方を変えました",
+    "decision_answered": "判断に回答しました",
+    "merge_gate_failed": "マージゲートを通過できませんでした",
+    "goal_changed": "目標を更新",
+    "submitted": "担当者が完了と判断し、監査を提出しました",
+    "evaluation_failed": "評価が不合格",
+    "merge_review_failed": "マージ審査が不合格",
+    "plan_submitted": "担当者が計画を提出しました"
+  },
+  "project": {
+    "title": "目標"
+  },
+  "error": {
+    "generic": "操作できませんでした。しばらくしてから再試行してください。",
+    "team_goal_not_found": "目標が見つかりません。削除された可能性があります。",
+    "team_goal_forbidden": "提案者またはチームスペースの owner / admin だけがこの操作を行えます。",
+    "team_invoke_forbidden": "この担当者の利用権限がないため、作業を割り当てられません。",
+    "team_goal_owner_invalid": "担当者は、このチームスペースで有効なデジタル社員またはスクワッドである必要があります。",
+    "team_goal_done_when_required": "達成条件は必須です。何をもって達成とするかを書いてください。",
+    "team_goal_budget_invalid": "トークン上限は空欄（無制限）にするか、1 以上の整数を入力してください。",
+    "team_goal_budget_exceeded": "トークン上限に達しました。再開するには上限を上げてください。",
+    "team_goal_status_invalid": "目標の現在の状態ではこの操作はできません。",
+    "team_goal_already_paused": "目標はすでに一時停止しています。",
+    "team_goal_not_paused": "目標は一時停止していません。",
+    "team_goal_overdue": "期限を過ぎています。先に期限を変更してください。",
+    "team_goal_ledger_not_found": "この記録は目標にもうありません。",
+    "team_goal_ledger_invalid": "記録の内容が正しくありません。確認してから再送信してください。",
+    "team_goal_not_evaluation": "この評価はもう結論を待っていません。",
+    "team_goal_not_in_iteration": "この回の目標の実行からのみ送信できます。",
+    "team_goal_next_not_owner": "この回の担当者本人の実行だけが次のステップを設定できます。",
+    "team_goal_next_invalid": "次のステップの設定が正しくありません。操作と時刻を確認してください。",
+    "team_goal_engine_unavailable": "目標エンジンが現在利用できません。しばらくしてから再試行してください。",
+    "team_goal_invalid": "目標の内容が正しくありません。タイトルと期限を確認して再試行してください。"
+  },
+  "pause": {
+    "reason": {
+      "budget": "トークン上限に達したため、目標を一時停止しました",
+      "deadline": "期限を過ぎたため、目標を一時停止しました",
+      "question": "AI 社員から質問があるため、目標を一時停止しました",
+      "escalated": "AI 社員がいくつかの方法を試しても進展せず、あなたの判断が必要です",
+      "stop_condition": "停止条件に当たったため、目標を止めました",
+      "evaluation_capped": "評価が 3 回続けて不合格のため、目標を一時停止しました",
+      "done_when_missing": "達成条件がないため、目標を一時停止しました",
+      "installed": "テンプレートからインストールしました。確認してから開始します",
+      "manual": "この目標は手動で一時停止されています。「続行」で再開します",
+      "owner_unavailable": "担当者がアーカイブされたか実行できなくなったため、目標を一時停止しました。担当者を変えてから「続行」を押してください",
+      "runs_failed": "担当者の実行が続けて起動できず、目標を一時停止しました。環境を直してから「再開」"
+    },
+    "budgetDetail": "使用済み {{used}} / 上限 {{limit}} tokens。右側でトークン上限を引き上げるか、空欄にして上限なしにすると、目標は自動で再開します。",
+    "deadlineDetail": "期日 {{date}} を過ぎました。右側で新しい期日を設定してから「続行」を押してください。",
+    "resume": "続行",
+    "resumeNote": "AI 社員への一言（任意）",
+    "reply": "返信して続行",
+    "replyPlaceholder": "返信を書く",
+    "summary": "現状",
+    "tried": "試したこと",
+    "options": "進め方の候補",
+    "recommendation": "おすすめ",
+    "partial": "今出せるもの",
+    "condition": "停止条件",
+    "cappedDetail": "最新の評価：{{summary}}",
+    "installedDetail": "目標の取り決めと予算を確認してから「再開」を押すと始まります。",
+    "doneWhenMissingDetail": "「目標の取り決め」に達成条件を追加してから「再開」を押してください。",
+    "background": "現状・試した方法・今出せるもの",
+    "runsFailedDetail": "{{count}} ラウンド続けて起動できませんでした（{{reason}}）。最後のエラー："
+  },
+  "merge": {
+    "title": "マージリクエスト",
+    "openGitlab": "GitLab で開く",
+    "rejectedReason": "審査不合格：{{reason}}",
+    "state": {
+      "verifying": "評価で審査中",
+      "merging": "マージ中",
+      "merged": "マージ済み",
+      "rejected": "審査不合格",
+      "failed": "マージ失敗",
+      "open": "提出済み（未マージ）"
+    }
+  },
+  "wait": {
+    "paused": "一時停止中",
+    "starting": "まもなく次のラウンドを開始",
+    "retry": "前回のラウンドが実行されませんでした。{{time}} に再試行",
+    "iterating": "第 {{n}} ラウンド進行中",
+    "quota": "クォータを使い切り、{{time}} 後に再開",
+    "work": "第 {{n}} ラウンド：{{runs}} 件の実行完了待ち",
+    "evaluating": "第 {{n}} ラウンド：独立した評価が確認中",
+    "throttled": "直近 1 時間の自動実行が {{limit}} 回に達しました。{{time}} に再開"
+  },
+  "ledger": {
+    "milestones": "マイルストーン",
+    "attempts": "試行",
+    "facts": "既知の事実",
+    "detail": "詳細"
+  },
+  "milestone": {
+    "todo": "未着手",
+    "doing": "進行中",
+    "done": "完了",
+    "dropped": "中止"
+  },
+  "attempt": {
+    "worked": "成功",
+    "failed": "失敗",
+    "partial": "一部",
+    "regressed": "後退"
+  },
+  "iteration": {
+    "seq": "第 {{n}} ラウンド",
+    "abandoned": "実行できず（環境の問題）",
+    "role": {
+      "work": "実行",
+      "restart": "やり直し",
+      "escalate": "判断を依頼"
+    },
+    "submitted": "監査を提出済み"
+  },
+  "usage": {
+    "budget": "使用済み {{used}} / 上限 {{limit}} · {{pct}}%"
+  },
+  "changedField": {
+    "title": "タイトル",
+    "description": "説明",
+    "due_date": "期限",
+    "token_budget": "トークン上限",
+    "checks": "判据",
+    "scope": "変更範囲",
+    "constraints": "制約",
+    "done_when": "達成条件",
+    "stop_if": "停止条件"
+  },
+  "changedFieldSep": "、",
+  "protection": {
+    "title": "マージ保護",
+    "loading": "マージ保護を確認中…",
+    "failed": "マージ保護を確認できませんでした",
+    "protected": "有効",
+    "notEffective": "無効：{{reason}}",
+    "unprotected": "ターゲットブランチが保護されていません",
+    "unknown": "現時点では判断できません",
+    "no_connection": "プロジェクトが GitLab に接続されていません",
+    "not_git": "Git プロジェクトではありません"
+  },
+  "budget": {
+    "edit": "トークン上限を編集",
+    "save": "保存",
+    "unlimited": "上限なし"
+  },
+  "section": {
+    "title": "目標の取り決め",
+    "objective": "最終目標",
+    "objectivePlaceholder": "何を達成するか",
+    "descriptionPlaceholder": "背景と詳細（任意）",
+    "scope": "変更範囲",
+    "scopeHint": "変更してよいファイル・モジュール・プロジェクト。範囲外は触らない。",
+    "scopePlaceholder": "例：web/** のみ変更、prototype/ は読み取り専用",
+    "constraints": "制約",
+    "constraintsHint": "やってはいけないこと。1 行に 1 つ。",
+    "constraintsPlaceholder": "例：ページを一括変換するスクリプトは書かない。各ページを手で移行する",
+    "done_when": "達成条件",
+    "done_whenHint": "各行は確かめられること：コードを見る、コマンドを実行する、レポートを見る。確かめ方が書けない条件は未達成と判定されます。独立した AI 評価が 1 行ずつ確認し、すべて満たして達成です。",
+    "done_whenVisible": "各条件の確認方法を書いてください。",
+    "done_whenPlaceholder": "1 行に 1 つ、確かめ方も書く。例：\n外部向け API をすべて負荷試験し、p95 応答時間が 3 秒未満\n外部向け API はすべて先にキャッシュを読み、ミス時だけ DB を引く（コードを見る）",
+    "stop_if": "停止条件",
+    "stop_ifHint": "これに当たったら先に進まず止まってあなたに相談する。1 行に 1 つ。",
+    "stop_ifPlaceholder": "例：完了にデータベース構造の変更が必要になる",
+    "none": "未設定",
+    "editTitle": "目標を編集",
+    "save": "保存",
+    "doneTitle": "達成とみなす条件",
+    "vagueExample": "✗ 判定できない：API の性能が目に見えて良くなる",
+    "doneHelp": "達成条件の書き方",
+    "boundsTitle": "境界（任意）",
+    "boundsSummary": "変更範囲・制約・停止条件"
+  },
+  "evaluation": {
+    "title": "最新の評価",
+    "when": "第 {{n}} ラウンドの評価 · {{time}}",
+    "none": "まだ評価していません。担当者が完了したと判断すると自己監査を行い、その後に独立した評価が条件を 1 つずつ確認します。",
+    "verdict": {
+      "met": "達成",
+      "not_met": "未達成",
+      "stop": "停止条件に該当"
+    },
+    "items": "条件ごとの結論",
+    "progress": "{{met}} / {{total}} 件を満たす",
+    "evidence": "根拠",
+    "notEvaluated": "未評価"
+  },
+  "work": {
+    "title": "作業記録"
+  },
+  "round": {
+    "running": "進行中",
+    "evaluating": "評価中",
+    "evaluation": "評価",
+    "failed": "実行失敗",
+    "started_one": "タスクを {{count}} 件作成",
+    "started_other": "タスクを {{count}} 件作成",
+    "evaluated": "評価：{{verdict}}",
+    "auditDone": "完了監査を提出",
+    "tokens": "{{tokens}} token",
+    "waited": "待機に移行"
+  },
+  "blockers": {
+    "label": "止まっている原因",
+    "waiting": "{{list}} がこれを待っています",
+    "noAsk": "依頼内容なし"
+  },
+  "hold": {
+    "waiting": "他のタスクの結果待ち。動きがあれば自動で再開します",
+    "blocked": "人の対応が必要なことが {{count}} 件あります。対応されると自動で再開します",
+    "stalled": "前回のラウンドは進展なし。動きがあるか返信すると再開します",
+    "waitingOn": "待機中：",
+    "until": "{{time}} に自動で再確認します",
+    "asks": "誰が何をするか："
+  },
+  "platform": {
+    "pause": {
+      "budget": "トークン上限に達したため一時停止しました（{{used}} / {{budget}}）。",
+      "deadline": "期限 {{due_date}} を過ぎたため一時停止しました。",
+      "stopCondition": "停止条件に当たったため止めました：{{condition}}",
+      "evaluationCapped": "評価で {{times}} 回続けて未達成と判定されたため一時停止しました。直近：{{summary}}",
+      "installed": "テンプレートから追加しました。各項目と上限を確認してから再開してください。",
+      "doneWhenMissing": "完了条件がまだないため一時停止しました。完了条件を書いてから再開してください。",
+      "question": "担当者が質問のため止めました：{{question}}",
+      "escalated": "担当者は試せることを試し尽くしたので、判断が必要です：{{summary}}",
+      "manual": "手動で一時停止されました。再開すると続きから進みます。",
+      "runsFailed": "担当者の実行が {{times}} 回続けて起動できなかったため一時停止しました（{{failure_reason}}）。環境を直してから再開してください。",
+      "other": "一時停止しました（{{reason}}）。"
+    },
+    "ladder": "{{threshold}} 回続けて進展がないため、レベル {{level}} に上げました（{{action}}）{{why}}。",
+    "ladderWhy": "；{{why}}",
+    "ladderAction": {
+      "1": "新しいセッションでやり直す",
+      "2": "範囲を絞って人に渡す"
+    },
+    "mergeReviewFailed": "{{source_branch}} → {{target_branch}}：レビューを通らなかったため、マージしていません。"
+  }
+}

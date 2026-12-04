@@ -1,0 +1,70 @@
+{
+  "platform": {
+    "dingtalk": "DingTalk",
+    "weaver": "Weaver E10"
+  },
+  "state": {
+    "connected": "Connected",
+    "connecting": "Connecting",
+    "error": "Error",
+    "disconnected": "Disconnected"
+  },
+  "field": {
+    "app_key": "AppKey (Client ID)",
+    "app_secret": "AppSecret (Client Secret)",
+    "robot_token": "Robot token",
+    "callback_secret": "Callback secret"
+  },
+  "connectHint": {
+    "dingtalk": "Create an internal app with a Stream-mode robot on the DingTalk Open Platform, then paste its credentials.",
+    "weaver": "Create an organization robot under Robot settings in E10 admin, then paste its token and custom callback secret."
+  },
+  "callbackUrl": "Enter this address as the E10 robot's custom callback URL:",
+  "connectTitle": "Connect {{platform}}",
+  "connect": "Connect",
+  "cancel": "Cancel",
+  "disconnect": "Disconnect",
+  "disconnectTitle": "Disconnect the {{platform}} robot?",
+  "disconnectDesc": "The robot stops receiving messages. Existing chats and issues are kept.",
+  "disconnectFailed": "Couldn't disconnect",
+  "connectFailed": "Couldn't connect",
+  "fieldRequired": "Fill in this field",
+  "appInUse": "Another digital employee already uses this credential",
+  "alreadyConnected": "This digital employee is already connected to this platform. Disconnect it first.",
+  "credentialsInvalid": "DingTalk rejected this AppKey / AppSecret. Check them and try again.",
+  "minLength": "At least {{count}} characters",
+  "notConnected": "Not connected",
+  "connectedAt": "Connected {{date}}",
+  "weaverGroups": "Groups: {{groups}}",
+  "employeeIntro": "Members can message it directly, @ it in groups, or create issues with /issue. One robot per platform.",
+  "settingsIntro": "To connect a new robot, open the employee's Capabilities → Integrations.",
+  "connectedEmployees": "Connected digital employees",
+  "noneConnected": "No digital employee is connected to {{platform}} yet",
+  "dingtalk": {
+    "botConnected": "Connected bot:",
+    "botIdentityUnavailable": "Identity unavailable",
+    "identityLabel": "Linked staff ID: {{identity}}",
+    "permissionPrefix": "In DingTalk Open Platform, grant this bot's app the",
+    "permissionSuffix": "permission, then @mention the bot again in a DingTalk group where it has been added.",
+    "groupsTitle": "Recent groups",
+    "groupsDescription": "A group appears after a team space member links their DingTalk account and @mentions this bot there. Groups active in the last 90 days are shown by default.",
+    "groupsLoading": "Loading groups…",
+    "groupsEmpty": "Mention the bot in a group that has it added. The group will appear here.",
+    "groupsNoRecent": "No groups were active in the last 90 days.",
+    "groupsInactive": "Long inactive ({{count}})",
+    "groupsLoadMore": "Load more",
+    "groupsError": "Could not load DingTalk groups.",
+    "groupsRetry": "Retry",
+    "groupUntitled": "Untitled DingTalk group",
+    "conversationIdLabel": "DingTalk group conversation ID",
+    "groupLastActive": "Last active {{time}}",
+    "groupMentions_one": "{{count}} mention",
+    "groupMentions_other": "{{count}} mentions",
+    "groupForget": "Forget",
+    "groupForgetTitle": "Forget this group?",
+    "groupForgetDesc": "This removes the group from {{appName}}'s inventory without deleting conversations or messages. It will reappear after someone @mentions the bot again.",
+    "groupForgetConfirm": "Forget group",
+    "groupForgetSuccess": "Group removed from the inventory",
+    "groupForgetFailed": "Could not remove the group"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "contentByLocale": {
+    "zh-CN": {
+      "intro": "本次更新加入帮助手册入口，改善项目与模型选择，并修复了团队续聊、SSH 文件识别和更新下载等问题。团队续聊和下载续传等服务端修复随 2.1.0 服务端更新生效。",
+      "topics": [
+        {
+          "id": "help-manual",
+          "category": "feature",
+          "title": "从左上角菜单打开帮助手册"
+        },
+        {
+          "id": "project-icons",
+          "category": "improvement",
+          "title": "在任务标题栏查看项目图标，在项目资料中直接点选图标"
+        },
+        {
+          "id": "model-picker",
+          "category": "improvement",
+          "title": "模型选择器直接显示模型名称，减少重复的型号信息"
+        },
+        {
+          "id": "project-messages",
+          "category": "improvement",
+          "title": "登录、断线和项目上传提示使用更容易理解的说法"
+        },
+        {
+          "id": "team-svn-sidebar",
+          "category": "improvement",
+          "title": "团队任务详情的侧栏隐藏 SVN 提交入口"
+        },
+        {
+          "id": "team-member-picker",
+          "category": "fix",
+          "title": "修复团队添加成员时滚动列表无法浏览后续候选人的问题"
+        },
+        {
+          "id": "team-codex-resume",
+          "category": "fix",
+          "title": "Codex 数字员工空闲回收后可以继续原对话"
+        },
+        {
+          "id": "team-run-history",
+          "category": "fix",
+          "title": "修复历史运行记录较多时，数字员工续聊派发失败或工位打不开的问题"
+        },
+        {
+          "id": "team-channel-images",
+          "category": "fix",
+          "title": "在 Kwork 对话中预览从钉钉或泛微收到的图片"
+        },
+        {
+          "id": "ssh-chat-files",
+          "category": "fix",
+          "title": "SSH 对话自动跳过无效路径，不再反复查找已确认缺失的文件"
+        },
+        {
+          "id": "savepoint-retry",
+          "category": "fix",
+          "title": "修复保存点创建超时后无法重试的问题"
+        },
+        {
+          "id": "claude-auxiliary-auth",
+          "category": "fix",
+          "title": "Claude 订阅凭证失效时，任务标题等辅助操作会尝试续期并重试"
+        },
+        {
+          "id": "auxiliary-rate-limit",
+          "category": "fix",
+          "title": "辅助模型全部达到限额时显示限流错误"
+        },
+        {
+          "id": "update-resume",
+          "category": "fix",
+          "title": "服务器短暂中断读取时，从同一版本更新包的断点继续下载"
+        },
+        {
+          "id": "solo-team-tools",
+          "category": "fix",
+          "title": "修复同时打开多个个人会话时，团队工具偶尔无法使用的问题"
+        }
+      ]
+    },
+    "en": {
+      "intro": "This update adds a user guide shortcut, improves project and model selection, and fixes issues with team conversations, SSH files, and update downloads. Server-side fixes such as conversation resumption and resumed downloads require the 2.1.0 server update.",
+      "topics": [
+        {
+          "id": "help-manual",
+          "category": "feature",
+          "title": "Open the user guide from the top-left menu"
+        },
+        {
+          "id": "project-icons",
+          "category": "improvement",
+          "title": "See the project icon in the task title bar and pick an icon directly in Project Details"
+        },
+        {
+          "id": "model-picker",
+          "category": "improvement",
+          "title": "See model names in the picker without a separate model ID subtitle"
+        },
+        {
+          "id": "project-messages",
+          "category": "improvement",
+          "title": "Read clearer messages when signing in, losing the server connection, or uploading a project"
+        },
+        {
+          "id": "team-svn-sidebar",
+          "category": "improvement",
+          "title": "The team task sidebar no longer shows the SVN commits entry"
+        },
+        {
+          "id": "team-member-picker",
+          "category": "fix",
+          "title": "Scroll through all candidates when adding team members"
+        },
+        {
+          "id": "team-codex-resume",
+          "category": "fix",
+          "title": "Resume the same conversation after an idle Codex employee is reclaimed"
+        },
+        {
+          "id": "team-run-history",
+          "category": "fix",
+          "title": "Fix follow-up runs and workstation access for digital employees with long run histories"
+        },
+        {
+          "id": "team-channel-images",
+          "category": "fix",
+          "title": "Preview images received from DingTalk or Weaver directly in the Kwork conversation"
+        },
+        {
+          "id": "ssh-chat-files",
+          "category": "fix",
+          "title": "Skip invalid paths and stop rechecking files confirmed missing in SSH conversations"
+        },
+        {
+          "id": "savepoint-retry",
+          "category": "fix",
+          "title": "Retry creating a checkpoint after a timeout"
+        },
+        {
+          "id": "claude-auxiliary-auth",
+          "category": "fix",
+          "title": "Retry tasks such as generating titles after attempting to refresh an expired Claude subscription token"
+        },
+        {
+          "id": "auxiliary-rate-limit",
+          "category": "fix",
+          "title": "See a rate-limit error when all auxiliary models are rate limited"
+        },
+        {
+          "id": "update-resume",
+          "category": "fix",
+          "title": "Resume downloading the same update package if the server briefly stops reading it"
+        },
+        {
+          "id": "solo-team-tools",
+          "category": "fix",
+          "title": "Fix intermittent failures when accessing team tools from multiple personal conversations"
+        }
+      ]
+    }
+  }
+}

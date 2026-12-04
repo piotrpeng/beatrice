@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "contentByLocale": {
+    "zh-CN": {
+      "intro": "本次更新带来远程目录当项目、审查提交推送、会话改动回滚、浏览器与电脑自动化等新能力，并修复了审查卡顿、闲聊卡住与内网安装等一批问题。",
+      "topics": [
+        {
+          "id": "ssh-projects",
+          "emoji": "🖥️",
+          "title": "远程目录当成项目用",
+          "text": "登记的服务器可以把某个目录加成侧栏项目，文件树和终端直接打开远端；侧栏只显示主机别名，悬停能看到主机和路径，也可以随时从侧栏移除。"
+        },
+        {
+          "id": "git-review",
+          "emoji": "🔍",
+          "title": "审查能提交也能推送",
+          "text": "远程项目也能看变更、切分支、生成提交信息并推送，推到默认分支会再确认一次；打开审查不再把电脑打满，大 diff 和切分支也不会卡住。"
+        },
+        {
+          "id": "checkpoint",
+          "emoji": "⏪",
+          "title": "会话改动可回滚",
+          "text": "Claude 改过的文件可以按检查点退回去，不用自己在版本记录里翻。"
+        },
+        {
+          "id": "automation",
+          "emoji": "⚡",
+          "title": "浏览器和电脑也能交给它",
+          "text": "会话里可以直接操作浏览器和本机电脑；连着远程项目时，也可以让它在你自己的电脑上跑命令。"
+        },
+        {
+          "id": "image-tray",
+          "emoji": "🖼️",
+          "title": "图片可贴上再标注",
+          "text": "粘贴或选中的图片会先在托盘里预览、圈画，发送时才上传，不用先等传完才能看。"
+        },
+        {
+          "id": "add-project",
+          "emoji": "📁",
+          "title": "新会话直接加项目",
+          "text": "新会话下拉就能添加工作区或远程项目；加远程时先选主机，再选目录。"
+        },
+        {
+          "id": "background-output",
+          "emoji": "📜",
+          "title": "后台命令输出能看见",
+          "text": "长时间跑着的命令可以在面板里看输出，不用干等；刷新也不再狂刷界面。"
+        },
+        {
+          "id": "delete-workspace",
+          "emoji": "🗑️",
+          "title": "客户端就能删工作区",
+          "text": "不用再去管理端，侧栏里就能删掉项目；删完立刻从列表消失，置顶会话也会一起带走。"
+        },
+        {
+          "id": "skills-plugins",
+          "emoji": "🧩",
+          "title": "技能和插件点了就能用",
+          "text": "装上的技能能真正被会话加载；插件斜杠命令带上插件名，面板里点一下就能跑。"
+        },
+        {
+          "id": "subscription-chip",
+          "emoji": "📊",
+          "title": "订阅余量一眼看到",
+          "text": "会话里能看到节点共享的 Claude 订阅还剩多少，不用再猜这轮额度。"
+        },
+        {
+          "id": "bug-fixes",
+          "emoji": "🔧",
+          "title": "其他稳定修复",
+          "text": "文件树会把忽略项置灰；发消息后会话立刻顶到最上；闲聊不再被插件探测卡住；上传超限会说出超出多少；内网或断网首装不再被外网清单卡住；点新任务会提前热好会话。"
+        }
+      ]
+    },
+    "en": {
+      "intro": "This release brings remote folders as projects, review-and-push, session file rewind, and browser and computer automation, plus fixes for review freezes, stalled chats, and intranet first installs.",
+      "topics": [
+        {
+          "id": "ssh-projects",
+          "emoji": "🖥️",
+          "title": "Remote folders become projects",
+          "text": "Add a directory on a registered server as a sidebar project. The file tree and terminal open on the remote host; the sidebar shows the host alias, hover reveals the host and path, and you can remove it anytime."
+        },
+        {
+          "id": "git-review",
+          "emoji": "🔍",
+          "title": "Review, commit, and push",
+          "text": "Remote projects can inspect changes, switch branches, generate a commit message, and push, with an extra confirm before pushing to the default branch. Opening review no longer pins the CPU, and large diffs or branch switches no longer freeze the app."
+        },
+        {
+          "id": "checkpoint",
+          "emoji": "⏪",
+          "title": "Rewind session file changes",
+          "text": "Files Claude changed in a session can be rolled back to a checkpoint, without digging through git history yourself."
+        },
+        {
+          "id": "automation",
+          "emoji": "⚡",
+          "title": "Browser and computer control",
+          "text": "A session can drive the browser and your computer. From a remote project, it can also run commands on your own machine."
+        },
+        {
+          "id": "image-tray",
+          "emoji": "🖼️",
+          "title": "Annotate images before sending",
+          "text": "Pasted or attached images preview in the tray so you can mark them up first; they upload only when you send."
+        },
+        {
+          "id": "add-project",
+          "emoji": "📁",
+          "title": "Add a project from a new chat",
+          "text": "The new-chat menu can add a workspace or a remote project. Remote adds pick a host first, then a directory."
+        },
+        {
+          "id": "background-output",
+          "emoji": "📜",
+          "title": "See background command output",
+          "text": "Long-running commands show their output in the panel instead of leaving you waiting; the view no longer refreshes itself every second."
+        },
+        {
+          "id": "delete-workspace",
+          "emoji": "🗑️",
+          "title": "Delete a workspace from the client",
+          "text": "Remove a project from the sidebar without going to admin. It leaves the list immediately, and pinned chats go with it."
+        },
+        {
+          "id": "skills-plugins",
+          "emoji": "🧩",
+          "title": "Skills and plugins actually run",
+          "text": "Installed skills load in the session. Plugin slash commands include the plugin name, so tapping them in the panel works."
+        },
+        {
+          "id": "subscription-chip",
+          "emoji": "📊",
+          "title": "See shared subscription remaining",
+          "text": "The session chip shows how much of the node's shared Claude subscription is left, so you are not guessing the quota."
+        },
+        {
+          "id": "bug-fixes",
+          "emoji": "🔧",
+          "title": "Stability fixes",
+          "text": "Ignored files are dimmed in the tree; a sent chat jumps to the top immediately; casual chat is no longer stalled by plugin probing; oversized uploads say how much they exceed the limit; intranet or offline first installs are no longer blocked by a public catalog; starting a new task warms the session in advance."
+        }
+      ]
+    }
+  }
+}

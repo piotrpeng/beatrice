@@ -1,0 +1,187 @@
+{
+  "readAll": "全部对话标为已读",
+  "readAllFailed": "没能将全部对话标为已读",
+  "untitled": "新对话",
+  "list": {
+    "title": "对话",
+    "new": "新建对话",
+    "pinned": "已置顶",
+    "unread": "未读",
+    "menu": "{{title}} 的更多操作",
+    "archived": "已归档",
+    "pinnedGroup": "置顶",
+    "recent": "最近",
+    "empty": "还没有对话",
+    "typing": "正在回复…",
+    "you": "你：",
+    "noMessages": "还没有消息",
+    "failed": "回复失败",
+    "noEmployees": "这个空间还没有数字员工",
+    "createEmployee": "去创建数字员工",
+    "back": "返回对话列表",
+    "needEmployee": "先创建数字员工",
+    "issueChat": "关于任务的对话",
+    "quickBar": "常用数字员工",
+    "addPinned": "添加常用数字员工",
+    "unpinEmployee": "移出常用",
+    "stopAria": "停止当前运行",
+    "stop": "停止",
+    "stopTitle": "停止这次运行？",
+    "stopKeep": "继续运行",
+    "stopConfirm": "停止运行",
+    "deleteTitle": "删除对话",
+    "deleteCancel": "取消",
+    "deleting": "删除中…",
+    "awaiting": "等你处理"
+  },
+  "menu": {
+    "rename": "重命名",
+    "pin": "置顶",
+    "unpin": "取消置顶",
+    "archive": "归档",
+    "unarchive": "取消归档",
+    "delete": "删除"
+  },
+  "delete": {
+    "title": "删除这个对话？",
+    "description": "「{{title}}」及其中的消息会被永久删除，未结束的执行也会停止，无法撤销。",
+    "confirm": "删除"
+  },
+  "failure": {
+    "generic": "这一轮失败了",
+    "dismiss": "忽略"
+  },
+  "message": {
+    "stopped": "已停止。"
+  },
+  "status": {
+    "label": "运行状态"
+  },
+  "steps": {
+    "loading": "正在读取步骤…",
+    "none": "这一轮没有中间步骤",
+    "details": "查看详情",
+    "failed": "读取步骤失败",
+    "retry": "重试"
+  },
+  "stage": {
+    "retrying": "正在重试",
+    "queued": "排队中",
+    "nodeBusy": "节点繁忙，排队中",
+    "employeeBusy": "数字员工并发名额已满，排队中",
+    "waiting": "等待工作目录",
+    "starting": "正在启动"
+  },
+  "window": {
+    "employeeSettings": "数字员工设置",
+    "newChat": "新对话",
+    "menu": "对话操作",
+    "messages": "消息",
+    "notFound": "这个对话不存在或不属于你。",
+    "noEmployees": "先创建一个数字员工，才能开始对话。",
+    "loadingOlder": "正在加载更早的消息…",
+    "renameHint": "点击重命名"
+  },
+  "project": {
+    "label": "项目上下文",
+    "none": "不挂项目"
+  },
+  "starters": {
+    "title": "对话开场建议",
+    "capabilities": {
+      "label": "你能帮我做什么？",
+      "prompt": "你最擅长帮我做什么？请简要介绍。"
+    },
+    "firstTask": {
+      "label": "建议第一个任务",
+      "prompt": "建议三个适合分配给你的实用任务。"
+    },
+    "recommend": {
+      "label": "推荐一个操作",
+      "prompt": "根据你对我的团队空间的了解，推荐一个有用的初始操作。"
+    },
+    "customize": "自定义开场建议"
+  },
+  "blocked": {
+    "archived": "对话已归档，只读。取消归档后可以继续发送。",
+    "employeeArchived": "{{name}} 已归档，不能再接收消息。",
+    "noAccess": "你已没有调用 {{name}} 的权限。",
+    "noEmployee": "这个数字员工不可用。"
+  },
+  "queue": {
+    "title": "排队中的消息",
+    "clear": "全部清除",
+    "edit": "编辑（放回输入框）",
+    "remove": "移除",
+    "steer": "引导",
+    "steerHint": "打断当前这一轮，先处理这条",
+    "steerWaiting": "当前回复开始后才能引导",
+    "steerFailed": "暂时无法引导，正在刷新队列。"
+  },
+  "slash": {
+    "label": "选择技能",
+    "group": "技能"
+  },
+  "wakeups": {
+    "heading": "对话跟进（{{count}} 项进行中）",
+    "cancel": "取消跟进",
+    "retry": "重试汇报",
+    "active": "等待中",
+    "fired": "已触发",
+    "expired": "已到期限",
+    "cancelled": "已取消",
+    "failed": "启动失败",
+    "reportFailed": "汇报失败",
+    "reportPending": "汇报已排队"
+  },
+  "input": {
+    "sendCurrentRun": "交给正在运行的这一轮",
+    "sendAfterRun": "这一轮结束后发送",
+    "label": "消息",
+    "placeholder": "给 {{name}} 发消息…",
+    "disabled": "当前不能发送",
+    "stop": "停止",
+    "send": "发送",
+    "add": "添加",
+    "attach": "附件",
+    "uploading": "正在上传…",
+    "removeProject": "移除项目上下文",
+    "removeAttachment": "移除 {{name}}",
+    "switchEmployee": "切换数字员工",
+    "removeIssueRef": "移除任务引用",
+    "sendWaitUpload": "附件上传完才能发送",
+    "regeneratePrediction": "换一句",
+    "regeneratePredictionFailed": "没能换一句建议，稍后再试"
+  },
+  "dock": {
+    "title": "私聊",
+    "new": "新对话",
+    "expand": "在对话页打开",
+    "close": "关闭",
+    "minimize": "最小化",
+    "resize": "拖动调整宽度",
+    "history": "历史对话",
+    "newReply": "新回复",
+    "othersRunning": "另有 {{count}} 个对话在回复",
+    "othersRunningShort": "{{count}} 个在回复",
+    "othersUnread": "另有 {{count}} 个对话有新回复"
+  },
+  "floating": {
+    "quickEmployee": "快捷对话助手",
+    "autoEmployee": "自动选择",
+    "title": "对话",
+    "default": "打开对话",
+    "unread": "{{count}} 条未读，打开对话",
+    "running": "数字员工正在回复，打开对话",
+    "expand": "展开",
+    "restore": "还原",
+    "setting": "显示快捷对话",
+    "settingTitle": "对话"
+  },
+  "kwork": {
+    "title": "启用团队助手 {{appName}}",
+    "hint": "跟它说目标，它帮你拆成任务、派给合适的人。",
+    "engine": "{{appName}} 用的引擎",
+    "enable": "启用"
+  }
+}

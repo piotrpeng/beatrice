@@ -1,0 +1,180 @@
+# Kwork single-host Apple Silicon (OrbStack / Docker) production stack
+#
+# Endpoints exposed to LAN:
+#   Control Plane & Admin UI: http://<AWB_HOST>:<AWB_CP_PORT>/admin/
+#   Desktop Client Server URL: http://<AWB_HOST>:<AWB_CP_PORT>
+#   Execution Node Direct URL: http://<AWB_HOST>:<AWB_NODE_PORT>
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "32m"
+    max-file: "5"
+
+services:
+  mysql:
+    image: ${AWB_MYSQL_IMAGE:-mysql:8.0}
+    container_name: kwork-mysql
+    restart: unless-stopped
+    logging: *default-logging
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD is required in .env}
+      AWB_CP_DB_PASSWORD: ${AWB_CP_DB_PASSWORD:?AWB_CP_DB_PASSWORD is required in .env}
+      AWB_NODE_DB_PASSWORD: ${AWB_NODE_DB_PASSWORD:?AWB_NODE_DB_PASSWORD is required in .env}
+    volumes:
+      - kwork-mysql-data:/var/lib/mysql
+      - ./init-mysql.sh:/docker-entrypoint-initdb.d/01-init-kwork.sh:ro
+      - ../production/sql:/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 25s
+
+  minio:
+    image: ${AWB_MINIO_IMAGE:-cgr.dev/chainguard/minio:latest}
+    container_name: kwork-minio
+    user: "0:0"
+    restart: unless-stopped
+    logging: *default-logging
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${AWB_OBJECT_STORE_ACCESS_KEY:?AWB_OBJECT_STORE_ACCESS_KEY is required in .env}
+      MINIO_ROOT_PASSWORD: ${AWB_OBJECT_STORE_SECRET_KEY:?AWB_OBJECT_STORE_SECRET_KEY is required in .env}
+    volumes:
+      - kwork-minio-data:/data
+
+  control-plane:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+      target: control-plane
+      args:
+        DEBIAN_MIRROR: ${AWB_BUILD_DEBIAN_MIRROR:-https://mirrors.ustc.edu.cn}
+        PYTHON_PACKAGE_INDEX: ${AWB_BUILD_PYTHON_INDEX:-https://mirrors.aliyun.com/pypi/simple/}
+        NPM_REGISTRY: ${AWB_ENGINE_NPM_REGISTRY:-https://registry.npmmirror.com}
+        AWB_SERVER_VERSION: ${AWB_SERVER_VERSION:-2.2.0}
+    image: kwork-control-plane:${AWB_SERVER_VERSION:-2.2.0}
+    container_name: kwork-control-plane
+    restart: unless-stopped
+    logging: *default-logging
+    depends_on:
+      mysql:
+        condition: service_healthy
+      minio:
+        condition: service_started
+    environment:
+      AWB_ROLE: control-plane
+      AWB_MYSQL_HOST: mysql
+      AWB_MYSQL_PORT: "3306"
+      AWB_MYSQL_USER: kwork_cp
+      AWB_MYSQL_PASSWORD: ${AWB_CP_DB_PASSWORD}
+      AWB_MYSQL_DATABASE: kwork_control
+      AWB_CONTROL_MYSQL_DATABASE: kwork_control
+      AWB_DATA_DIR: /data
+      AWB_ADMIN_TOKEN: ${AWB_ADMIN_TOKEN:?AWB_ADMIN_TOKEN is required in .env}
+      AWB_PUBLIC_BASE_URL: http://${AWB_HOST:-192.168.6.175}:${AWB_CP_PORT:-8787}
+      AWB_TOKEN_SIGNING_PRIVATE_KEY: /data/signing/node-token.key
+      AWB_TOKEN_SIGNING_PUBLIC_KEY: /data/signing/node-token.pub
+      AWB_OBJECT_STORE_ENDPOINT: minio:9000
+      AWB_OBJECT_STORE_ACCESS_KEY: ${AWB_OBJECT_STORE_ACCESS_KEY}
+      AWB_OBJECT_STORE_SECRET_KEY: ${AWB_OBJECT_STORE_SECRET_KEY}
+      AWB_OBJECT_STORE_BUCKET: ${AWB_OBJECT_STORE_BUCKET:-kwork}
+      AWB_OBJECT_STORE_SECURE: "false"
+      AWB_ENGINE_NPM_REGISTRY: ${AWB_ENGINE_NPM_REGISTRY:-https://registry.npmmirror.com}
+      HTTP_PROXY: ${AWB_OUTBOUND_PROXY:-http://proxy.orb.internal:8305}
+      HTTPS_PROXY: ${AWB_OUTBOUND_PROXY:-http://proxy.orb.internal:8305}
+      http_proxy: ${AWB_OUTBOUND_PROXY:-http://proxy.orb.internal:8305}
+      https_proxy: ${AWB_OUTBOUND_PROXY:-http://proxy.orb.internal:8305}
+      NO_PROXY: localhost,127.0.0.1,::1,control-plane,execution-node,mysql,minio,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,*.orb.internal,*.local
+      no_proxy: localhost,127.0.0.1,::1,control-plane,execution-node,mysql,minio,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,*.orb.internal,*.local
+      AWB_BOOTSTRAP_NODES_JSON: >-
+        [{"node_id":"node_01","name":"${AWB_NODE_NAME:-Mac-Node-01}","public_url":"http://${AWB_HOST:-192.168.6.175}:${AWB_NODE_PORT:-8789}","credential":"${AWB_NODE_CREDENTIAL:?AWB_NODE_CREDENTIAL is required in .env}"}]
+    volumes:
+      - kwork-control-data:/data
+      - kwork-signing-keys:/data/signing
+    ports:
+      - "${AWB_CP_PORT:-8787}:8788"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8788/ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  execution-node:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+      target: execution-node
+      args:
+        DEBIAN_MIRROR: ${AWB_BUILD_DEBIAN_MIRROR:-https://mirrors.ustc.edu.cn}
+        PYTHON_PACKAGE_INDEX: ${AWB_BUILD_PYTHON_INDEX:-https://mirrors.aliyun.com/pypi/simple/}
+        NPM_REGISTRY: ${AWB_ENGINE_NPM_REGISTRY:-https://registry.npmmirror.com}
+        OBSCURA_RELEASE_BASE: ${AWB_BUILD_OBSCURA_RELEASE_BASE:-https://github.com/h4ckf0r0day/obscura/releases/download}
+        AWB_SERVER_VERSION: ${AWB_SERVER_VERSION:-2.2.0}
+    image: kwork-execution-node:${AWB_SERVER_VERSION:-2.2.0}
+    container_name: kwork-node
+    restart: unless-stopped
+    logging: *default-logging
+    depends_on:
+      control-plane:
+        condition: service_healthy
+    environment:
+      AWB_ROLE: execution-node
+      AWB_MYSQL_HOST: mysql
+      AWB_MYSQL_PORT: "3306"
+      AWB_MYSQL_USER: kwork_node_01
+      AWB_MYSQL_PASSWORD: ${AWB_NODE_DB_PASSWORD}
+      AWB_MYSQL_DATABASE: kwork_node_01
+      AWB_DATA_DIR: /data
+      AWB_NODE_ID: node_01
+      AWB_NODE_NAME: ${AWB_NODE_NAME:-Mac-Node-01}
+      AWB_NODE_PUBLIC_URL: http://${AWB_HOST:-192.168.6.175}:${AWB_NODE_PORT:-8789}
+      AWB_NODE_MANAGEMENT_URL: http://execution-node:8788
+      AWB_CONTROL_PLANE_URL: http://control-plane:8788
+      AWB_NODE_CREDENTIAL: ${AWB_NODE_CREDENTIAL}
+      AWB_ADMIN_TOKEN: ${AWB_ADMIN_TOKEN}
+      AWB_TOKEN_SIGNING_PUBLIC_KEY: /keys/node-token.pub
+      AWB_CC_MGR_BUNDLE: /opt/awb/cc-mgr/cc-mgr.mjs
+      AWB_CC_MGR_ENABLED: "true"
+      AWB_ISOLATION_SANDBOX: bwrap
+      AWB_CODEX_LOGIN_DIR: /codex-login
+      AWB_ENGINE_NPM_REGISTRY: ${AWB_ENGINE_NPM_REGISTRY:-https://registry.npmmirror.com}
+      HTTP_PROXY: ${AWB_OUTBOUND_PROXY:-http://proxy.orb.internal:8305}
+      HTTPS_PROXY: ${AWB_OUTBOUND_PROXY:-http://proxy.orb.internal:8305}
+      http_proxy: ${AWB_OUTBOUND_PROXY:-http://proxy.orb.internal:8305}
+      https_proxy: ${AWB_OUTBOUND_PROXY:-http://proxy.orb.internal:8305}
+      NO_PROXY: localhost,127.0.0.1,::1,control-plane,execution-node,mysql,minio,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,*.orb.internal,*.local
+      no_proxy: localhost,127.0.0.1,::1,control-plane,execution-node,mysql,minio,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,*.orb.internal,*.local
+      AWB_ISOLATION_ENV_ALLOWLIST: PATH,HOME,USER,LOGNAME,SHELL,TERM,LANG,LC_ALL,TZ,TMPDIR,NODE_OPTIONS,CLAUDE_CODE_ENTRYPOINT,CLAUDE_CODE_IDE_SKIP_AUTO_INSTALL,CODEX_HOME,XDT_CODEX_API_KEY,HTTP_PROXY,HTTPS_PROXY,NO_PROXY,http_proxy,https_proxy,no_proxy
+    volumes:
+      - kwork-node-data:/data
+      - kwork-signing-keys:/keys:ro
+      - kwork-claude-login:/root/.claude
+      - kwork-codex-login:/codex-login
+    ports:
+      - "${AWB_NODE_PORT:-8789}:8788"
+    cap_add: [SYS_ADMIN, SYS_PTRACE]
+    security_opt: [seccomp=unconfined, apparmor=unconfined]
+    init: true
+    pids_limit: 32768
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8788/ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 40s
+
+volumes:
+  kwork-mysql-data:
+  kwork-minio-data:
+  kwork-control-data:
+  kwork-signing-keys:
+  kwork-node-data:
+  kwork-claude-login:
+  kwork-codex-login:

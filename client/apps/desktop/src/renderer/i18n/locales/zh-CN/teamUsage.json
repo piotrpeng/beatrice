@@ -1,0 +1,169 @@
+{
+  "page": {
+    "title": "用量",
+    "refresh": "刷新",
+    "range": "时间范围",
+    "project": "项目",
+    "allProjects": "全部项目",
+    "clearProject": "清除项目筛选，看全部项目",
+    "timezoneUpdated": "{{tz}} · 更新于 {{time}}"
+  },
+  "tabs": {
+    "usage": "概览",
+    "errors": "错误"
+  },
+  "range": {
+    "days": "{{count}} 天"
+  },
+  "kpi": {
+    "cost": "费用 · {{count}} 天",
+    "tokens": "Tokens · {{count}} 天",
+    "tokensHint": "输入 {{input}} · 输出 {{output}}",
+    "time": "运行时长 · {{count}} 天",
+    "timeHint": "{{runs}} 次运行",
+    "runs": "运行 · {{count}} 天",
+    "runsHint": "失败 {{failed}} · 涉及 {{issues}} 个任务",
+    "title": "总计",
+    "unpriced": "未计价",
+    "unpricedHint": "用到的模型没有配置单价，费用按 0 计；用量看 Tokens 和运行时长。"
+  },
+  "trend": {
+    "title": "趋势",
+    "grain": "粒度",
+    "metric": "指标",
+    "daily": "按天",
+    "weekly": "按周",
+    "cost": "费用",
+    "tokens": "Tokens",
+    "time": "时长",
+    "runs": "运行",
+    "series": {
+      "completed": "成功",
+      "failed": "失败",
+      "cancelled": "已停止"
+    },
+    "empty": {
+      "cost": "所选时间内没有费用记录",
+      "tokens": "所选时间内没有 Tokens 记录",
+      "time": "所选时间内没有运行时长记录",
+      "runs": "所选时间内没有运行"
+    }
+  },
+  "leaderboard": {
+    "squads": "小队用量",
+    "squad": "小队",
+    "title": "按数字员工",
+    "empty": "这段时间没有运行。",
+    "employee": "数字员工",
+    "relative": "相对用量",
+    "sortLabel": "对比指标",
+    "showAll": "显示全部",
+    "showLess": "收起",
+    "countHint": "显示 {{visible}} / {{total}} 位数字员工",
+    "cost": "费用",
+    "tokens": "Tokens",
+    "time": "运行时长",
+    "runs": "运行",
+    "restricted": "受限的数字员工",
+    "deleted": "已删除的数字员工",
+    "archived": "已归档",
+    "failed": "失败",
+    "openEmployee": "打开数字员工详情"
+  },
+  "empty": {
+    "title": "还没有用量",
+    "projectTitle": "这个项目在所选时间内没有运行",
+    "projectBody": "换个时间范围，或回到「全部项目」看整个团队空间的用量。"
+  },
+  "errors": {
+    "failed": "失败运行 · {{count}} 天",
+    "failedHint": "共 {{total}} 次已结束的运行",
+    "rate": "失败率",
+    "affected": "受影响的数字员工 · {{count}} 天",
+    "affectedHint": "最多：{{name}} · {{count}} 次",
+    "trend": "失败趋势",
+    "byReason": "按原因",
+    "byEmployee": "按数字员工",
+    "none": "这段时间没有失败。",
+    "colReason": "原因",
+    "colFailed": "失败",
+    "colRuns": "运行",
+    "colRunsHint": "这段时间已结束的运行数",
+    "showRuns": "列出这些失败的运行",
+    "runsTitle": "失败的运行 · {{filter}}",
+    "closeRuns": "收起失败的运行",
+    "runsHidden": "另有 {{parts}}，没有列出。",
+    "runsEmpty": "这些失败的运行都列不出来：{{parts}}。",
+    "noIssue": "不在任务上的运行",
+    "openRun": "打开任务",
+    "transcript": "执行记录",
+    "visibleOf": "可查看 {{shown}} / 共 {{total}}",
+    "hidden": {
+      "restricted_employee": "{{count}} 次属于你看不到的私有数字员工",
+      "private_chat": "{{count}} 次在别人的私有对话里",
+      "deleted_chat": "{{count}} 次在已删除的对话里",
+      "limit": "{{count}} 次较早的超出了列表上限（最多 200 条）"
+    },
+    "hiddenJoin": "、",
+    "issueDeleted": "任务已删除",
+    "chat": "对话：{{title}}",
+    "untitledChat": "未命名对话",
+    "openChat": "打开这段对话",
+    "sortLabel": "按数字员工排序依据",
+    "sortFailed": "失败数",
+    "sortRate": "失败率",
+    "mix": "失败构成",
+    "mixCount": "{{count}} 次失败",
+    "smallSample": "运行不足 {{count}} 次，失败率仅供参考"
+  },
+  "duration": {
+    "lessThanMinute": "<1 分钟",
+    "minutes": "{{m}} 分钟",
+    "hoursMinutes": "{{h}} 小时 {{m}} 分钟",
+    "tick": {
+      "seconds": "{{n}} 秒",
+      "minutes": "{{n}} 分钟",
+      "hours": "{{n}} 小时"
+    }
+  },
+  "status": {
+    "completed": "已完成",
+    "failed": "失败",
+    "cancelled": "已停止"
+  },
+  "employee": {
+    "title": "用量",
+    "cost": "费用",
+    "tokens": "Tokens",
+    "runs": "运行",
+    "time": "运行时长",
+    "failed": "失败 {{count}}",
+    "chart": "每日费用",
+    "successRate": "成功率",
+    "successHint": "成功率按成功和失败的运行计算，不包含已停止的运行。",
+    "successUnavailable": "这段时间没有成功或失败的运行，算不出成功率。",
+    "avgDuration": "平均耗时"
+  },
+  "reasons": {
+    "cancelled": "已停止",
+    "unclassified": "未分类",
+    "queued_expired": "排队超时",
+    "timeout": "超时",
+    "codex_semantic_inactivity": "长时间无输出",
+    "resume_invalid": "会话续接失效",
+    "idle_watchdog": "无响应被停下",
+    "runtime_offline": "节点离线",
+    "runtime_recovery": "节点重启中断",
+    "environment_prepare_failed": "工位准备失败",
+    "agent_error_unknown": "引擎出错",
+    "agent_error_context_overflow": "上下文超长",
+    "agent_error_model_not_found_or_unavailable": "模型不可用",
+    "agent_error_process_failure": "引擎进程崩溃",
+    "agent_error_provider_auth_or_access": "模型服务认证失败",
+    "agent_error_provider_capacity_or_rate_limit": "模型服务限流",
+    "agent_error_provider_network": "模型服务网络错误",
+    "agent_error_provider_quota_limit": "模型额度不足",
+    "agent_error_provider_server_error": "模型服务出错",
+    "quota_window_exhausted": "{{appName}} 5 小时额度用完"
+  }
+}

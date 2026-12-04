@@ -1,0 +1,155 @@
+/* 平台设置（左分区导航 + 右内容）+ 模型目录 / 模型分组 / 额度页的专用件（mp- 前缀）。
+ * 区块、字段网格用 styles.css「信息层次」段的 .section / .fields；这里只补布局和这几页专用的件。 */
+
+.set-shell { display: grid; grid-template-columns: 206px minmax(0, 1fr); margin: 0 -34px; min-height: 100%; }
+.set-nav { position: sticky; top: 52px; align-self: start; padding: 24px 14px 0 24px; }
+.set-nav h1 { font-size: 16px; font-weight: 600; line-height: 24px; letter-spacing: -0.01em; margin: 0 0 15px; padding: 0 10px; }
+.set-nav .grp { margin-bottom: 0; }
+.set-nav .nav { height: 29px; }
+
+.set-c { padding: 24px 34px 103px 14px; min-width: 0; }
+.set-in { display: flex; flex-direction: column; gap: 24px; }
+@media (max-width: 860px) {
+  .set-shell { grid-template-columns: 1fr; }
+  .set-nav { position: static; padding: 14px 21px 0; }
+  .set-nav .grp { flex-direction: row; flex-wrap: wrap; }
+  .set-nav .nav { width: auto; }
+  .set-c { padding: 14px 21px 55px; }
+}
+
+/* 卡片里非 srow 的内容块：行间同款 1px 线 */
+.card > .set-note, .card > .table-wrap { border-top: 1px solid var(--line); }
+.card > :is(.set-note, .table-wrap, .srow):first-child { border-top: 0; }
+.set-note { display: flex; align-items: baseline; gap: 7px; padding: 10px 0; font-size: 11.5px; line-height: 1.5; color: var(--t3); }
+.set-note .dot { flex: none; }
+.set-note.err { color: var(--bad-fg); }
+.srow-ctl input[type='number'] { width: 103px; text-align: right; }
+.srow-ctl input.sinput { width: 258px; }
+.srow-ctl select { min-width: 172px; }
+.srow-secret { display: flex; align-items: center; gap: 7px; }
+.srow-secret input { width: 189px; }
+
+/* 卡片里的表格不再套一层边框 */
+.card > .table-wrap { margin: 0; border: 0; border-radius: 0; background: none; }
+
+/* 非 srow 内容后面的 srow 也要有分隔线（srow 之间的线由 styles.css 画） */
+.card > :is(.set-note, .table-wrap) + .srow { border-top: 1px solid var(--line); }
+
+/* 左导航上的「有未保存修改」小点 */
+.set-dot { display: inline-block; width: 5px; height: 5px; margin-left: 7px; border-radius: 50%; background: var(--warn); vertical-align: middle; }
+
+/* 平台设置底部浮条 */
+.mp-dirtybar { position: sticky; bottom: 14px; z-index: 6; display: flex; align-items: center; justify-content: flex-end; gap: 7px; padding: 7px 7px 7px 14px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--card); box-shadow: var(--menu); font-size: 12.5px; color: var(--t2); }
+.mp-dirtybar > span { margin-right: auto; }
+
+/* 通用小件 */
+.mp-hint { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--t4); }
+.mp-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 0 2px 10px; border-left: 2px solid var(--line-strong); font-size: 12.5px; color: var(--t2); }
+.mp-tools { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.mp-tools .input { width: 172px; }
+.mp-members-search { width: 100%; margin-bottom: 7px; }
+.mp-wrapHead .section-head { flex-wrap: wrap; }
+/* 表格行高 ≥44，主列 14 / 次要列 13·t3 */
+.mp-t th { padding: 9px 14px; }
+.mp-t td { height: 38px; padding: 5px 14px; font-size: 13.5px; }
+.mp-t td.sub { font-size: 12.5px; color: var(--t3); }
+.mp-t .tag { margin-left: 5px; }
+
+/* 模型目录：列表页 + 右侧详情抽屉 */
+.mp-list-wrap { display: contents; }
+.mp-star { margin-right: 3px; color: var(--warn); font-size: 11.5px; }
+.mp-drawer-mask { position: fixed; inset: 0; z-index: 40; background: var(--overlay); animation: fade-in 0.15s ease; }
+.mp-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 41; display: flex; flex-direction: column; width: min(361px, 100vw); background: var(--card); border-left: 1px solid var(--line); box-shadow: var(--menu); outline: none; animation: mp-drawer-in 0.18s cubic-bezier(0.4, 0, 0.2, 1); }
+@keyframes mp-drawer-in { from { transform: translateX(24px); opacity: 0; } }
+.mp-drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 14px 14px 10px; border-bottom: 1px solid var(--line); }
+.mp-drawer-title { min-width: 0; }
+.mp-drawer-title h2 { margin: 0 0 2px; font-size: 16px; font-weight: 600; line-height: 22px; overflow-wrap: anywhere; }
+.mp-drawer-title .tag { margin-left: 7px; font-size: 11.5px; font-weight: 400; vertical-align: 2px; }
+.mp-drawer-title .mono { font-size: 11.5px; color: var(--t3); }
+.mp-drawer-body { display: flex; flex-direction: column; gap: 17px; flex: 1; min-height: 0; padding: 14px; overflow: auto; }
+.mp-dactions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.mp-dfoot { display: flex; flex-direction: column; gap: 3px; }
+.mp-chips { display: inline-flex; gap: 5px; flex-wrap: wrap; }
+.mp-wrap { flex-wrap: wrap; }
+
+/* 模型分组：权限矩阵 */
+.mp-matrix-wrap { overflow: auto; max-height: calc(100vh - 241px); }
+.mp-matrix { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
+.mp-matrix th, .mp-matrix td { background: var(--card); }
+.mp-matrix thead th { position: sticky; top: 0; z-index: 2; vertical-align: top; padding: 9px 10px; }
+.mp-matrix .mp-mcol-model { position: sticky; left: 0; z-index: 3; min-width: 189px; }
+.mp-matrix thead .mp-mcol-model { z-index: 4; }
+.mp-mcol { min-width: 114px; text-align: center; }
+.mp-mhead { display: flex; align-items: flex-start; justify-content: center; gap: 3px; }
+.mp-mname { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.mp-mname b { max-width: 103px; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; font-weight: 500; color: var(--t1); }
+.mp-mname span { font-size: 11.5px; font-weight: 400; color: var(--t3); white-space: nowrap; }
+.mp-mcell { text-align: center; }
+.mp-mid { font-size: 13.5px; }
+.mp-msub { display: block; font-size: 11.5px; color: var(--t3); }
+.mp-foot { margin: 0; padding: 10px 0; }
+.mp-matrix tbody tr:hover td { background: var(--hover-soft, var(--card)); }
+
+/* 额度页：本档用量 = 格内填充条 + Token 数 */
+.mp-used { display: inline-flex; align-items: center; gap: 9px; }
+.mp-used .meter.fill { width: 155px; max-width: 155px; }
+.mp-used > span:last-child { font-size: 12.5px; color: var(--t3); font-variant-numeric: tabular-nums; }
+
+/* 额度重置记录：抽屉和账号用量页共用的两行列表 */
+.qr-list { margin: 0; padding: 0; list-style: none; }
+.qr-list li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+.qr-list li:last-child { border-bottom: 0; }
+.qr-top { display: flex; align-items: baseline; justify-content: space-between; gap: 7px; }
+.qr-top > :last-child { flex-shrink: 0; color: var(--t3); font-size: 11.5px; }
+.qr-sub { margin-top: 2px; font-size: 11.5px; color: var(--t3); }
+.aside-stat-act { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+
+/* 模型卡片墙 */
+.mp-card.on { border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-soft); }
+.mp-ava { width: 31px !important; height: 31px !important; border-radius: 8px !important; font-weight: 600; }
+.mp-ava.claude, .mp-ava.codex { background: var(--chip); color: var(--t2); }
+.mp-card .efforts { display: flex; flex-wrap: wrap; gap: 5px; }
+.mp-card .efforts span { display: inline-flex; align-items: center; height: 19px; padding: 0 7px; border-radius: 5px; border: 1px solid var(--line); background: var(--card-soft); color: var(--t3); font-size: 11.5px; font-weight: 500; }
+.mp-card .efforts span + span::before { content: none; }
+.mp-card .efforts .on { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent-fg); }
+.mp-card .efforts .on::after { content: '默认'; margin-left: 3px; font-size: 11px; opacity: .8; }
+.mp-go { color: var(--t4); transition: color .15s; }
+.mp-card:hover .mp-go { color: var(--accent-fg); }
+.mp-card .ent-kv dd.mp-small { font-family: var(--font); font-size: 12.5px; font-weight: 500; }
+.mp-efforts { min-height: 15px; font-size: 11.5px; }
+
+/* 模型卡：近 7 天用量 */
+.mp-usage-sum { display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-size: 12.5px; color: var(--t2); }
+.mp-usage-sum b { color: var(--t1); font-weight: 600; }
+.mp-usage-sum .sp { flex: 1; }
+.mp-use { display: flex; flex-direction: column; gap: 4px; }
+.mp-use-top, .mp-use-sub { display: flex; justify-content: space-between; gap: 7px; font-size: 11.5px; color: var(--t3); font-variant-numeric: tabular-nums; }
+.mp-use-top b { font-family: var(--font-num); font-size: 12.5px; font-weight: 600; color: var(--t1); }
+.mp-use-track { height: 3px; border-radius: 2px; background: var(--chip); overflow: hidden; }
+.mp-use-track i { display: block; height: 100%; border-radius: 2px; background: var(--d1); }
+.mp-use.idle .mp-use-top span { color: var(--t3); }
+.md-use-top { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--t2); }
+.md-use-top b { font-family: var(--font-num); color: var(--t1); }
+.md-use-kv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 10px 0 0; }
+.md-use-kv > span { display: flex; flex-direction: column; gap: 3px; }
+.md-use-kv > span + span { box-shadow: -1px 0 0 var(--line-soft); padding-left: 10px; }
+.md-use-kv em { font-style: normal; font-size: 11px; color: var(--t3); }
+.md-use-kv b { font-family: var(--font-num); font-size: 14px; font-weight: 600; color: var(--t1); }
+.md-use-idle { margin: 0; font-size: 12px; color: var(--t3); }
+
+/* 模型分组卡 */
+.mg-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(224px, 1fr)); gap: 10px; }
+.mg-card { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: var(--r-card); border: 1px solid var(--line); background: var(--card); cursor: pointer; transition: border-color .15s; }
+.mg-card:hover { border-color: var(--line-strong); }
+.mg-card.def { border-color: var(--line-strong); }
+.mg-top { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+.mg-top b { font-size: 13.5px; font-weight: 600; color: var(--t1); }
+.mg-body { display: flex; align-items: center; gap: 14px; }
+.mg-body .ring-l { font-size: 11px; }
+.mg-facts { display: grid; grid-template-columns: 1fr 1fr; flex: 1; }
+.mg-facts > span { display: flex; flex-direction: column; gap: 2px; }
+.mg-facts > span + span { box-shadow: -1px 0 0 var(--line-soft); padding-left: 10px; }
+.mg-facts em { font-style: normal; font-size: 11px; color: var(--t3); }
+.mg-facts b { font-family: var(--font-num); font-size: 15px; font-weight: 600; color: var(--t1); }
+.mg-engines { display: flex; gap: 10px; padding-top: 9px; border-top: 1px solid var(--line-soft); font-size: 11.5px; color: var(--t3); }
+.mg-desc { font-size: 11.5px; color: var(--t3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -1,0 +1,4 @@
+description = "Kwork 桥接插件：长轮询 Kwork 控制面，代发 E10 工作消息、上传下载文件"
+
+dependencies {
+}

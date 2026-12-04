@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "contentByLocale": {
+    "zh-CN": {
+      "intro": "本次更新带来文件内容搜索、中文聊天记录搜索和服务器项目上传，并修了服务器项目对话断片、动不动断线、第一条消息卡住、文件名被改掉这些问题。",
+      "topics": [
+        {
+          "id": "file-search",
+          "emoji": "🔎",
+          "title": "文件树能搜文件内容",
+          "text": "项目文件树里的搜索会查文件里的文字，普通项目和服务器项目都能用，隐藏文件也能搜到。有一个文件读不了、或者某个文件特别大，都不会把整次搜索带崩。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "chat-search",
+          "emoji": "💬",
+          "title": "中文聊天记录能搜到了",
+          "text": "以前搜中文，常常只有整句对得上，句中的词找不到，夹在中文里的英文也一样。现在搜片段就能对上。聊天特别多的话，升级后第一次打开会稍慢一点，是在重建搜索。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "semantic-index",
+          "emoji": "🧠",
+          "title": "可以按意思搜聊天",
+          "text": "聊天记录的语义搜索以前对 Kwork 账号是关掉的，现在可以打开，按意思找，不只能按原句。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "ssh-upload",
+          "emoji": "🖥️",
+          "title": "服务器项目可以上传文件",
+          "text": "服务器项目的文件树能直接往里面传文件。远端读写、搜索、建文件夹也补齐了，改文件时不会轻易把整份盖掉。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "ssh-context",
+          "emoji": "🧵",
+          "title": "服务器项目的对话不会再断片",
+          "text": "隔一段时间回来接着聊，它有时候已经把前面说过的忘光了，之前定下来的结论要重新讲一遍。现在会接着原来那条对话往下走。只有服务器项目会碰到这个问题，普通项目不受影响。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "ssh-speed",
+          "emoji": "⚡",
+          "title": "连服务器更快更稳",
+          "text": "在服务器上跑命令、传文件明显快了。忙的时候会排队等，不会把同时发出去的几条直接打失败。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "host-tools",
+          "emoji": "💻",
+          "title": "本机找文件、搜内容补齐了",
+          "text": "让它在你电脑上按名字找文件、在文件里搜字，跟平时在项目里用的那套对上了。本机跑命令也快了很多。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "first-message",
+          "emoji": "🚀",
+          "title": "回车立刻出气泡",
+          "text": "发出去的第一条消息不再先卡一下。切到另一条对话、输入第一条斜杠命令，也不会再等一拍。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "reconnect",
+          "emoji": "🔌",
+          "title": "不再动不动就断线",
+          "text": "电脑休眠、或者闲置一会儿，对话不再被误判成掉线。终端半开着卡住、没有任何提示的情况修好了；连不上时也不会把整个窗口关掉。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "filenames",
+          "emoji": "📎",
+          "title": "文件保住原来的名字",
+          "text": "传到项目里的附件、从外面接进来的文件，都按原名保存。复制图片视频、导出远程文件、把对话存成网页，也不再带一串看不懂的缓存名或随机前缀。导出网页会用这条对话的标题当文件名。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "jump-session",
+          "emoji": "🔗",
+          "title": "任务链接可以直接跳",
+          "text": "粘一条任务链接就能打开对应对话，不必再拆出一串编号。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "outside-files",
+          "emoji": "📂",
+          "title": "项目外的文件也能点开",
+          "text": "聊天里点到项目外面的文件，不再一律被拒绝。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "send-to-session",
+          "emoji": "↪️",
+          "title": "发到另一条对话时目录能对上",
+          "text": "把话发到另一条对话时，会落在那条对话自己的工作目录里，不再跑偏。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "scheduler",
+          "emoji": "⏱️",
+          "title": "定时任务不再误报不能跑",
+          "text": "远程项目和服务器项目上的定时任务，不会再因为你电脑上没装某家模型就说跑不了。开始前的检查也会真的在项目里执行。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "edit-resend",
+          "emoji": "✏️",
+          "title": "改完再发会先停干净",
+          "text": "改一条已经发出去的消息再发送，会先把上一轮停掉，不会一边还在回、一边又开一轮。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "bg-command",
+          "emoji": "🖳",
+          "title": "后台命令能看到原文",
+          "text": "对话里的后台命令点开以后，能看到当时真正跑的那条命令。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "context-card",
+          "emoji": "🎨",
+          "title": "容量卡片跟着主题变色",
+          "text": "上下文还剩多少的小卡片，会跟着浅色、深色主题一起变，不再永远是同一套颜色。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "suggestion-toggle",
+          "emoji": "✨",
+          "title": "设置里不再有两个推荐开关",
+          "text": "输入框「推荐下一句」在设置里以前出现两次，现在只留一处。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "usage-heatmap",
+          "emoji": "📊",
+          "title": "用量热力图能看出是哪个月",
+          "text": "用量页热力图下面补了月份，扫一眼就知道每一段对应哪个月。",
+          "contributors": ["Marcus"]
+        }
+      ]
+    },
+    "en": {
+      "intro": "This release brings search inside project files, working Chinese chat search, and uploads into server projects, plus fixes for server-project chats losing their context, surprise disconnects, a stuck first bubble, and files that lost their names.",
+      "topics": [
+        {
+          "id": "file-search",
+          "emoji": "🔎",
+          "title": "The file tree searches inside files",
+          "text": "Search in the project file tree now looks through file contents, in ordinary projects and server projects alike, including hidden files. One unreadable file, or one oversized file, no longer takes the whole search down with it.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "chat-search",
+          "emoji": "💬",
+          "title": "Chinese chat history is searchable",
+          "text": "Chinese search used to match only a whole sentence. Mid-sentence words now hit, including English sitting inside Chinese. If you have a long history, the first launch after upgrading may take a moment while search is rebuilt.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "semantic-index",
+          "emoji": "🧠",
+          "title": "Search chats by meaning",
+          "text": "Semantic search for chat history was off for Kwork accounts. You can turn it on now and find conversations by meaning, not only by the original wording.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "ssh-upload",
+          "emoji": "🖥️",
+          "title": "Upload into a server project",
+          "text": "The file tree on a server project can take uploads. Remote read, write, search, and creating folders are filled in, without casually overwriting a whole file.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "ssh-context",
+          "emoji": "🧵",
+          "title": "Server-project chats keep their context",
+          "text": "Coming back to a server-project chat after a break could start it from scratch, with everything you had already settled forgotten. It now picks up the same conversation. Only server projects were affected.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "ssh-speed",
+          "emoji": "⚡",
+          "title": "Server work is faster and steadier",
+          "text": "Commands and file transfers on a server are noticeably quicker. When the connection is busy, work queues instead of failing several commands at once.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "host-tools",
+          "emoji": "💻",
+          "title": "Finding files on your own machine caught up",
+          "text": "Asking it to find files by name or search inside them on your computer now matches the same kind of tools you already use in a project. Commands on your own machine are much faster too.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "first-message",
+          "emoji": "🚀",
+          "title": "The first bubble appears on Enter",
+          "text": "The first message no longer pauses before showing a bubble. Switching chats, or typing the first slash command, no longer waits a beat either.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "reconnect",
+          "emoji": "🔌",
+          "title": "Chats stop dropping for no reason",
+          "text": "Sleeping the computer or leaving it idle no longer gets mistaken for a disconnect. A half-open terminal no longer hangs with no explanation, and a dropped connection no longer closes the whole window.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "filenames",
+          "emoji": "📎",
+          "title": "Files keep their names",
+          "text": "Attachments saved into a project and files coming in from outside land under the original name. Copying pictures or video, exporting a remote file, or saving a chat as a web page no longer tacks on a cache name or random prefix. The web export uses the chat title as the file name.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "jump-session",
+          "emoji": "🔗",
+          "title": "Task links open the right chat",
+          "text": "Paste a task link to open that conversation instead of extracting a bare id.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "outside-files",
+          "emoji": "📂",
+          "title": "Files outside the project can be opened",
+          "text": "Clicking a file outside the project in a chat is no longer refused every time.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "send-to-session",
+          "emoji": "↪️",
+          "title": "Sending into another chat keeps the folder lined up",
+          "text": "When a message is sent into another chat, it lands in that chat's own working folder instead of going somewhere else.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "scheduler",
+          "emoji": "⏱️",
+          "title": "Scheduled tasks stop claiming they cannot run",
+          "text": "On remote and server projects, a scheduled task no longer says it cannot run because a model is missing on your own machine, and the checks before it starts actually run in the project.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "edit-resend",
+          "emoji": "✏️",
+          "title": "Edit-and-resend stops the previous turn first",
+          "text": "Changing a sent message and sending it again stops the previous reply first, instead of letting the old turn keep going while a new one starts.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "bg-command",
+          "emoji": "🖳",
+          "title": "Background commands show the original command",
+          "text": "Opening a background command in the chat now shows the command that actually ran.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "context-card",
+          "emoji": "🎨",
+          "title": "The capacity card follows the theme",
+          "text": "The little card that shows how much context is left now matches light and dark theme, instead of keeping one set of colors.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "suggestion-toggle",
+          "emoji": "✨",
+          "title": "Settings no longer have two suggestion switches",
+          "text": "The next-line suggestion setting used to appear twice. There is only one now.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "usage-heatmap",
+          "emoji": "📊",
+          "title": "The usage heatmap now shows months",
+          "text": "The heatmap on the usage page has month labels underneath, so you can tell which stretch of squares belongs to which month.",
+          "contributors": ["Marcus"]
+        }
+      ]
+    }
+  }
+}

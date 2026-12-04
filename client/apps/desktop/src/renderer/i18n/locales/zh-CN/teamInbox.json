@@ -1,0 +1,316 @@
+{
+  "page": {
+    "title": "收件箱"
+  },
+  "menu": {
+    "compact": "紧凑显示",
+    "archive_all_confirmation": "将此团队空间收件箱中的全部活跃通知移到「已归档」。",
+    "more": "收件箱操作",
+    "view_snoozed": "查看已延后",
+    "view_archived": "查看已归档",
+    "mark_all_read": "全部标为已读",
+    "archive_all": "归档全部",
+    "archive_all_read": "归档全部已读",
+    "archive_completed": "归档已完成任务的通知"
+  },
+  "filters": {
+    "received_dates": "收到时间",
+    "received": {
+      "today": "今天",
+      "last_7_days": "最近 7 天",
+      "last_30_days": "最近 30 天"
+    },
+    "agents_working": "有数字员工在工作",
+    "excludeSelected": "排除选中的值",
+    "typeGroups": {
+      "mention": "提及",
+      "comment": "评论",
+      "assign": "指派",
+      "review": "审核",
+      "change": "任务变更",
+      "run": "运行",
+      "system": "系统"
+    },
+    "tooltip": "筛选收件箱",
+    "unread_only": "只看未读",
+    "no_agents_working": "没有数字员工在工作",
+    "status": "状态",
+    "priority": "优先级",
+    "from": "来自",
+    "clear": "清除筛选",
+    "empty": "没有符合筛选条件的通知",
+    "types": "通知类型",
+    "projects": "项目",
+    "assignees": "负责人",
+    "labels": "标签",
+    "due_dates": "截止日期",
+    "none": "无",
+    "dates": {
+      "none": "无截止日期",
+      "overdue": "已逾期",
+      "today": "今天",
+      "next_week": "七天内"
+    }
+  },
+  "context_menu": {
+    "unsubscribe_archive": "取消订阅并归档",
+    "open": "打开",
+    "mark_read": "标为已读",
+    "mark_unread": "标为未读",
+    "archive": "归档",
+    "unarchive": "取消归档"
+  },
+  "list": {
+    "back_to_inbox": "返回收件箱",
+    "empty": "暂无通知",
+    "archived_title": "已归档",
+    "archived_empty": "暂无已归档通知",
+    "archive_tooltip": "归档",
+    "unarchive_tooltip": "取消归档",
+    "actions_aria": "通知操作",
+    "system": "系统",
+    "time": {
+      "just_now": "刚刚",
+      "minutes": "{{count}} 分钟",
+      "hours": "{{count}} 小时",
+      "days": "{{count}} 天"
+    },
+    "notification_settings": "通知设置",
+    "failed_badge": "执行失败",
+    "unread": "未读",
+    "load_more": "加载更多",
+    "loading_more": "加载中…",
+    "retry": "重试",
+    "activity_running": "工作中",
+    "activity_queued": "排队中"
+  },
+  "detail": {
+    "archived_triggered": "启动数字员工后已归档",
+    "archived_terminal": "更改状态后已归档",
+    "next_notification": "下一条通知",
+    "select_prompt": "选择一条通知查看详情",
+    "open_issue": "在任务页打开",
+    "open_goal": "在目标页打开",
+    "retry_with_context": "保留上下文重试",
+    "original_input": "原始输入",
+    "edit_advanced": "在完整表单中编辑"
+  },
+  "types": {
+    "issue_assigned": "已分配",
+    "issue_subscribed": "已订阅",
+    "unassigned": "已取消分配",
+    "assignee_changed": "负责人已更改",
+    "status_changed": "状态已更改",
+    "priority_changed": "优先级已更改",
+    "start_date_changed": "开始日期已更改",
+    "due_date_changed": "截止日期已更改",
+    "new_comment": "新评论",
+    "mentioned": "提及了你",
+    "review_requested": "请求审阅",
+    "task_completed": "运行已完成",
+    "task_failed": "运行失败",
+    "agent_blocked": "数字员工被卡住",
+    "agent_completed": "数字员工已完成",
+    "reaction_added": "添加了表情回应",
+    "quick_create_done": "通过数字员工创建",
+    "quick_create_failed": "通过数字员工创建失败",
+    "quick_create_unconfirmed": "创建结果未确认",
+    "autopilot_paused": "自动化已暂停",
+    "autopilot_quota_exceeded": "自动化执行次数已用完",
+    "children_done": "子任务已全部结束",
+    "unblock_resolved": "前置任务已全部结束",
+    "unblock_request": "在等你处理",
+    "quota_warning": "5 小时额度快用完了",
+    "quota_exhausted": "5 小时额度已用完",
+    "handoff_stalled": "交接后仍没人推进",
+    "goal_paused": "目标已暂停",
+    "goal_achieved": "目标已达成",
+    "goal_digest": "目标每日进展",
+    "goal_budget_warning": "目标额度快用完了",
+    "agent_hop_limit": "数字员工互相 @ 已停下",
+    "issue_created": "创建了任务",
+    "snooze_due": "延后时间到了"
+  },
+  "labels": {
+    "set_status_to": "状态设为",
+    "set_priority_to": "优先级设为",
+    "assigned_to": "分配给 {{name}}",
+    "removed_assignee": "移除了负责人",
+    "reassigned_to": "负责人改为 {{name}}",
+    "set_start_date_to": "开始日期设为 {{date}}",
+    "removed_start_date": "移除了开始日期",
+    "set_due_date_to": "截止日期设为 {{date}}",
+    "removed_due_date": "移除了截止日期",
+    "reacted_to_comment": "用 {{emoji}} 回应了你的评论",
+    "reacted_to_issue": "用 {{emoji}} 回应了你的任务",
+    "children_done_stage": "第 {{stage}} 阶段的子任务已全部结束",
+    "children_done_total": "{{total}} 个子任务已全部结束",
+    "children_done_stage_total": "第 {{stage}} 阶段的 {{total}} 个子任务已全部结束",
+    "unblock_request": "等你：{{ask}}",
+    "quota_warning": "{{appName}} 5 小时额度已用 {{pct}}%，{{time}} 恢复",
+    "quota_warning_soon": "{{appName}} 5 小时额度已用 {{pct}}%",
+    "quota_exhausted": "{{appName}} 5 小时额度已用完，{{time}} 恢复",
+    "quota_exhausted_soon": "{{appName}} 5 小时额度已用完，稍后恢复",
+    "goal_paused": {
+      "budget": "额度用完",
+      "deadline": "过了截止日期",
+      "protected_paths": "改到了不许改的文件",
+      "question": "数字员工提问",
+      "escalated": "换了几种办法都没进展",
+      "stop_condition": "碰到停止条件",
+      "evaluation_capped": "评估连续没通过",
+      "done_when_missing": "还没有达成条件",
+      "installed": "从模板装好待确认",
+      "manual": "手动暂停",
+      "owner_unavailable": "负责人没法再派活",
+      "runs_failed": "运行连续没跑起来"
+    }
+  },
+  "priorities": {
+    "urgent": "紧急",
+    "high": "高",
+    "medium": "中",
+    "low": "低",
+    "none": "无优先级"
+  },
+  "errors": {
+    "mark_read_failed": "标为已读失败",
+    "mark_unread_failed": "标为未读失败",
+    "archive_failed": "归档失败",
+    "unarchive_failed": "取消归档失败",
+    "mark_all_read_failed": "全部标为已读失败",
+    "archive_all_failed": "归档全部失败",
+    "archive_all_read_failed": "归档已读失败",
+    "archive_completed_failed": "归档已完成失败",
+    "archived_load_failed": "无法加载已归档通知",
+    "source_context_retry_failed": "无法用原来的上下文重试",
+    "source_context_retry_unavailable": "这份上下文已经不能重试了，请回到来源评论重新发起。",
+    "load_failed": "通知加载失败"
+  },
+  "subscribe": {
+    "key_updates": "仅关键更新",
+    "key_updates_hint": "你会收到点名提及、参与过的讨论中的回复，以及已开启的任务交接状态提醒。",
+    "follow_all": "接收全部动态",
+    "change_default": "修改默认设置",
+    "viaProject": "通过项目订阅",
+    "projectUnsubscribeHint": "取消只影响当前任务，仍会订阅整个项目。",
+    "subscribe": "订阅",
+    "unsubscribe": "取消订阅",
+    "unsubscribe_this": "取消订阅此任务",
+    "unsubscribe_subtree": "取消订阅此任务及其子任务",
+    "unsubscribe_subtree_succeeded": "已取消订阅此任务及其子任务。",
+    "failed": "更新订阅失败",
+    "subscribers": "订阅者",
+    "add_placeholder": "更改订阅者…",
+    "members_group": "成员",
+    "employees_group": "数字员工"
+  },
+  "settings": {
+    "others_issues": {
+      "label": "别人的任务",
+      "description": "选择自动订阅别人负责的任务后接收哪些动态。",
+      "key_updates": "仅关键更新",
+      "all": "全部动态"
+    },
+    "leaving": {
+      "auto_archive_agent_trigger": "触发员工后归档",
+      "agent_trigger_description": "成功叫数字员工处理任务后，把该任务在你的收件箱中归档。",
+      "title": "移出收件箱",
+      "auto_archive": "自动归档我完成的任务",
+      "description": "你完成或取消任务时，归档你在该任务上的通知。"
+    },
+    "title": "收件箱通知",
+    "failed": "更新通知设置失败",
+    "groups": {
+      "squad_handoffs": {
+        "label": "小队交接评论",
+        "description": "接收小队里数字员工交接工作的通知。直接提及由单独的设置控制。"
+      },
+      "assignments": {
+        "label": "分配",
+        "description": "你被分配或取消分配某个任务时"
+      },
+      "status_changes": {
+        "label": "状态变更",
+        "description": "你订阅的任务状态变化时（例如待办、进行中、已完成）"
+      },
+      "comments": {
+        "label": "评论",
+        "description": "你订阅的任务有新评论时"
+      },
+      "mentions": {
+        "label": "提及",
+        "description": "有人 @ 你时，包括 @all 和 @小队"
+      },
+      "updates": {
+        "label": "优先级与日期",
+        "description": "你订阅的任务优先级、开始日期或截止日期变更时"
+      },
+      "agent_activity": {
+        "label": "数字员工活动",
+        "description": "数字员工运行失败时"
+      },
+      "reactions": {
+        "label": "表情回应",
+        "description": "有人用表情回应你的任务或评论时"
+      },
+      "new_issues": {
+        "label": "新任务",
+        "description": "订阅的项目创建新任务，或数字员工帮你创建任务时"
+      },
+      "chat_replies": {
+        "label": "对话回复",
+        "description": "数字员工在团队对话中回复时弹出提醒"
+      }
+    },
+    "system": {
+      "title": "桌面提醒",
+      "label": "弹出角落角色"
+    }
+  },
+  "toast": {
+    "unsubscribed_archived": "已取消订阅并归档",
+    "archived": "已归档，可在「已归档」中恢复",
+    "undo": "撤销",
+    "source_context_retry_started": "已用原来的上下文开始重试"
+  },
+  "failure": {
+    "model_api": "模型服务出错",
+    "rate_limit": "模型调用被限流",
+    "quota": "模型额度不足，联系管理员充值或换模型分组",
+    "auth": "鉴权失败，请检查凭证",
+    "repo": "仓库拉取失败",
+    "timeout": "运行超时",
+    "generic": "运行失败，详情见任务动态",
+    "window": "{{appName}} 5 小时额度已用完，{{time}} 恢复",
+    "window_soon": "{{appName}} 5 小时额度已用完，稍后恢复"
+  },
+  "snooze": {
+    "updatesWhileAway": "延后期间有 {{count}} 条新动态",
+    "action": "延后",
+    "change": "更改延后时间",
+    "return_now": "现在返回收件箱",
+    "one_hour": "1 小时",
+    "three_hours": "3 小时",
+    "one_day": "1 天",
+    "three_days": "3 天",
+    "one_week": "1 周",
+    "custom": "选择日期和时间",
+    "view": "已延后",
+    "empty": "暂无已延后的通知",
+    "snoozed": "已延后通知",
+    "returned": "已返回收件箱",
+    "failed": "更新延后时间失败",
+    "cancel": "取消",
+    "save": "保存"
+  },
+  "project_subscription": {
+    "subscribe": "订阅全部任务",
+    "subscribe_hint": "接收本项目现有和新增任务的更新通知。",
+    "unsubscribe": "取消项目订阅",
+    "unsubscribe_hint": "单独订阅的任务仍会通知你。",
+    "retry": "重新加载项目订阅",
+    "failed": "更新项目订阅失败"
+  },
+  "chat_reply": "你有一条新的团队对话回复"
+}

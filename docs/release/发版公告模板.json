@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "contentByLocale": {
+    "zh-CN": {
+      "intro": "本次更新带来项目文件夹导入，并优化了公告阅读体验。",
+      "topics": [
+        {
+          "id": "workspace-import",
+          "title": "支持把本地项目文件夹导入到工作区",
+          "category": "feature",
+          "contributors": [
+            "Marcus"
+          ]
+        },
+        {
+          "id": "notice-readability",
+          "title": "更新公告按新功能、改进、问题修复分组展示",
+          "category": "improvement"
+        },
+        {
+          "id": "notice-load",
+          "title": "修复查看更新公告偶尔失败的问题",
+          "category": "fix"
+        }
+      ]
+    },
+    "en": {
+      "intro": "This release brings folder import into the workspace, plus a more readable release notice.",
+      "topics": [
+        {
+          "id": "workspace-import",
+          "title": "Import a local project folder into your workspace",
+          "category": "feature",
+          "contributors": [
+            "Marcus"
+          ]
+        },
+        {
+          "id": "notice-readability",
+          "title": "Release notes are grouped into features, improvements, and fixes",
+          "category": "improvement"
+        },
+        {
+          "id": "notice-load",
+          "title": "Fixed release notes that occasionally failed to load",
+          "category": "fix"
+        }
+      ]
+    }
+  }
+}

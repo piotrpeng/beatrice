@@ -1,0 +1,579 @@
+// Modified by the Kwork project.
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('electron', () => {
+  const ipcMainHandlers = new Map<string, (e: unknown, payload: unknown) => unknown>();
+  return {
+    ipcMain: {
+      handle: vi.fn((channel: string, fn: (e: unknown, payload: unknown) => unknown) => {
+        ipcMainHandlers.set(channel, fn);
+      }),
+      on: vi.fn(),
+      __handlers: ipcMainHandlers,
+    },
+  };
+});
+
+import { ipcMain, type BrowserWindow } from 'electron';
+
+import { MAKER_INVOKE, MAKER_SEND } from '../../maker-ipc/channels.js';
+import { registerRsbWindowIpc } from '../ipc.js';
+import type { RsbWindowController } from '../controller.js';
+
+function makeController() {
+  return {
+    getState: vi.fn(),
+    open: vi.fn(),
+    close: vi.fn(),
+    setDetached: vi.fn(),
+    getContext: vi.fn(),
+    getSidebarWebContents: vi.fn(),
+    markReady: vi.fn(),
+    setContext: vi.fn(),
+    routeCommand: vi.fn(async () => 'routed'),
+  } as unknown as RsbWindowController & {
+    getState: ReturnType<typeof vi.fn>;
+    getSidebarWebContents: ReturnType<typeof vi.fn>;
+    setDetached: ReturnType<typeof vi.fn>;
+    routeCommand: ReturnType<typeof vi.fn>;
+  };
+}
+
+function getSetDetachedHandler() {
+  const handlers = (
+    ipcMain as unknown as {
+      __handlers: Map<string, (e: unknown, detached: unknown, handoff?: unknown) => unknown>;
+    }
+  ).__handlers;
+  const handler = handlers.get(MAKER_INVOKE.RSB_WINDOW_SET_DETACHED);
+  if (!handler) throw new Error('RSB_WINDOW_SET_DETACHED handler not registered');
+  return handler;
+}
+
+const memoryOnlyHandoff = {
+  snapshots: [
+    {
+      sessionId: 's1',
+      tabs: [{ id: 't1', kind: 'web-browser', state: { url: 'https://example.com' } }],
+      activeTabId: 't1',
+      persistable: false,
+    },
+  ],
+};
+
+function getSendCommandHandler() {
+  const handlers = (
+    ipcMain as unknown as {
+      __handlers: Map<string, (e: unknown, payload: unknown) => unknown>;
+    }
+  ).__handlers;
+  const handler = handlers.get(MAKER_INVOKE.RSB_WINDOW_SEND_COMMAND);
+  if (!handler) throw new Error('RSB_WINDOW_SEND_COMMAND handler not registered');
+  return handler;
+}
+
+function registerController(controller: RsbWindowController) {
+  const mainWebContents = { id: 1 };
+  const mainWindow = {
+    isDestroyed: () => false,
+    webContents: mainWebContents,
+  } as unknown as BrowserWindow;
+  registerRsbWindowIpc({ controller, getMainWindow: () => mainWindow });
+  return { handler: getSendCommandHandler(), mainWebContents };
+}
+
+beforeEach(() => {
+  (ipcMain as unknown as { __handlers: Map<string, unknown> }).__handlers.clear();
+  (ipcMain.handle as ReturnType<typeof vi.fn>).mockClear();
+  (ipcMain.on as ReturnType<typeof vi.fn>).mockClear();
+});
+
+describe('right-sidebar-window IPC', () => {
+  it('forwards the optional device-link origin in window context', () => {
+    const controller = makeController();
+    const { mainWebContents } = registerController(controller);
+    const setContextCall = (ipcMain.on as ReturnType<typeof vi.fn>).mock.calls.find(
+      ([channel]) => channel === MAKER_SEND.RSB_WINDOW_SET_CONTEXT,
+    );
+    const setContext = setContextCall?.[1] as
+      | ((event: { sender: unknown }, payload: unknown) => void)
+      | undefined;
+    if (!setContext) throw new Error('RSB_WINDOW_SET_CONTEXT handler not registered');
+
+    setContext(
+      { sender: mainWebContents },
+      {
+        sessionId: 's1',
+        workdir: '/remote/workdir',
+        remoteHostId: null,
+        deviceLinkDeviceId: 'device-1',
+        available: true,
+      },
+    );
+
+    expect(controller.setContext).toHaveBeenCalledWith({
+      sessionId: 's1',
+      workdir: '/remote/workdir',
+      remoteHostId: null,
+      deviceLinkDeviceId: 'device-1',
+      available: true,
+    });
+  });
+
+  it('preserves missing vs explicit null worker focus hints in ensure commands', async () => {
+    const controller = makeController();
+    const { handler, mainWebContents } = registerController(controller);
+    await handler(
+      { sender: mainWebContents },
+      {
+        command: { type: 'ensure-orca-workers-tab', sessionId: 's1', focusTab: true },
+        allowOpen: true,
+      },
+    );
+    await handler(
+      { sender: mainWebContents },
+      {
+        command: {
+          type: 'ensure-orca-workers-tab',
+          sessionId: 's1',
+          focusWorkerSessionId: null,
+          focusTab: true,
+        },
+        allowOpen: false,
+      },
+    );
+    await handler(
+      { sender: mainWebContents },
+      {
+        command: {
+          type: 'ensure-orca-workers-tab',
+          sessionId: 's1',
+          focusWorkerSessionId: undefined,
+          focusTab: true,
+        },
+        allowOpen: true,
+      },
+    );
+
+    expect(controller.routeCommand).toHaveBeenNthCalledWith(1, {
+      command: { type: 'ensure-orca-workers-tab', sessionId: 's1', focusTab: true },
+      allowOpen: true,
+    });
+    expect(controller.routeCommand).toHaveBeenNthCalledWith(2, {
+      command: {
+        type: 'ensure-orca-workers-tab',
+        sessionId: 's1',
+        focusWorkerSessionId: null,
+        focusTab: true,
+      },
+      allowOpen: false,
+    });
+    expect(controller.routeCommand).toHaveBeenNthCalledWith(3, {
+      command: { type: 'ensure-orca-workers-tab', sessionId: 's1', focusTab: true },
+      allowOpen: true,
+    });
+  });
+
+  it('validates and forwards worker search jumps and web-browser open commands', async () => {
+    const controller = makeController();
+    const { handler, mainWebContents } = registerController(controller);
+    const searchJump = {
+      kind: 'conversation-search',
+      sessionId: 'worker-1',
+      messageId: 'message-1',
+      messageIdKind: 'clientId',
+      messageClientId: 'message-1',
+    };
+
+    await handler(
+      { sender: mainWebContents },
+      {
+        command: {
+          type: 'ensure-orca-workers-tab',
+          sessionId: 'lead-1',
+          focusWorkerSessionId: 'worker-1',
+          searchJump,
+          focusTab: true,
+        },
+        allowOpen: true,
+      },
+    );
+    await handler(
+      { sender: mainWebContents },
+      {
+        command: {
+          type: 'open-web-browser',
+          sessionId: 'lead-1',
+          url: 'https://example.com/',
+        },
+        allowOpen: true,
+      },
+    );
+
+    expect(controller.routeCommand).toHaveBeenNthCalledWith(1, {
+      command: {
+        type: 'ensure-orca-workers-tab',
+        sessionId: 'lead-1',
+        focusWorkerSessionId: 'worker-1',
+        searchJump,
+        focusTab: true,
+      },
+      allowOpen: true,
+    });
+    expect(controller.routeCommand).toHaveBeenNthCalledWith(2, {
+      command: {
+        type: 'open-web-browser',
+        sessionId: 'lead-1',
+        url: 'https://example.com/',
+      },
+      allowOpen: true,
+    });
+
+    await expect(
+      handler(
+        { sender: mainWebContents },
+        {
+          command: {
+            type: 'ensure-orca-workers-tab',
+            sessionId: 'lead-1',
+            searchJump: { kind: 'conversation-search' },
+          },
+          allowOpen: true,
+        },
+      ),
+    ).rejects.toThrow(/searchJump/);
+  });
+
+  it('validates and forwards the turn-review host bucket session', async () => {
+    // 协同面板里 worker 流的审查入口带宿主(lead)桶。sanitizer 重建命令对象,
+    // 漏透传 hostSessionId 会让 detached 窗口路径退回 worker 的不可见桶。
+    const controller = makeController();
+    const { handler, mainWebContents } = registerController(controller);
+
+    await handler(
+      { sender: mainWebContents },
+      {
+        command: {
+          type: 'open-turn-review',
+          sessionId: 'worker-1',
+          changeSetIds: ['change-1'],
+          requestNonce: 1,
+          hostSessionId: 'lead-1',
+        },
+        allowOpen: true,
+      },
+    );
+    await handler(
+      { sender: mainWebContents },
+      {
+        command: {
+          type: 'open-turn-review',
+          sessionId: 'worker-1',
+          changeSetIds: ['change-1'],
+          requestNonce: 2,
+        },
+        allowOpen: true,
+      },
+    );
+
+    expect(controller.routeCommand).toHaveBeenNthCalledWith(1, {
+      command: {
+        type: 'open-turn-review',
+        sessionId: 'worker-1',
+        changeSetIds: ['change-1'],
+        selectedDiffId: null,
+        selectedPath: null,
+        requestNonce: 1,
+        hostSessionId: 'lead-1',
+      },
+      allowOpen: true,
+    });
+    expect(controller.routeCommand).toHaveBeenNthCalledWith(2, {
+      command: {
+        type: 'open-turn-review',
+        sessionId: 'worker-1',
+        changeSetIds: ['change-1'],
+        selectedDiffId: null,
+        selectedPath: null,
+        requestNonce: 2,
+        hostSessionId: null,
+      },
+      allowOpen: true,
+    });
+
+    await expect(
+      handler(
+        { sender: mainWebContents },
+        {
+          command: {
+            type: 'open-turn-review',
+            sessionId: 'worker-1',
+            changeSetIds: ['change-1'],
+            requestNonce: 3,
+            hostSessionId: 42,
+          },
+          allowOpen: true,
+        },
+      ),
+    ).rejects.toThrow(/hostSessionId/);
+  });
+
+  it('validates and forwards external-file browser commands', async () => {
+    const controller = makeController();
+    const { handler, mainWebContents } = registerController(controller);
+
+    await handler(
+      { sender: mainWebContents },
+      {
+        command: {
+          type: 'open-file-browser',
+          sessionId: 's1',
+          absPath: 'C:\\tmp\\note.md',
+          targetKind: 'external-file',
+        },
+        allowOpen: true,
+      },
+    );
+
+    expect(controller.routeCommand).toHaveBeenCalledWith({
+      command: {
+        type: 'open-file-browser',
+        sessionId: 's1',
+        absPath: 'C:\\tmp\\note.md',
+        targetKind: 'external-file',
+      },
+      allowOpen: true,
+    });
+
+    await expect(
+      handler(
+        { sender: mainWebContents },
+        {
+          command: {
+            type: 'open-file-browser',
+            sessionId: 's1',
+            targetKind: 'external-file',
+          },
+          allowOpen: true,
+        },
+      ),
+    ).rejects.toThrow(/command.absPath required/);
+  });
+
+  it('routes auxiliary workflows to the host window while preserving the task session', async () => {
+    const controller = makeController();
+    const { handler, mainWebContents } = registerController(controller);
+    const command = {
+      type: 'open-background-tasks-tab',
+      sessionId: 'main-chat',
+      targetSessionId: 'side-chat',
+      focusTaskId: 'workflow-1',
+    };
+    await handler({ sender: mainWebContents }, { command, allowOpen: true });
+    expect(controller.routeCommand).toHaveBeenCalledWith({ command, allowOpen: true });
+    await expect(handler({ sender: mainWebContents }, {
+      command: { ...command, targetSessionId: 12 },
+      allowOpen: true,
+    })).rejects.toThrow(/targetSessionId/);
+  });
+
+  it('accepts open-side-chat', async () => {
+    // 白名单漏一条的失败方式是静默的:renderer 侧 routeSidebarCommand 被 reject,
+    // /side 敲下去什么都不发生。2026-08-29 实报。
+    const controller = makeController();
+    const { handler, mainWebContents } = registerController(controller);
+    const command = { type: 'open-side-chat', sessionId: 's1' };
+
+    await handler({ sender: mainWebContents }, { command, allowOpen: true });
+
+    expect(controller.routeCommand).toHaveBeenCalledWith({ command, allowOpen: true });
+  });
+
+  it('open-side-chat 带上选中文字引用，跨窗口不丢字段', async () => {
+    const controller = makeController();
+    const { handler, mainWebContents } = registerController(controller);
+    const command = {
+      type: 'open-side-chat',
+      sessionId: 's1',
+      quote: { text: '选中的话', sourcePath: 'a.md', startLine: 3, endLine: 4 },
+    };
+
+    await handler({ sender: mainWebContents }, { command, allowOpen: true });
+
+    expect(controller.routeCommand).toHaveBeenCalledWith({ command, allowOpen: true });
+    await expect(
+      handler(
+        { sender: mainWebContents },
+        { command: { type: 'open-side-chat', sessionId: 's1', quote: { text: '' } }, allowOpen: true },
+      ),
+    ).rejects.toThrow(/command.quote.text required/);
+  });
+
+  it('drops commands from secondary renderers but still validates their payloads', async () => {
+    const controller = makeController();
+    const { handler } = registerController(controller);
+
+    await expect(
+      handler(
+        { sender: { id: 2 } },
+        {
+          command: { type: 'open-terminal', sessionId: 'secondary-session' },
+          allowOpen: true,
+        },
+      ),
+    ).resolves.toBe('stale-context');
+    expect(controller.routeCommand).not.toHaveBeenCalled();
+
+    await expect(
+      handler(
+        { sender: { id: 2 } },
+        { command: { type: 'open-terminal', sessionId: '' }, allowOpen: true },
+      ),
+    ).rejects.toThrow(/command.sessionId required/);
+  });
+
+  it('forwards userInitiated when present and omits it when absent', async () => {
+    const controller = makeController();
+    const { handler, mainWebContents } = registerController(controller);
+    const command = { type: 'open-web-browser', sessionId: 's1', url: 'https://x.test/' };
+
+    await handler({ sender: mainWebContents }, { command, allowOpen: true, userInitiated: false });
+    await handler({ sender: mainWebContents }, { command, allowOpen: true });
+
+    expect(controller.routeCommand).toHaveBeenNthCalledWith(1, {
+      command,
+      allowOpen: true,
+      userInitiated: false,
+    });
+    // 缺省不注入字段 —— controller 侧自己按 "!== false" 兜到用户手势语义。
+    expect(controller.routeCommand).toHaveBeenNthCalledWith(2, { command, allowOpen: true });
+
+    await expect(
+      handler({ sender: mainWebContents }, { command, allowOpen: true, userInitiated: 'yes' }),
+    ).rejects.toThrow(/request.userInitiated/);
+  });
+
+  it('requires a provider-scoped Subagent focus and forwards the pair together', async () => {
+    const controller = makeController();
+    const { handler, mainWebContents } = registerController(controller);
+
+    await handler(
+      { sender: mainWebContents },
+      {
+        command: {
+          type: 'open-subagents-tab',
+          sessionId: 's1',
+          focusRunId: 'shared-native-id',
+          focusProvider: 'codex',
+          focusTab: true,
+        },
+        allowOpen: true,
+      },
+    );
+
+    expect(controller.routeCommand).toHaveBeenCalledWith({
+      command: {
+        type: 'open-subagents-tab',
+        sessionId: 's1',
+        focusRunId: 'shared-native-id',
+        focusProvider: 'codex',
+        focusTab: true,
+      },
+      allowOpen: true,
+    });
+
+    await expect(
+      handler(
+        { sender: mainWebContents },
+        {
+          command: {
+            type: 'open-subagents-tab',
+            sessionId: 's1',
+            focusRunId: 'shared-native-id',
+          },
+          allowOpen: true,
+        },
+      ),
+    ).rejects.toThrow(/focusRunId and command.focusProvider/);
+    await expect(
+      handler(
+        { sender: mainWebContents },
+        {
+          command: {
+            type: 'open-subagents-tab',
+            sessionId: 's1',
+            focusRunId: 'shared-native-id',
+            focusProvider: 'other-harness',
+          },
+          allowOpen: true,
+        },
+      ),
+    ).rejects.toThrow(/focusProvider/);
+  });
+
+  it('open payload:缺省/空 = 用户手势;显式 false 透传;野值拒绝', async () => {
+    const controller = makeController();
+    registerController(controller);
+    const handlers = (
+      ipcMain as unknown as { __handlers: Map<string, (e: unknown, p: unknown) => unknown> }
+    ).__handlers;
+    const open = handlers.get(MAKER_INVOKE.RSB_WINDOW_OPEN);
+    if (!open) throw new Error('RSB_WINDOW_OPEN handler not registered');
+
+    open({}, undefined);
+    open({}, {});
+    open({}, { userInitiated: false });
+
+    expect(controller.open).toHaveBeenNthCalledWith(1, { userInitiated: true });
+    expect(controller.open).toHaveBeenNthCalledWith(2, { userInitiated: true });
+    expect(controller.open).toHaveBeenNthCalledWith(3, { userInitiated: false });
+
+    expect(() => open({}, { userInitiated: 1 })).toThrow(/options.userInitiated/);
+  });
+
+  it('合并时只接受分离窗交回的内存态 tab 快照', () => {
+    const controller = makeController();
+    const sidebarWebContents = { id: 3 };
+    controller.getState.mockReturnValue({ detached: true, lastOpen: true, open: true });
+    controller.getSidebarWebContents.mockReturnValue(sidebarWebContents);
+    registerController(controller);
+    const setDetached = getSetDetachedHandler();
+
+    setDetached({ sender: sidebarWebContents }, false, memoryOnlyHandoff);
+    expect(controller.setDetached).toHaveBeenCalledWith(false, memoryOnlyHandoff);
+
+    expect(() => setDetached({ sender: { id: 4 } }, false, memoryOnlyHandoff)).toThrow(/sender/);
+    expect(() =>
+      setDetached({ sender: sidebarWebContents }, false, {
+        snapshots: [{ sessionId: 's1', tabs: [], activeTabId: null, persistable: true }],
+      }),
+    ).toThrow(/non-persistable/);
+  });
+
+  it('分离时只接受主窗交出的内存态 tab 快照', () => {
+    const controller = makeController();
+    const sidebarWebContents = { id: 3 };
+    controller.getState.mockReturnValue({ detached: false, lastOpen: false, open: false });
+    controller.getSidebarWebContents.mockReturnValue(sidebarWebContents);
+    const { mainWebContents } = registerController(controller);
+    const setDetached = getSetDetachedHandler();
+
+    setDetached({ sender: mainWebContents }, true, memoryOnlyHandoff);
+    expect(controller.setDetached).toHaveBeenCalledWith(true, memoryOnlyHandoff);
+    expect(() => setDetached({ sender: sidebarWebContents }, true, memoryOnlyHandoff)).toThrow(
+      /main window/,
+    );
+  });
+
+  it('requires an explicit allowOpen boolean in the IPC envelope', async () => {
+    const controller = makeController();
+    const { handler, mainWebContents } = registerController(controller);
+
+    await expect(
+      handler(
+        { sender: mainWebContents },
+        { command: { type: 'open-terminal', sessionId: 's1' } },
+      ),
+    ).rejects.toThrow(/request.allowOpen/);
+  });
+});

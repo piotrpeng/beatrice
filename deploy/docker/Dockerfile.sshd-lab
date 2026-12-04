@@ -1,0 +1,33 @@
+# SSH 走查靶机：仅供本机 lab 的端到端走查使用，不进生产镜像体系。
+#
+# 目的是给 SSH 项目提速走查提供一台"业务机"：GNU coreutils（stat -c 方言）、
+# 一个可密码登录的普通用户、以及 iproute2（给 tc qdisc 注入延迟用）。
+#
+# 基础镜像用 node:22-bookworm-slim 而不是 debian:bookworm-slim：本机
+# Docker Hub 匿名 token 端点不通，直接拉 debian 镜像会在 registry 认证这步
+# 失败；node:22-bookworm-slim 同为 Debian bookworm，且已因为主 lab 镜像
+# 构建被拉取缓存在本机，零额外网络依赖。Node 本身在这个容器里不使用。
+FROM node:22-bookworm-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    openssh-server \
+    iproute2 \
+    subversion \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /var/run/sshd
+
+# 走查专用账号，密码登录，避免还要处理私钥分发。仅用于隔离的本机 lab 容器，
+# 不对公网暴露。
+RUN useradd -m -s /bin/bash sshtest \
+    && echo 'sshtest:sshtest123' | chpasswd \
+    && echo 'sshtest ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
+
+RUN sed -i \
+    -e 's/^#\?PasswordAuthentication.*/PasswordAuthentication yes/' \
+    -e 's/^#\?PermitRootLogin.*/PermitRootLogin no/' \
+    /etc/ssh/sshd_config \
+    && ssh-keygen -A
+
+EXPOSE 22
+CMD ["/usr/sbin/sshd", "-D", "-e"]

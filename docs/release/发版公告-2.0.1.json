@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "contentByLocale": {
+    "zh-CN": {
+      "intro": "本次更新恢复升级后未迁入的历史对话。请使用原服务器和账号登录，已核对归属的对话会陆续出现在侧栏和历史搜索中。配合 Kwork 2.0.0 服务端使用。",
+      "topics": [
+        {
+          "id": "legacy-conversation-recovery",
+          "category": "fix",
+          "title": "单条会话核对超时后继续恢复其余历史对话"
+        }
+      ]
+    },
+    "en": {
+      "intro": "This update retries conversation recovery after an upgrade. Sign in to the same server with the same account. Verified conversations will progressively reappear in the sidebar and history search. Use this update with Kwork Server 2.0.0.",
+      "topics": [
+        {
+          "id": "legacy-conversation-recovery",
+          "category": "fix",
+          "title": "Recover other conversations when an individual history lookup times out"
+        }
+      ]
+    }
+  }
+}

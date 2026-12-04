@@ -1,0 +1,20 @@
+services:
+  node-upgrader:
+    image: kwork-control-plane:${KWORK_RELEASE_VERSION:?}
+    container_name: kwork-node-upgrader
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      AWB_ROLE: node-upgrader
+      AWB_CONTROL_PLANE_URL: http://127.0.0.1:8788
+      AWB_UPGRADER_TOKEN: ${AWB_UPGRADER_TOKEN:?}
+    volumes:
+      - kwork-node-upgrader-data:/data
+    logging:
+      options:
+        max-size: 32m
+        max-file: "5"
+
+volumes:
+  kwork-node-upgrader-data:
+    name: kwork-node-upgrader-data

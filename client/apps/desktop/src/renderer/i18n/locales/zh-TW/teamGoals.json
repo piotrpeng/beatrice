@@ -1,0 +1,340 @@
+{
+  "page": {
+    "title": "目標",
+    "new": "新增目標",
+    "count_one": "{{count}} 個目標",
+    "count_other": "{{count}} 個目標",
+    "empty": "還沒有目標",
+    "emptyDescription": "目標是這一段時間要達到的結果，底下掛著為它拆出的任務和進展。"
+  },
+  "group": {
+    "paused": "已暫停"
+  },
+  "status": {
+    "running": "進行中",
+    "achieved": "已達成",
+    "cancelled": "已取消"
+  },
+  "field": {
+    "title": "標題",
+    "description": "描述",
+    "owner": "負責人",
+    "ownerNone": "選擇數位員工或小隊",
+    "employees": "數位員工",
+    "squads": "小隊",
+    "dueDate": "截止日期",
+    "goal": "所屬目標",
+    "status": "狀態",
+    "proposer": "提出人",
+    "ladder": "換路階梯",
+    "tokenBudget": "額度上限（tokens）"
+  },
+  "create": {
+    "title": "新增目標",
+    "budgetHint": "留空就是不限；設了上限，用完就暫停。"
+  },
+  "action": {
+    "cancel": "取消",
+    "create": "建立",
+    "reopen": "重開",
+    "reopenNote": "還差什麼（可選）",
+    "pause": "暫停",
+    "cancelGoal": "取消目標",
+    "cancelTitle": "取消「{{name}}」？",
+    "cancelHint": "負責人不再推進它，已有任務保持原樣。",
+    "edit": "編輯"
+  },
+  "picker": {
+    "none": "無目標"
+  },
+  "detail": {
+    "notFound": "目標不存在或已刪除。",
+    "properties": "屬性",
+    "usage": "用量",
+    "usageSummary": "{{runs}} 次執行 · {{cost}}",
+    "usageTokens": "{{tokens}} tokens",
+    "noUsage": "還沒有花費",
+    "issues": "任務",
+    "noIssues": "還沒有任務。",
+    "progress": "進度",
+    "budgetUsage": "額度與用量",
+    "budget": "額度上限",
+    "used": "已用",
+    "burn": "近 24 小時",
+    "conditionCount_other": "{{count}} 條",
+    "issueProgress": "{{done}} / {{total}} 完成",
+    "dueIn_other": "還剩 {{count}} 天",
+    "dueToday": "今天到期",
+    "overdue_other": "已逾期 {{count}} 天",
+    "none": "無"
+  },
+  "tree": {
+    "unassigned": "未分配",
+    "running": "執行中"
+  },
+  "timeline": {
+    "title": "進展",
+    "comment": "留言",
+    "commentPlaceholder": "給數位員工調方向、補充資訊…",
+    "send": "留言",
+    "system": "系統",
+    "commented": "留言"
+  },
+  "event": {
+    "achieved": "目標已達成",
+    "reopened": "已重開",
+    "cancelled": "已取消",
+    "paused": "目標已暫停",
+    "resumed": "目標已繼續",
+    "checks_passed": "複核通過：所有檢查都過了",
+    "checks_failed": "複核沒過",
+    "merge_requested": "數位員工提交了合併請求",
+    "merge_approved": "合併已批准",
+    "merge_rejected": "合併被駁回",
+    "merged": "已合併",
+    "merge_failed": "合併失敗",
+    "question": "數位員工提了一個問題",
+    "verifier_proposed": "負責人提交了判據",
+    "verifier_confirmed": "確認了判據",
+    "verified": "判據全部通過",
+    "escalated": "交給你拍板",
+    "ladder": "換路",
+    "decision_answered": "回答了決策",
+    "merge_gate_failed": "合併門沒過",
+    "goal_changed": "目標已修改",
+    "submitted": "負責人認為已完成，交了審計",
+    "evaluation_failed": "評估沒通過",
+    "merge_review_failed": "合併審查沒過",
+    "plan_submitted": "負責人交了計畫"
+  },
+  "project": {
+    "title": "目標"
+  },
+  "error": {
+    "generic": "操作沒成功，稍後再試",
+    "team_goal_not_found": "目標不存在，可能已被刪除",
+    "team_goal_forbidden": "只有提出人或團隊空間的 owner / admin 能這樣做",
+    "team_invoke_forbidden": "你沒有這個負責人的使用權限，不能把工作派給它",
+    "team_goal_owner_invalid": "負責人必須是本團隊空間裡未封存的數位員工或小隊",
+    "team_goal_done_when_required": "達成條件必填：寫清做到什麼程度算達成。",
+    "team_goal_budget_invalid": "額度上限要留空（不限），或填一個大於等於 1 的整數",
+    "team_goal_budget_exceeded": "額度已用完，調高額度後才能繼續",
+    "team_goal_status_invalid": "目標目前的狀態不能做這個操作",
+    "team_goal_already_paused": "目標已經暫停了",
+    "team_goal_not_paused": "目標沒有暫停，不需要繼續",
+    "team_goal_overdue": "已過截止日，先改截止日再繼續",
+    "team_goal_ledger_not_found": "這筆紀錄已不在目標上",
+    "team_goal_ledger_invalid": "目標的紀錄內容不對，檢查後再送出",
+    "team_goal_not_evaluation": "這次評估已不再等待結論",
+    "team_goal_not_in_iteration": "只能在目標本輪的執行裡送出",
+    "team_goal_next_not_owner": "只有負責人本人的本輪執行能安排下一步",
+    "team_goal_next_invalid": "下一步安排不對，檢查動作和時間",
+    "team_goal_engine_unavailable": "目標引擎暫時不可用，稍後再試",
+    "team_goal_invalid": "目標內容有誤，檢查標題和截止日後再試"
+  },
+  "pause": {
+    "reason": {
+      "budget": "額度用完，目標已暫停",
+      "deadline": "已過截止日期，目標已暫停",
+      "question": "數位員工有問題要問你，目標已暫停",
+      "escalated": "數位員工換了幾種辦法都沒進展，需要你拍板",
+      "stop_condition": "碰到停止條件，目標已停下",
+      "evaluation_capped": "連續 3 次評估都沒通過，目標已暫停",
+      "done_when_missing": "還沒有達成條件，目標已暫停",
+      "installed": "從範本裝好，等你看過再開工",
+      "manual": "目標已手動暫停，點「繼續」接著推進",
+      "owner_unavailable": "負責人已封存或無法再派工，目標已暫停；換個負責人後點「繼續」",
+      "runs_failed": "負責人的執行連續沒跑起來，目標已暫停；修好環境後點「繼續」"
+    },
+    "budgetDetail": "已用 {{used}} / 上限 {{limit}} tokens。在右欄調高額度上限或清空成不限，目標就自動接著跑。",
+    "deadlineDetail": "截止日期 {{date}} 已過。在右欄改一個新的截止日期，再點「繼續」。",
+    "resume": "繼續",
+    "resumeNote": "想對數位員工說的話（可選）",
+    "reply": "回覆並繼續",
+    "replyPlaceholder": "寫下你的回覆",
+    "summary": "現況",
+    "tried": "試過",
+    "options": "可選做法",
+    "recommendation": "建議",
+    "partial": "現在能交付的部分",
+    "condition": "停止條件",
+    "cappedDetail": "最近一次評估：{{summary}}",
+    "installedDetail": "看過目標約定和額度後點「繼續」開工。",
+    "doneWhenMissingDetail": "在「目標約定」裡補上達成條件，再點「繼續」。",
+    "background": "現況、試過的辦法、現在能交付的部分",
+    "runsFailedDetail": "連續 {{count}} 輪沒跑起來（{{reason}}）。最後一次的報錯："
+  },
+  "merge": {
+    "title": "合併請求",
+    "openGitlab": "在 GitLab 開啟",
+    "rejectedReason": "審查沒過：{{reason}}",
+    "state": {
+      "verifying": "評估審查中",
+      "merging": "合併中",
+      "merged": "已合併",
+      "rejected": "審查沒過",
+      "failed": "合併失敗",
+      "open": "已提交，未合併"
+    }
+  },
+  "wait": {
+    "paused": "已暫停",
+    "starting": "馬上開下一輪",
+    "retry": "上一輪沒跑起來，{{time}} 再試",
+    "iterating": "第 {{n}} 輪進行中",
+    "quota": "額度用完，{{time}} 恢復後繼續",
+    "work": "第 {{n}} 輪：等 {{runs}} 個執行跑完",
+    "evaluating": "第 {{n}} 輪：獨立評估正在核對",
+    "throttled": "一小時內已自動跑滿 {{limit}} 輪，{{time}} 再開"
+  },
+  "ledger": {
+    "milestones": "里程碑",
+    "attempts": "嘗試",
+    "facts": "已知事實",
+    "detail": "詳情"
+  },
+  "milestone": {
+    "todo": "待做",
+    "doing": "進行中",
+    "done": "完成",
+    "dropped": "放棄"
+  },
+  "attempt": {
+    "worked": "成功",
+    "failed": "失敗",
+    "partial": "部分",
+    "regressed": "回退"
+  },
+  "iteration": {
+    "seq": "第 {{n}} 輪",
+    "abandoned": "沒跑成（環境問題）",
+    "role": {
+      "work": "推進",
+      "restart": "清空重來",
+      "escalate": "交人拍板"
+    },
+    "submitted": "已交審計"
+  },
+  "usage": {
+    "budget": "已用 {{used}} / 上限 {{limit}} · {{pct}}%"
+  },
+  "changedField": {
+    "title": "標題",
+    "description": "描述",
+    "due_date": "截止日期",
+    "token_budget": "額度上限",
+    "checks": "判據",
+    "scope": "改動範圍",
+    "constraints": "約束",
+    "done_when": "達成條件",
+    "stop_if": "停止條件"
+  },
+  "changedFieldSep": "、",
+  "protection": {
+    "title": "合併保護",
+    "loading": "正在查合併保護…",
+    "failed": "合併保護沒查到",
+    "protected": "已生效",
+    "notEffective": "沒生效：{{reason}}",
+    "unprotected": "目標分支沒開保護",
+    "unknown": "暫時判斷不了",
+    "no_connection": "專案沒連上 GitLab",
+    "not_git": "不是 Git 專案"
+  },
+  "budget": {
+    "edit": "修改額度上限",
+    "save": "儲存",
+    "unlimited": "不限"
+  },
+  "section": {
+    "title": "目標約定",
+    "objective": "最終目標",
+    "objectivePlaceholder": "要達成什麼",
+    "descriptionPlaceholder": "背景和細節（可選）",
+    "scope": "改動範圍",
+    "scopeHint": "能改哪些檔案、模組、專案，範圍外的不許動。",
+    "scopePlaceholder": "如：只改 web/**，prototype/ 唯讀",
+    "constraints": "約束",
+    "constraintsHint": "不許做的事，一行一條。",
+    "constraintsPlaceholder": "如：不許寫腳本批量轉換頁面，每個頁面手工遷",
+    "done_when": "達成條件",
+    "done_whenHint": "每條都要能驗證：看程式碼、跑命令、看報告。說不清怎麼驗證的，評估一律判沒達成；獨立的 AI 評估逐條核對，全部滿足才算達成。",
+    "done_whenVisible": "每條寫清楚如何驗證。",
+    "done_whenPlaceholder": "一行一條，每條寫清怎麼驗證，如：\n壓測全部對外介面，p95 回應時間低於 3 秒\n所有對外介面都先讀快取，沒命中才查資料庫（看程式碼）",
+    "stop_if": "停止條件",
+    "stop_ifHint": "碰到就停下來找你，不再往下做，一行一條。",
+    "stop_ifPlaceholder": "如：要改資料庫結構才能完成",
+    "none": "沒寫",
+    "editTitle": "修改目標",
+    "save": "儲存",
+    "doneTitle": "怎樣算達成",
+    "vagueExample": "✗ 判不了：介面效能明顯變好",
+    "doneHelp": "怎麼寫達成條件",
+    "boundsTitle": "邊界（可選）",
+    "boundsSummary": "改動範圍、約束、停止條件"
+  },
+  "evaluation": {
+    "title": "最近一次評估",
+    "when": "第 {{n}} 輪評估 · {{time}}",
+    "none": "還沒評估過。負責人認為做完了會先自查，再交給獨立的評估逐條核對。",
+    "verdict": {
+      "met": "達成",
+      "not_met": "沒達成",
+      "stop": "碰到停止條件"
+    },
+    "items": "逐條結論",
+    "progress": "滿足 {{met}} / {{total}} 條",
+    "evidence": "證據",
+    "notEvaluated": "未評估"
+  },
+  "work": {
+    "title": "工作記錄"
+  },
+  "round": {
+    "running": "進行中",
+    "evaluating": "評估中",
+    "evaluation": "評估",
+    "failed": "執行失敗",
+    "started_one": "派了 {{count}} 個任務",
+    "started_other": "派了 {{count}} 個任務",
+    "evaluated": "評估：{{verdict}}",
+    "auditDone": "交了完成審計",
+    "tokens": "{{tokens}} token",
+    "waited": "轉為等待"
+  },
+  "blockers": {
+    "label": "卡在哪",
+    "waiting": "{{list}} 在等它",
+    "noAsk": "沒寫要做什麼"
+  },
+  "hold": {
+    "waiting": "在等任務有結果，有變化會自動繼續",
+    "blocked": "有 {{count}} 件事要人處理，處理完會自動繼續",
+    "stalled": "上一輪沒有進展，有新動靜或你回覆後會繼續",
+    "waitingOn": "在等：",
+    "until": "{{time}} 會自動再看一次",
+    "asks": "要誰做什麼："
+  },
+  "platform": {
+    "pause": {
+      "budget": "額度用完了（已用 {{used}} / {{budget}} token），已暫停。",
+      "deadline": "已過截止日 {{due_date}}，已暫停。",
+      "stopCondition": "碰到停止條件，已停下：{{condition}}",
+      "evaluationCapped": "評估連續 {{times}} 次判定沒達成，已暫停。最近一次：{{summary}}",
+      "installed": "從範本裝進來的：看一遍各部分和額度，再點繼續開始。",
+      "doneWhenMissing": "還沒寫完成條件，已暫停。填好「完成條件」再繼續。",
+      "question": "負責人停下來問：{{question}}",
+      "escalated": "負責人能試的都試了，需要你拍板：{{summary}}",
+      "manual": "有人手動暫停了，點繼續接著做。",
+      "runsFailed": "負責人的執行連續 {{times}} 次沒能啟動（{{failure_reason}}），已暫停。處理好環境再繼續。",
+      "other": "已暫停（{{reason}}）。"
+    },
+    "ladder": "連續 {{threshold}} 輪沒有進展：升到第 {{level}} 級（{{action}}）{{why}}。",
+    "ladderWhy": "；{{why}}",
+    "ladderAction": {
+      "1": "開新工作階段重來",
+      "2": "縮小範圍，交給人"
+    },
+    "mergeReviewFailed": "{{source_branch}} → {{target_branch}}：審查沒過，沒有合併。"
+  }
+}

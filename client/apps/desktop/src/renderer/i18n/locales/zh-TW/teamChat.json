@@ -1,0 +1,187 @@
+{
+  "readAll": "將所有對話標為已讀",
+  "readAllFailed": "無法將所有對話標為已讀",
+  "untitled": "新對話",
+  "list": {
+    "title": "對話",
+    "new": "新建對話",
+    "pinned": "已置頂",
+    "unread": "未讀",
+    "awaiting": "等你處理",
+    "menu": "{{title}} 的更多操作",
+    "archived": "已歸檔",
+    "pinnedGroup": "置頂",
+    "recent": "最近",
+    "empty": "還沒有對話",
+    "typing": "正在回覆…",
+    "you": "你：",
+    "noMessages": "還沒有消息",
+    "failed": "回覆失敗",
+    "noEmployees": "這個空間還沒有數字員工",
+    "createEmployee": "去建立數字員工",
+    "back": "返回對話列表",
+    "needEmployee": "先建立數位員工",
+    "issueChat": "關於任務的對話",
+    "quickBar": "常用數位員工",
+    "addPinned": "新增常用數位員工",
+    "unpinEmployee": "移出常用",
+    "stopAria": "停止目前執行",
+    "stop": "停止",
+    "stopTitle": "停止這次執行？",
+    "stopKeep": "繼續執行",
+    "stopConfirm": "停止執行",
+    "deleteTitle": "刪除對話",
+    "deleteCancel": "取消",
+    "deleting": "刪除中…"
+  },
+  "menu": {
+    "rename": "重命名",
+    "pin": "置頂",
+    "unpin": "取消置頂",
+    "archive": "歸檔",
+    "unarchive": "取消歸檔",
+    "delete": "刪除"
+  },
+  "delete": {
+    "title": "刪除這個對話？",
+    "description": "「{{title}}」及其中的消息會被永久刪除，未結束的執行也會停止，無法撤銷。",
+    "confirm": "刪除"
+  },
+  "failure": {
+    "generic": "這一輪失敗了",
+    "dismiss": "忽略"
+  },
+  "message": {
+    "stopped": "已停止。"
+  },
+  "status": {
+    "label": "運行狀態"
+  },
+  "steps": {
+    "loading": "正在讀取步驟…",
+    "none": "這一輪沒有中間步驟",
+    "details": "查看詳情",
+    "failed": "讀取步驟失敗",
+    "retry": "重試"
+  },
+  "stage": {
+    "retrying": "正在重試",
+    "queued": "排隊中",
+    "nodeBusy": "節點繁忙，排隊中",
+    "employeeBusy": "數位員工的同時執行名額已滿，排隊中",
+    "waiting": "等待工作目錄",
+    "starting": "正在啟動"
+  },
+  "window": {
+    "employeeSettings": "數位員工設定",
+    "newChat": "新對話",
+    "menu": "對話操作",
+    "messages": "消息",
+    "notFound": "這個對話不存在或不屬於你。",
+    "noEmployees": "先建立一個數字員工，才能開始對話。",
+    "loadingOlder": "正在載入更早的訊息…",
+    "renameHint": "點擊重新命名"
+  },
+  "project": {
+    "label": "項目上下文",
+    "none": "不掛項目"
+  },
+  "starters": {
+    "title": "對話開場建議",
+    "capabilities": {
+      "label": "你能幫我做什麼？",
+      "prompt": "你最擅長幫我做什麼？請簡要介紹。"
+    },
+    "firstTask": {
+      "label": "建議第一個任務",
+      "prompt": "建議三個適合分配給你的實用任務。"
+    },
+    "recommend": {
+      "label": "推薦一個操作",
+      "prompt": "根據你對我的團隊空間的了解，推薦一個有用的初始操作。"
+    },
+    "customize": "自訂開場建議"
+  },
+  "blocked": {
+    "archived": "對話已歸檔，只讀。取消歸檔后可以繼續發送。",
+    "employeeArchived": "{{name}} 已歸檔，不能再接收消息。",
+    "noAccess": "你已沒有調用 {{name}} 的權限。",
+    "noEmployee": "這個數字員工不可用。"
+  },
+  "queue": {
+    "title": "排隊中的消息",
+    "clear": "全部清除",
+    "edit": "編輯（放回輸入框）",
+    "remove": "移除",
+    "steer": "引導",
+    "steerHint": "打斷目前這一輪，先處理這則",
+    "steerWaiting": "目前回覆開始後才能引導",
+    "steerFailed": "暫時無法引導，正在重新整理佇列。"
+  },
+  "slash": {
+    "label": "選擇技能",
+    "group": "技能"
+  },
+  "wakeups": {
+    "heading": "對話跟進（{{count}} 項進行中）",
+    "cancel": "取消跟進",
+    "retry": "重試回報",
+    "active": "等待中",
+    "fired": "已觸發",
+    "expired": "已到期限",
+    "cancelled": "已取消",
+    "failed": "啟動失敗",
+    "reportFailed": "回報失敗",
+    "reportPending": "回報已排程"
+  },
+  "input": {
+    "sendCurrentRun": "交給正在執行的這一輪",
+    "sendAfterRun": "這一輪結束後傳送",
+    "label": "消息",
+    "placeholder": "給 {{name}} 發消息…",
+    "disabled": "當前不能發送",
+    "stop": "停止",
+    "send": "發送",
+    "add": "新增",
+    "attach": "附件",
+    "uploading": "正在上傳…",
+    "removeProject": "移除項目上下文",
+    "removeAttachment": "移除 {{name}}",
+    "switchEmployee": "切換數位員工",
+    "removeIssueRef": "移除任務引用",
+    "sendWaitUpload": "附件上傳完才能發送",
+    "regeneratePrediction": "換一句",
+    "regeneratePredictionFailed": "沒能換一句建議，稍後再試"
+  },
+  "dock": {
+    "title": "私聊",
+    "new": "新對話",
+    "expand": "在對話頁開啟",
+    "close": "關閉",
+    "minimize": "最小化",
+    "resize": "拖曳調整寬度",
+    "history": "歷史對話",
+    "newReply": "新回覆",
+    "othersRunning": "另有 {{count}} 個對話在回覆",
+    "othersRunningShort": "{{count}} 個在回覆",
+    "othersUnread": "另有 {{count}} 個對話有新回覆"
+  },
+  "floating": {
+    "quickEmployee": "快速對話助手",
+    "autoEmployee": "自動選擇",
+    "title": "對話",
+    "default": "開啟對話",
+    "unread": "{{count}} 則未讀，開啟對話",
+    "running": "數字員工正在回覆，開啟對話",
+    "expand": "展開",
+    "restore": "還原",
+    "setting": "顯示快捷對話",
+    "settingTitle": "對話"
+  },
+  "kwork": {
+    "title": "啟用團隊助手 {{appName}}",
+    "hint": "跟它說目標，它幫你拆成任務、派給合適的人。",
+    "engine": "{{appName}} 使用的引擎",
+    "enable": "啟用"
+  }
+}

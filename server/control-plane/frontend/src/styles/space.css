@@ -1,0 +1,64 @@
+/* 空间清理：清理页签、清理记录、规则、空间浏览（账号和节点数据目录的文件树） */
+button.space-link { display: inline; height: auto; padding: 0; border: 0; background: none; color: var(--t1); font: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 2px; cursor: pointer; }
+button.space-link:hover:not(:disabled) { background: none; text-decoration-color: var(--t1); }
+.space-ellipsis { max-width: 172px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+td.nw { white-space: nowrap; }
+.tag.space-tag-tmp, .tag.space-tag-cache, .tag.space-tag-regenerable, .tag.space-tag-workspace, .tag.space-tag-orphan, .tag.space-tag-engine_old, .tag.space-tag-log { background: color-mix(in srgb, var(--blue) 12%, var(--card)); color: var(--blue); }
+/* 数字筛选：一个 32px 的框，左边条件名、中间数字、右边单位，三段连在一起 */
+.space-num { display: inline-flex; align-items: center; height: 29px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); font-size: 12.5px; font-weight: 400; color: var(--t3); white-space: nowrap; overflow: hidden; }
+.space-num:focus-within { border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-soft); }
+.space-num .k { padding: 0 7px 0 9px; color: var(--t3); }
+.space-num input { width: 41px; height: 100%; padding: 0 3px; border: 0; border-radius: 0; background: none; text-align: right; color: var(--t1); font-variant-numeric: tabular-nums; box-shadow: none !important; }
+.space-num .u { padding: 0 9px 0 3px; color: var(--t4); }
+.toolbar .space-num { flex-direction: row; }
+.space-pick { max-height: 361px; overflow: auto; }
+.space-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(224px, 1fr)); gap: 10px 21px; }
+.space-item-group h3 { margin: 0 0 5px; font-size: 11.5px; font-weight: 500; color: var(--t4); }
+.space-item > span:first-of-type { flex: 0 1 auto; min-width: 0; }
+.space-item { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 5px 7px; padding: 3px 0; font-size: 12.5px; font-weight: 400; color: var(--t1); cursor: pointer; }
+.space-actions { display: flex; justify-content: flex-end; margin-top: 10px; }
+.space-cell { display: inline-flex; flex-direction: row; align-items: center; gap: 5px; font-weight: 400; font-variant-numeric: tabular-nums; cursor: pointer; opacity: 0.55; }
+.space-cell.on { opacity: 1; }
+.space-panel { font-size: 12.5px; }
+.space-result { padding: 10px 0; border-top: 1px solid var(--line); }
+.space-result h3 { display: flex; align-items: center; gap: 7px; margin: 0 0 5px; font-size: 12.5px; font-weight: 500; }
+.space-result h3 button { margin-left: auto; }
+.space-result ul { margin: 3px 0 7px; padding-left: 15px; font-size: 11.5px; color: var(--t2); max-height: 189px; overflow: auto; }
+.space-result summary { cursor: pointer; color: var(--t2); }
+.space-rule-form { display: flex; flex-direction: column; gap: 10px; }
+.space-row { display: flex; flex-direction: row; align-items: center; gap: 7px; }
+.space-picker { margin: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: var(--r); }
+.space-picker legend { padding: 0 3px; font-size: 11.5px; color: var(--t3); }
+.space-picker > input { width: 100%; margin-bottom: 5px; }
+.space-picker-list { display: flex; flex-direction: column; max-height: 120px; overflow: auto; }
+.space-picker-list label { flex-direction: row; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 400; color: var(--t1); cursor: pointer; }
+.nw-space-acts { display: flex; gap: 7px; margin: -3px 0 7px; }
+.mp-t.space-tree td { height: 31px; padding-top: 3px; padding-bottom: 3px; }
+.space-tree-name { display: flex; align-items: center; gap: 3px; min-width: 0; }
+.space-ellipsis-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+button.space-twisty, span.space-twisty { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 17px; height: 17px; padding: 0; border: 0; background: none; color: var(--t3); cursor: pointer; }
+button.space-twisty:hover:not(:disabled) { background: none; color: var(--t1); }
+.space-twisty svg { width: 12px; height: 12px; transition: transform 0.12s; }
+.space-twisty svg.space-twisty-closed { transform: rotate(-90deg); }
+.space-acct { margin-left: 7px; font-size: 11.5px; white-space: nowrap; }
+.space-size-h { width: 138px; }
+.space-size { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 3px; min-width: 103px; }
+.space-size i { display: block; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--t3) 45%, transparent); }
+tr.space-row-picked td { background: color-mix(in srgb, var(--blue) 6%, var(--card)); }
+.space-selbar { margin-top: 10px; }
+.space-selbar > span { margin-right: auto; }
+.space-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 17px; margin-bottom: 3px; font-size: 12.5px; color: var(--t2); }
+.space-head b { color: var(--t1); font-weight: 600; }
+.space-head > button { margin-left: auto; }
+
+/* 空间清理：磁盘占用 */
+.sp-where { list-style: none; margin: -3px -7px; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.sp-where button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: minmax(120px, 189px) minmax(0, 1fr) 112px; align-items: center; gap: 12px; padding: 6px 7px; border-radius: 7px; cursor: pointer; font-size: 12.5px; }
+.sp-where button:hover { background: var(--hover-soft); }
+.sp-where button.on { background: var(--sel); }
+.sp-where-n { display: flex; align-items: baseline; gap: 7px; min-width: 0; color: var(--t1); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sp-where-n em { font-style: normal; font-size: 11px; color: var(--t4); }
+.sp-where-track { height: 5px; border-radius: 3px; background: var(--chip); overflow: hidden; }
+.sp-where-track i { display: block; height: 100%; border-radius: 3px; background: var(--d1); }
+.sp-where-v { display: flex; justify-content: flex-end; gap: 7px; font-family: var(--font-num); font-variant-numeric: tabular-nums; color: var(--t1); }
+.sp-where-v em { font-style: normal; width: 34px; text-align: right; color: var(--t3); }

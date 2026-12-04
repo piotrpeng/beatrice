@@ -1,0 +1,1 @@
+ALTER TABLE `project_aliases` ADD `icon` text;

@@ -1,0 +1,43 @@
+# Modified by the Kwork project.
+name: pr-design-basis
+
+# 轻校验：PR 变更命中 UI 路径时，正文「引用的设计规范」必须已按模板填写。
+# 判定逻辑与豁免写法见 scripts/check-pr-design-basis.mjs 头部注释。
+#
+# 跑在 ubuntu-latest 是有意的，不违反「客户端 CI 只在 Windows」：那条约束管的是
+# 在哪里构建与测试产品（path separator、盘符、原生模块只有 Windows runner 能覆盖）。
+# 本 job 不装依赖、不构建客户端，只读 GitHub API 拿变更文件列表再比对正文字段，
+# 是平台无关的格式校验。同一分类还有 pr-template-rules 与 pr-code-review。
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: pr-design-basis-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check:pr-design-basis
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: ${{ !github.event.pull_request.draft }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+
+      - name: Verify PR design basis
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/check-pr-design-basis.mjs

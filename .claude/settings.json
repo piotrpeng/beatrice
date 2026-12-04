@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|mcp__kwork_host__host_exec|mcp__kwork_ssh__ssh_exec",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/heavy_test_guard.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

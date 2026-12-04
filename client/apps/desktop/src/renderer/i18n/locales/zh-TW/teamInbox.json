@@ -1,0 +1,316 @@
+{
+  "page": {
+    "title": "收件箱"
+  },
+  "menu": {
+    "compact": "緊湊顯示",
+    "archive_all_confirmation": "將此團隊空間收件匣的所有使用中通知移到「已封存」。",
+    "more": "收件箱操作",
+    "view_snoozed": "查看已延後",
+    "view_archived": "查看已歸檔",
+    "mark_all_read": "全部標為已讀",
+    "archive_all": "歸檔全部",
+    "archive_all_read": "歸檔全部已讀",
+    "archive_completed": "歸檔已完成任務的通知"
+  },
+  "filters": {
+    "received_dates": "收到時間",
+    "received": {
+      "today": "今天",
+      "last_7_days": "最近 7 天",
+      "last_30_days": "最近 30 天"
+    },
+    "agents_working": "有數位員工在工作",
+    "excludeSelected": "排除選取的值",
+    "typeGroups": {
+      "mention": "提及",
+      "comment": "留言",
+      "assign": "指派",
+      "review": "審核",
+      "change": "任務變更",
+      "run": "執行",
+      "system": "系統"
+    },
+    "tooltip": "篩選收件箱",
+    "unread_only": "只看未讀",
+    "no_agents_working": "沒有數位員工在工作",
+    "status": "狀態",
+    "priority": "優先級",
+    "from": "來自",
+    "clear": "清除篩選",
+    "empty": "沒有符合篩選條件的通知",
+    "types": "通知類型",
+    "projects": "專案",
+    "assignees": "負責人",
+    "labels": "標籤",
+    "due_dates": "截止日期",
+    "none": "無",
+    "dates": {
+      "none": "無截止日期",
+      "overdue": "已逾期",
+      "today": "今天",
+      "next_week": "七天內"
+    }
+  },
+  "context_menu": {
+    "unsubscribe_archive": "取消訂閱並封存",
+    "open": "開啟",
+    "mark_read": "標為已讀",
+    "mark_unread": "標為未讀",
+    "archive": "歸檔",
+    "unarchive": "取消歸檔"
+  },
+  "list": {
+    "back_to_inbox": "返回收件匣",
+    "empty": "暫無通知",
+    "archived_title": "已歸檔",
+    "archived_empty": "暫無已歸檔通知",
+    "archive_tooltip": "歸檔",
+    "unarchive_tooltip": "取消歸檔",
+    "actions_aria": "通知操作",
+    "system": "系統",
+    "time": {
+      "just_now": "剛剛",
+      "minutes": "{{count}} 分鐘",
+      "hours": "{{count}} 小時",
+      "days": "{{count}} 天"
+    },
+    "notification_settings": "通知設定",
+    "failed_badge": "執行失敗",
+    "unread": "未讀",
+    "load_more": "載入更多",
+    "loading_more": "載入中…",
+    "retry": "重試",
+    "activity_running": "工作中",
+    "activity_queued": "排隊中"
+  },
+  "detail": {
+    "archived_triggered": "啟動數位員工後已歸檔",
+    "archived_terminal": "變更狀態後已歸檔",
+    "next_notification": "下一則通知",
+    "select_prompt": "選擇一條通知查看詳情",
+    "open_issue": "在任務頁打開",
+    "open_goal": "在目標頁開啟",
+    "retry_with_context": "保留上下文重試",
+    "original_input": "原始輸入",
+    "edit_advanced": "在完整表單中編輯"
+  },
+  "types": {
+    "issue_assigned": "已分配",
+    "issue_subscribed": "已訂閱",
+    "unassigned": "已取消分配",
+    "assignee_changed": "負責人已更改",
+    "status_changed": "狀態已更改",
+    "priority_changed": "優先級已更改",
+    "start_date_changed": "開始日期已更改",
+    "due_date_changed": "截止日期已更改",
+    "new_comment": "新評論",
+    "mentioned": "提及了你",
+    "review_requested": "請求審閱",
+    "task_completed": "運行已完成",
+    "task_failed": "運行失敗",
+    "agent_blocked": "數位員工被卡住",
+    "agent_completed": "數位員工已完成",
+    "reaction_added": "添加了表情回應",
+    "quick_create_done": "通過數位員工創建",
+    "quick_create_failed": "通過數位員工創建失敗",
+    "quick_create_unconfirmed": "創建結果未確認",
+    "autopilot_paused": "自動化已暫停",
+    "autopilot_quota_exceeded": "自動化執行次數已用完",
+    "children_done": "子任務已全部結束",
+    "unblock_resolved": "前置任務已全部結束",
+    "unblock_request": "在等你處理",
+    "quota_warning": "5 小時額度快用完了",
+    "quota_exhausted": "5 小時額度已用完",
+    "handoff_stalled": "交接後仍沒人推進",
+    "goal_paused": "目標已暫停",
+    "goal_achieved": "目標已達成",
+    "goal_digest": "目標每日進展",
+    "goal_budget_warning": "目標額度快用完了",
+    "agent_hop_limit": "數位員工互相 @ 已停下",
+    "issue_created": "建立了任務",
+    "snooze_due": "延後時間已到"
+  },
+  "labels": {
+    "set_status_to": "狀態設為",
+    "set_priority_to": "優先級設為",
+    "assigned_to": "分配給 {{name}}",
+    "removed_assignee": "移除了負責人",
+    "reassigned_to": "負責人改為 {{name}}",
+    "set_start_date_to": "開始日期設為 {{date}}",
+    "removed_start_date": "移除了開始日期",
+    "set_due_date_to": "截止日期設為 {{date}}",
+    "removed_due_date": "移除了截止日期",
+    "reacted_to_comment": "用 {{emoji}} 回應了你的評論",
+    "reacted_to_issue": "用 {{emoji}} 回應了你的任務",
+    "children_done_stage": "第 {{stage}} 階段的子任務已全部結束",
+    "children_done_total": "{{total}} 個子任務已全部結束",
+    "children_done_stage_total": "第 {{stage}} 階段的 {{total}} 個子任務已全部結束",
+    "unblock_request": "等你：{{ask}}",
+    "quota_warning": "{{appName}} 5 小時額度已用 {{pct}}%，{{time}} 恢復",
+    "quota_warning_soon": "{{appName}} 5 小時額度已用 {{pct}}%",
+    "quota_exhausted": "{{appName}} 5 小時額度已用完，{{time}} 恢復",
+    "quota_exhausted_soon": "{{appName}} 5 小時額度已用完，稍後恢復",
+    "goal_paused": {
+      "budget": "額度用完",
+      "deadline": "已過截止日期",
+      "protected_paths": "改到了不許改的檔案",
+      "question": "數位員工提問",
+      "escalated": "換了幾種辦法都沒進展",
+      "stop_condition": "碰到停止條件",
+      "evaluation_capped": "評估連續沒通過",
+      "done_when_missing": "還沒有達成條件",
+      "installed": "從範本裝好待確認",
+      "manual": "手動暫停",
+      "owner_unavailable": "負責人無法再派工",
+      "runs_failed": "執行連續沒跑起來"
+    }
+  },
+  "priorities": {
+    "urgent": "緊急",
+    "high": "高",
+    "medium": "中",
+    "low": "低",
+    "none": "無優先級"
+  },
+  "errors": {
+    "mark_read_failed": "標為已讀失敗",
+    "mark_unread_failed": "標為未讀失敗",
+    "archive_failed": "歸檔失敗",
+    "unarchive_failed": "取消歸檔失敗",
+    "mark_all_read_failed": "全部標為已讀失敗",
+    "archive_all_failed": "歸檔全部失敗",
+    "archive_all_read_failed": "歸檔已讀失敗",
+    "archive_completed_failed": "歸檔已完成失敗",
+    "archived_load_failed": "無法載入已歸檔通知",
+    "source_context_retry_failed": "無法用原本的上下文重試",
+    "source_context_retry_unavailable": "這份上下文已經不能重試了，請回到來源評論重新發起。",
+    "load_failed": "通知載入失敗"
+  },
+  "subscribe": {
+    "key_updates": "僅關鍵更新",
+    "key_updates_hint": "你會收到點名提及、參與過的討論中的回覆，以及已開啟的任務交接狀態提醒。",
+    "follow_all": "接收全部動態",
+    "change_default": "變更預設設定",
+    "viaProject": "透過專案訂閱",
+    "projectUnsubscribeHint": "取消只影響目前的任務，仍會訂閱整個專案。",
+    "subscribe": "訂閱",
+    "unsubscribe": "取消訂閱",
+    "unsubscribe_this": "取消訂閱此任務",
+    "unsubscribe_subtree": "取消訂閱此任務及其子任務",
+    "unsubscribe_subtree_succeeded": "已取消訂閱此任務及其子任務。",
+    "failed": "更新訂閱失敗",
+    "subscribers": "訂閱者",
+    "add_placeholder": "更改訂閱者…",
+    "members_group": "成員",
+    "employees_group": "數位員工"
+  },
+  "settings": {
+    "others_issues": {
+      "label": "別人的任務",
+      "description": "選擇自動訂閱別人負責的任務後接收哪些動態。",
+      "key_updates": "僅關鍵更新",
+      "all": "全部動態"
+    },
+    "leaving": {
+      "auto_archive_agent_trigger": "觸發員工後封存",
+      "agent_trigger_description": "成功請數位員工處理任務後，封存該任務在你的收件匣中的通知。",
+      "title": "移出收件匣",
+      "auto_archive": "自動封存我完成的任務",
+      "description": "你完成或取消任務時，封存你在該任務上的通知。"
+    },
+    "title": "收件箱通知",
+    "failed": "更新通知設置失敗",
+    "groups": {
+      "squad_handoffs": {
+        "label": "小隊交接留言",
+        "description": "接收小隊內數位員工交接工作的通知。直接提及由獨立設定控制。"
+      },
+      "assignments": {
+        "label": "分配",
+        "description": "你被分配或取消分配某個任務時"
+      },
+      "status_changes": {
+        "label": "狀態變更",
+        "description": "你訂閱的任務狀態變化時（例如待辦、進行中、已完成）"
+      },
+      "comments": {
+        "label": "評論",
+        "description": "你訂閱的任務有新評論時"
+      },
+      "mentions": {
+        "label": "提及",
+        "description": "有人 @ 你時，包括 @all 和 @小隊"
+      },
+      "updates": {
+        "label": "優先級與日期",
+        "description": "你訂閱的任務優先級、開始日期或截止日期變更時"
+      },
+      "agent_activity": {
+        "label": "數位員工活動",
+        "description": "數位員工運行失敗時"
+      },
+      "reactions": {
+        "label": "表情回應",
+        "description": "有人用表情回應你的任務或留言時"
+      },
+      "new_issues": {
+        "label": "新任務",
+        "description": "訂閱的專案建立新任務，或數位員工幫你建立任務時"
+      },
+      "chat_replies": {
+        "label": "對話回覆",
+        "description": "數位員工在團隊對話中回覆時顯示提醒"
+      }
+    },
+    "system": {
+      "title": "桌面提醒",
+      "label": "彈出角落角色"
+    }
+  },
+  "toast": {
+    "unsubscribed_archived": "已取消訂閱並封存",
+    "archived": "已歸檔，可在「已歸檔」中恢復",
+    "undo": "復原",
+    "source_context_retry_started": "已用原本的上下文開始重試"
+  },
+  "failure": {
+    "model_api": "模型服務出錯",
+    "rate_limit": "模型呼叫被限流",
+    "quota": "模型額度不足，聯繫管理員充值或換模型分組",
+    "auth": "驗證失敗，請檢查憑證",
+    "repo": "倉庫拉取失敗",
+    "timeout": "執行逾時",
+    "generic": "執行失敗，詳情見任務動態",
+    "window": "{{appName}} 5 小時額度已用完，{{time}} 恢復",
+    "window_soon": "{{appName}} 5 小時額度已用完，稍後恢復"
+  },
+  "snooze": {
+    "updatesWhileAway": "延後期間有 {{count}} 則新動態",
+    "action": "延後",
+    "change": "更改延後時間",
+    "return_now": "現在返回收件匣",
+    "one_hour": "1 小時",
+    "three_hours": "3 小時",
+    "one_day": "1 天",
+    "three_days": "3 天",
+    "one_week": "1 週",
+    "custom": "選擇日期和時間",
+    "view": "已延後",
+    "empty": "沒有已延後的通知",
+    "snoozed": "已延後通知",
+    "returned": "已返回收件匣",
+    "failed": "更新延後時間失敗",
+    "cancel": "取消",
+    "save": "儲存"
+  },
+  "project_subscription": {
+    "subscribe": "訂閱所有任務",
+    "subscribe_hint": "接收此專案現有及新增任務的更新通知。",
+    "unsubscribe": "取消專案訂閱",
+    "unsubscribe_hint": "個別訂閱的任務仍會通知你。",
+    "retry": "重新載入專案訂閱",
+    "failed": "更新專案訂閱失敗"
+  },
+  "chat_reply": "你有一則新的團隊對話回覆"
+}

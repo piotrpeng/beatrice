@@ -1,0 +1,316 @@
+{
+  "page": {
+    "title": "받은편지함"
+  },
+  "menu": {
+    "compact": "간소화 표시",
+    "archive_all_confirmation": "이 팀 공간의 받은 편지함에 있는 모든 활성 알림을 보관합니다.",
+    "more": "받은편지함 작업",
+    "view_snoozed": "미뤄둔 항목 보기",
+    "view_archived": "보관된 알림 보기",
+    "mark_all_read": "모두 읽음으로 표시",
+    "archive_all": "모두 보관",
+    "archive_all_read": "읽은 항목 모두 보관",
+    "archive_completed": "완료된 작업 알림 보관"
+  },
+  "filters": {
+    "received_dates": "받은 시간",
+    "received": {
+      "today": "오늘",
+      "last_7_days": "최근 7일",
+      "last_30_days": "최근 30일"
+    },
+    "agents_working": "디지털 직원이 작업 중",
+    "excludeSelected": "선택한 값 제외",
+    "typeGroups": {
+      "mention": "멘션",
+      "comment": "댓글",
+      "assign": "할당",
+      "review": "검토",
+      "change": "작업 변경",
+      "run": "실행",
+      "system": "시스템"
+    },
+    "tooltip": "받은편지함 필터",
+    "unread_only": "읽지 않은 항목만",
+    "no_agents_working": "작업 중인 디지털 직원 없음",
+    "status": "상태",
+    "priority": "우선순위",
+    "from": "보낸 사람",
+    "clear": "필터 지우기",
+    "empty": "필터에 맞는 알림이 없습니다",
+    "types": "알림 유형",
+    "projects": "프로젝트",
+    "assignees": "담당자",
+    "labels": "라벨",
+    "due_dates": "마감일",
+    "none": "없음",
+    "dates": {
+      "none": "마감일 없음",
+      "overdue": "기한 초과",
+      "today": "오늘",
+      "next_week": "7일 이내"
+    }
+  },
+  "context_menu": {
+    "unsubscribe_archive": "구독 취소 및 보관",
+    "open": "열기",
+    "mark_read": "읽음으로 표시",
+    "mark_unread": "읽지 않음으로 표시",
+    "archive": "보관",
+    "unarchive": "보관 해제"
+  },
+  "list": {
+    "back_to_inbox": "받은 편지함으로 돌아가기",
+    "empty": "알림이 없습니다",
+    "archived_title": "보관됨",
+    "archived_empty": "보관된 알림이 없습니다",
+    "archive_tooltip": "보관",
+    "unarchive_tooltip": "보관 해제",
+    "actions_aria": "알림 작업",
+    "system": "시스템",
+    "time": {
+      "just_now": "방금",
+      "minutes": "{{count}}분",
+      "hours": "{{count}}시간",
+      "days": "{{count}}일"
+    },
+    "notification_settings": "알림 설정",
+    "failed_badge": "실행 실패",
+    "unread": "읽지 않음",
+    "load_more": "더 불러오기",
+    "loading_more": "불러오는 중…",
+    "retry": "다시 시도",
+    "activity_running": "작업 중",
+    "activity_queued": "대기 중"
+  },
+  "detail": {
+    "archived_triggered": "디지털 직원 실행 후 보관됨",
+    "archived_terminal": "상태 변경 후 보관됨",
+    "next_notification": "다음 알림",
+    "select_prompt": "알림을 선택하면 자세히 볼 수 있습니다",
+    "open_issue": "작업 열기",
+    "open_goal": "목표 페이지에서 열기",
+    "retry_with_context": "컨텍스트를 유지하고 다시 시도",
+    "original_input": "원본 입력",
+    "edit_advanced": "고급 양식으로 수정"
+  },
+  "types": {
+    "issue_assigned": "할당됨",
+    "issue_subscribed": "구독함",
+    "unassigned": "할당 해제됨",
+    "assignee_changed": "담당자 변경됨",
+    "status_changed": "상태 변경됨",
+    "priority_changed": "우선순위 변경됨",
+    "start_date_changed": "시작일 변경됨",
+    "due_date_changed": "마감일 변경됨",
+    "new_comment": "새 댓글",
+    "mentioned": "나를 멘션함",
+    "review_requested": "리뷰 요청",
+    "task_completed": "실행 완료",
+    "task_failed": "실행 실패",
+    "agent_blocked": "디지털 직원 막힘",
+    "agent_completed": "디지털 직원 완료",
+    "reaction_added": "반응 추가",
+    "quick_create_done": "디지털 직원으로 생성",
+    "quick_create_failed": "디지털 직원으로 생성 실패",
+    "quick_create_unconfirmed": "생성 결과 미확인",
+    "autopilot_paused": "자동화 일시 중지",
+    "autopilot_quota_exceeded": "자동화 실행 횟수 소진",
+    "children_done": "하위 작업 모두 종료",
+    "unblock_resolved": "모든 선행 작업이 종료됨",
+    "unblock_request": "확인 대기 중",
+    "quota_warning": "5시간 할당량 거의 소진",
+    "quota_exhausted": "5시간 할당량 소진",
+    "handoff_stalled": "인계 후에도 진행되지 않음",
+    "goal_paused": "목표 일시 중지",
+    "goal_achieved": "목표 달성",
+    "goal_digest": "목표 일일 진행 상황",
+    "goal_budget_warning": "목표 예산이 곧 소진됩니다",
+    "agent_hop_limit": "디지털 직원 간 호출 중단",
+    "issue_created": "작업을 만들었습니다",
+    "snooze_due": "알림을 다시 표시할 시간입니다"
+  },
+  "labels": {
+    "set_status_to": "상태 변경:",
+    "set_priority_to": "우선순위 변경:",
+    "assigned_to": "{{name}}에게 할당",
+    "removed_assignee": "담당자 해제",
+    "reassigned_to": "담당자를 {{name}}(으)로 변경",
+    "set_start_date_to": "시작일을 {{date}}(으)로 설정",
+    "removed_start_date": "시작일 삭제",
+    "set_due_date_to": "마감일을 {{date}}(으)로 설정",
+    "removed_due_date": "마감일 삭제",
+    "reacted_to_comment": "내 댓글에 {{emoji}} 반응",
+    "reacted_to_issue": "내 작업에 {{emoji}} 반응",
+    "children_done_stage": "{{stage}}단계 하위 작업이 모두 종료됨",
+    "children_done_total": "하위 작업 {{total}}개가 모두 종료됨",
+    "children_done_stage_total": "{{stage}}단계 하위 작업 {{total}}개가 모두 종료됨",
+    "unblock_request": "확인 대기: {{ask}}",
+    "quota_warning": "{{appName}} 5시간 할당량 {{pct}}% 사용, {{time}}에 초기화",
+    "quota_warning_soon": "{{appName}} 5시간 할당량 {{pct}}% 사용",
+    "quota_exhausted": "{{appName}} 5시간 할당량 소진, {{time}}에 초기화",
+    "quota_exhausted_soon": "{{appName}} 5시간 할당량 소진, 곧 초기화",
+    "goal_paused": {
+      "budget": "토큰 한도 소진",
+      "deadline": "마감일 경과",
+      "protected_paths": "수정 금지 파일 변경",
+      "question": "AI 직원 질문",
+      "escalated": "여러 방법을 시도했지만 진전이 없습니다",
+      "stop_condition": "중지 조건 충족",
+      "evaluation_capped": "평가 연속 불합격",
+      "done_when_missing": "달성 조건 없음",
+      "installed": "템플릿에서 설치됨",
+      "manual": "수동 일시 중지",
+      "owner_unavailable": "담당자를 실행할 수 없음",
+      "runs_failed": "실행이 연속으로 시작되지 않음"
+    }
+  },
+  "priorities": {
+    "urgent": "긴급",
+    "high": "높음",
+    "medium": "보통",
+    "low": "낮음",
+    "none": "우선순위 없음"
+  },
+  "errors": {
+    "mark_read_failed": "읽음으로 표시하지 못했습니다",
+    "mark_unread_failed": "읽지 않음으로 표시하지 못했습니다",
+    "archive_failed": "보관하지 못했습니다",
+    "unarchive_failed": "보관 해제하지 못했습니다",
+    "mark_all_read_failed": "모두 읽음으로 표시하지 못했습니다",
+    "archive_all_failed": "모두 보관하지 못했습니다",
+    "archive_all_read_failed": "읽은 항목을 보관하지 못했습니다",
+    "archive_completed_failed": "완료된 항목을 보관하지 못했습니다",
+    "archived_load_failed": "보관된 알림을 불러오지 못했습니다",
+    "source_context_retry_failed": "원래 컨텍스트로 다시 시도하지 못했습니다",
+    "source_context_retry_unavailable": "이 컨텍스트는 더 이상 다시 시도할 수 없습니다. 출처 댓글에서 다시 시작해 주세요.",
+    "load_failed": "알림을 불러오지 못했습니다"
+  },
+  "subscribe": {
+    "key_updates": "주요 업데이트만",
+    "key_updates_hint": "멘션, 참여한 스레드의 답글, 활성화한 인계 상태 알림을 받습니다.",
+    "follow_all": "모든 활동 받기",
+    "change_default": "기본 설정 변경",
+    "viaProject": "프로젝트를 통해 구독 중",
+    "projectUnsubscribeHint": "구독 취소는 현재 작업에만 적용됩니다.",
+    "subscribe": "구독",
+    "unsubscribe": "구독 취소",
+    "unsubscribe_this": "이 작업 구독 취소",
+    "unsubscribe_subtree": "이 작업과 하위 작업 구독 취소",
+    "unsubscribe_subtree_succeeded": "이 작업과 하위 작업의 구독을 취소했습니다.",
+    "failed": "구독을 변경하지 못했습니다",
+    "subscribers": "구독자",
+    "add_placeholder": "구독자 변경…",
+    "members_group": "멤버",
+    "employees_group": "디지털 직원"
+  },
+  "settings": {
+    "others_issues": {
+      "label": "다른 사람의 작업",
+      "description": "다른 사람에게 배정된 작업을 자동 구독할 때 받을 업데이트를 선택합니다.",
+      "key_updates": "주요 업데이트만",
+      "all": "모든 활동"
+    },
+    "leaving": {
+      "auto_archive_agent_trigger": "직원 실행 후 보관",
+      "agent_trigger_description": "디지털 직원 실행에 성공하면 해당 작업의 알림을 보관합니다.",
+      "title": "받은편지함에서 이동",
+      "auto_archive": "내가 완료한 작업 자동 보관",
+      "description": "작업을 완료하거나 취소하면 해당 작업의 내 알림을 보관합니다."
+    },
+    "title": "받은편지함 알림",
+    "failed": "알림 설정을 변경하지 못했습니다",
+    "groups": {
+      "squad_handoffs": {
+        "label": "스쿼드 인계 댓글",
+        "description": "디지털 직원이 작업을 인계할 때 알림을 받습니다. 직접 멘션은 별도로 설정합니다."
+      },
+      "assignments": {
+        "label": "할당",
+        "description": "작업에 할당되거나 할당 해제될 때"
+      },
+      "status_changes": {
+        "label": "상태 변경",
+        "description": "구독 중인 작업의 상태가 바뀔 때"
+      },
+      "comments": {
+        "label": "댓글",
+        "description": "구독 중인 작업에 새 댓글이 달릴 때"
+      },
+      "mentions": {
+        "label": "멘션",
+        "description": "누군가 나를 @ 멘션할 때 (@all, @스쿼드 포함)"
+      },
+      "updates": {
+        "label": "우선순위와 날짜",
+        "description": "구독 중인 작업의 우선순위·시작일·마감일이 바뀔 때"
+      },
+      "agent_activity": {
+        "label": "디지털 직원 활동",
+        "description": "디지털 직원 실행이 실패할 때"
+      },
+      "reactions": {
+        "label": "반응",
+        "description": "누군가 내 작업이나 댓글에 반응을 남겼을 때"
+      },
+      "new_issues": {
+        "label": "새 작업",
+        "description": "구독한 프로젝트에 새 작업이 생기거나 디지털 직원이 대신 작업을 만들었을 때"
+      },
+      "chat_replies": {
+        "label": "대화 답장",
+        "description": "팀 대화에서 디지털 직원이 답장할 때 알림 표시"
+      }
+    },
+    "system": {
+      "title": "데스크톱 알림",
+      "label": "코너 캐릭터 표시"
+    }
+  },
+  "toast": {
+    "unsubscribed_archived": "구독을 취소하고 보관했습니다",
+    "archived": "보관됨 — 보관함에서 되돌릴 수 있습니다",
+    "undo": "실행 취소",
+    "source_context_retry_started": "원래 컨텍스트로 다시 시도를 시작했습니다"
+  },
+  "failure": {
+    "model_api": "모델 서비스 오류",
+    "rate_limit": "모델 호출이 제한됨",
+    "quota": "모델 사용량이 부족합니다. 관리자에게 충전이나 모델 그룹 변경을 요청하세요",
+    "auth": "인증 실패, 자격 증명을 확인하세요",
+    "repo": "저장소를 가져오지 못함",
+    "timeout": "실행 시간 초과",
+    "generic": "실행 실패, 작업 활동에서 자세히 보기",
+    "window": "{{appName}} 5시간 할당량 소진, {{time}}에 초기화",
+    "window_soon": "{{appName}} 5시간 할당량 소진, 곧 초기화"
+  },
+  "snooze": {
+    "updatesWhileAway": "미룬 동안 새 업데이트 {{count}}건",
+    "action": "나중에 알림",
+    "change": "알림 시간 변경",
+    "return_now": "지금 받은 편지함에 표시",
+    "one_hour": "1시간",
+    "three_hours": "3시간",
+    "one_day": "1일",
+    "three_days": "3일",
+    "one_week": "1주",
+    "custom": "날짜와 시간 선택",
+    "view": "미룬 알림",
+    "empty": "미룬 알림이 없습니다",
+    "snoozed": "알림을 미뤘습니다",
+    "returned": "받은 편지함에 다시 표시했습니다",
+    "failed": "알림 시간을 변경하지 못했습니다",
+    "cancel": "취소",
+    "save": "저장"
+  },
+  "project_subscription": {
+    "subscribe": "모든 작업 구독",
+    "subscribe_hint": "이 프로젝트의 기존 작업과 새로 추가되는 작업의 업데이트 알림을 받습니다.",
+    "unsubscribe": "프로젝트 구독 취소",
+    "unsubscribe_hint": "개별적으로 구독한 작업의 알림은 계속 받습니다.",
+    "retry": "프로젝트 구독 다시 불러오기",
+    "failed": "프로젝트 구독을 변경하지 못했습니다"
+  },
+  "chat_reply": "팀 대화에 새 답장이 있습니다"
+}

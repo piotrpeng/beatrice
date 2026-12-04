@@ -1,0 +1,35 @@
+{
+  "name": "@cindy/maker-kwork-mcp-proxy",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Kwork desktop-capability MCP proxy (stdio) for AWB execution-node Claude Code. Pure passthrough — tools/list and tools/call are forwarded to the cc-mgr daemon, which reverse-RPCs the desktop where the browser / screen actually live.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./forward": "./src/forward.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit",
+    "bundle": "node build.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "author": {
+    "name": "XD Inc.",
+    "email": "feedback@cindy.app"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@cindy/maker-cc-manager": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.29.0"
+  },
+  "devDependencies": {
+    "@types/node": "*",
+    "esbuild": "^0.28.1",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.4"
+  }
+}

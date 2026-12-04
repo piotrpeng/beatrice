@@ -1,0 +1,11 @@
+# 只给本地 / CI 跑测试用，不进生产镜像（Dockerfile 只装 requirements.txt）。
+-r requirements.txt
+
+pytest>=8.0.0
+# starlette 的 TestClient 需要它。没装的话 test_control_plane.py /
+# test_server_download.py 这些走 HTTP 面的模块**收集就失败**，pytest 只报一个
+# collect error —— 看着像环境问题，实际是整片 HTTP 契约测试没跑。
+httpx2>=0.28.0
+# 节点安装执行器的 SSH 契约测试；生产只在 control-plane 镜像安装。
+paramiko==3.5.1
+ansible-core==2.17.7

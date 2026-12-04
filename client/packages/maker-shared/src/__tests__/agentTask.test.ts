@@ -1,0 +1,952 @@
+// Modified by the Kwork project.
+import { describe, expect, it } from 'vitest';
+import {
+  agentTaskProvider,
+  applyAgentTaskUpdateEvent,
+  buildAgentTaskCardModel,
+  codexSubagentDisplayName,
+  buildSubagentRunStatusIndex,
+  deriveAgentTaskStatus,
+  findAgentTaskUpdate,
+  isClaudeSubagentToolName,
+  isSubagentResultError,
+  isSubagentSpawnToolName,
+  lookupSubagentRunStatus,
+  mergeAgentTaskUpdate,
+  PI_SUBAGENT_TOOL_NAME,
+  normalizeAgentTaskUpdate,
+  normalizeWorkflowProgressEntries,
+  subagentSpawnResultIndicatesRunning,
+  type AgentTaskUpdate,
+  type WorkflowProgressEntry,
+} from '../agentTask.js';
+
+const NOW = '2026-06-24T00:00:00.000Z';
+
+/** Codex 协作通道里不派发子代理的那四个工具(协议 CollabAgentTool 减去 spawn 族)。 */
+const COLLAB_CONTROL_TOOLS = ['collab:wait', 'collab:sendInput', 'collab:resumeAgent', 'collab:closeAgent'];
+
+/** Verbatim async launch receipt from Claude Code 2.1.280 (agent/output ids shortened). */
+const CLAUDE_2_1_280_ASYNC_RECEIPT = [
+  'Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)',
+  "agentId: aedc178c75c770875 (internal ID - do not mention to user. Use SendMessage with to: 'aedc178c75c770875', summary: '<5-10 word recap>' to continue this agent.)",
+  'The agent is working in the background. You will be notified automatically when it completes. You know nothing about its results until that notification arrives — do not report, assume, or predict them; continue other work or respond to the user in the meantime.',
+  "Do not duplicate this agent's work — avoid working with the same files or topics it is using.",
+  'output_file: /private/tmp/claude-501/project/session/tasks/aedc178c75c770875.output',
+  'Do NOT Read or tail this file via the shell tool — it is the full subagent JSONL transcript and reading it will overflow your context. If the user asks for progress, say the agent is still running; you\'ll get a completion notification.',
+].join('\n');
+
+describe('isSubagentSpawnToolName', () => {
+  it('matches Task / Agent / subagent / collab spawn and nothing else', () => {
+    for (const name of ['Task', 'Agent', PI_SUBAGENT_TOOL_NAME, 'collab:spawn', 'collab:spawnAgent']) {
+      expect(isSubagentSpawnToolName(name)).toBe(true);
+    }
+    expect(isSubagentSpawnToolName('Read')).toBe(false);
+    expect(isSubagentSpawnToolName('TodoWrite')).toBe(false);
+    expect(isSubagentSpawnToolName('')).toBe(false);
+    // pi 工具名是精确匹配,大小写与近似名不得误命中。
+    expect(isSubagentSpawnToolName('Subagent')).toBe(false);
+    expect(isSubagentSpawnToolName('subagents')).toBe(false);
+    expect(isSubagentSpawnToolName('sub-agent')).toBe(false);
+    // 协作控制调用不是 spawn —— 这是「名为 wait 的假子代理」的根因判据,必须钉死:
+    // 它一旦变宽,消息流 / 侧栏列表 / 持久化三处会同时把 wait 当子代理任务。
+    for (const name of COLLAB_CONTROL_TOOLS) {
+      expect(isSubagentSpawnToolName(name)).toBe(false);
+    }
+  });
+});
+
+describe('agentTaskProvider', () => {
+  it('infers codex / pi / claude without defaulting pi to claude', () => {
+    // 显式 update.provider 最优先(历史回放也拿得到)。
+    expect(agentTaskProvider('Task', 'pi')).toBe('pi');
+    expect(agentTaskProvider(undefined, 'codex')).toBe('codex');
+    // toolName 回退:collab → codex,裸 subagent → pi(漏这档会把 Pi 卡标成 Claude Code)。
+    expect(agentTaskProvider('collab:spawn')).toBe('codex');
+    expect(agentTaskProvider('collab:wait')).toBe('codex');
+    expect(agentTaskProvider(PI_SUBAGENT_TOOL_NAME)).toBe('pi');
+    expect(agentTaskProvider('Task')).toBe('claude-code');
+    expect(agentTaskProvider(undefined)).toBe('claude-code');
+  });
+});
+
+describe('subagentSpawnResultIndicatesRunning', () => {
+  it('fails closed when a tool result is missing', () => {
+    expect(subagentSpawnResultIndicatesRunning('Agent', undefined)).toBe(false);
+    expect(subagentSpawnResultIndicatesRunning('Task', null)).toBe(false);
+    expect(subagentSpawnResultIndicatesRunning('collab:spawnAgent', undefined)).toBe(false);
+  });
+
+  it('recognises the Claude Code 2.1.280 async launch receipt', () => {
+    expect(subagentSpawnResultIndicatesRunning('Agent', CLAUDE_2_1_280_ASYNC_RECEIPT)).toBe(true);
+    expect(subagentSpawnResultIndicatesRunning('Task', CLAUDE_2_1_280_ASYNC_RECEIPT)).toBe(true);
+  });
+
+  it('does not treat a final Agent answer that quotes the receipt opener as a launch', () => {
+    expect(subagentSpawnResultIndicatesRunning(
+      'Agent',
+      'Async agent launched successfully. That is what the log said; the fix is done.',
+    )).toBe(false);
+  });
+});
+
+describe('normalizeAgentTaskUpdate', () => {
+  it('returns null without a taskId or parentToolUseId', () => {
+    expect(normalizeAgentTaskUpdate(null)).toBeNull();
+    expect(normalizeAgentTaskUpdate({})).toBeNull();
+    expect(normalizeAgentTaskUpdate({ status: 'running' })).toBeNull();
+  });
+
+  it('defaults status to running and infers provider from source', () => {
+    const update = normalizeAgentTaskUpdate({ taskId: 't1', status: 'weird' }, 'codex');
+    expect(update).toMatchObject({ taskId: 't1', status: 'running', provider: 'codex' });
+    expect(normalizeAgentTaskUpdate({ taskId: 't2' }, 'pi'))
+      .toMatchObject({ taskId: 't2', provider: 'pi' });
+  });
+
+  it('keeps an explicit provider over the source hint and shapes usage', () => {
+    const update = normalizeAgentTaskUpdate(
+      { taskId: 't1', provider: 'claude-code', status: 'completed', usage: { totalTokens: 50, junk: 'x' } },
+      'codex',
+    );
+    expect(update?.provider).toBe('claude-code');
+    expect(update?.usage).toEqual({ totalTokens: 50 });
+  });
+
+  it('falls back taskId to parentToolUseId when only the latter is present', () => {
+    const update = normalizeAgentTaskUpdate({ parentToolUseId: 'tu-9', status: 'failed' });
+    expect(update).toMatchObject({ taskId: 'tu-9', parentToolUseId: 'tu-9', status: 'failed' });
+  });
+});
+
+describe('deriveAgentTaskStatus', () => {
+  it('keeps a persisted failed or stopped terminal state when replaying a non-empty result', () => {
+    expect(deriveAgentTaskStatus(undefined, 'Error: child failed', {
+      persistedStatus: 'failed',
+    })).toBe('failed');
+    expect(deriveAgentTaskStatus('running', 'Interrupted by user', {
+      persistedStatus: 'stopped',
+    })).toBe('stopped');
+  });
+
+  it('ignores malformed persisted status and preserves the legacy replay fallback', () => {
+    expect(deriveAgentTaskStatus(undefined, 'done', {
+      persistedStatus: 'cancelled' as never,
+    })).toBe('completed');
+  });
+
+
+  it('returns failed when resultIsError is true and result is non-empty', () => {
+    expect(deriveAgentTaskStatus(undefined, '<tool_use_error>Auth failed</tool_use_error>', {
+      resultIsError: true,
+    })).toBe('failed');
+  });
+
+  it('returns failed even when updateStatus is running when resultIsError is true', () => {
+    expect(deriveAgentTaskStatus('running', '<tool_use_error>timeout</tool_use_error>', {
+      resultIsError: true,
+    })).toBe('failed');
+  });
+
+  it('shared card model projects protocol error results as failed', () => {
+    expect(buildAgentTaskCardModel({
+      toolName: 'Task',
+      result: '<tool_use_error>launch failed</tool_use_error>',
+    }).status).toBe('failed');
+  });
+
+  it('persisted status wins over resultIsError', () => {
+    expect(deriveAgentTaskStatus(undefined, '<tool_use_error>fail</tool_use_error>', {
+      resultIsError: true,
+      persistedStatus: 'completed',
+    })).toBe('completed');
+  });
+
+  it('resultIsError is ignored when result is empty', () => {
+    expect(deriveAgentTaskStatus(undefined, '', {
+      resultIsError: true,
+    })).toBe('running');
+  });
+
+  it('explicit stopped / failed terminal status survives a paired error result', () => {
+    // live 用户中断 + SDK <tool_use_error> 回执:显式 stopped 不得被降级成 failed。
+    expect(deriveAgentTaskStatus('stopped', '<tool_use_error>Interrupted</tool_use_error>', {
+      resultIsError: true,
+    })).toBe('stopped');
+    expect(deriveAgentTaskStatus('failed', '<tool_use_error>crash</tool_use_error>', {
+      resultIsError: true,
+    })).toBe('failed');
+  });
+
+  it('keeps a live running task running when the durable run is running, whatever the result text', () => {
+    expect(deriveAgentTaskStatus('running', 'Some future receipt wording', {
+      durableStatus: 'running',
+    })).toBe('running');
+  });
+
+  it('lets a durable terminal run outrank a stale running update and the result text', () => {
+    expect(deriveAgentTaskStatus('running', 'Some future receipt wording', {
+      durableStatus: 'failed',
+    })).toBe('failed');
+    expect(deriveAgentTaskStatus(undefined, 'receipt', { durableStatus: 'stopped' })).toBe('stopped');
+  });
+
+  it('does not let a durable running record pin a spinner without a live update', () => {
+    expect(deriveAgentTaskStatus(undefined, 'receipt', { durableStatus: 'running' })).toBe('completed');
+  });
+
+  it('lets a live terminal update close a durable run that has not caught up yet', () => {
+    expect(deriveAgentTaskStatus('completed', 'receipt', { durableStatus: 'running' })).toBe('completed');
+  });
+
+  it('keeps the persisted tool-call status above the durable run', () => {
+    expect(deriveAgentTaskStatus('running', 'x', {
+      persistedStatus: 'completed',
+      durableStatus: 'running',
+    })).toBe('completed');
+  });
+});
+
+describe('buildSubagentRunStatusIndex / lookupSubagentRunStatus', () => {
+  it('indexes a run under its parent tool-use id, logical id and aliases', () => {
+    const index = buildSubagentRunStatusIndex([{
+      parentToolUseId: 'toolu_1',
+      logicalAgentId: 'agent-1',
+      identityAliases: ['alias-1'],
+      status: 'running',
+      updatedAt: 1,
+    }]);
+    expect(lookupSubagentRunStatus(index, 'toolu_1')).toBe('running');
+    expect(lookupSubagentRunStatus(index, undefined, { taskId: 'agent-1' })).toBe('running');
+    expect(lookupSubagentRunStatus(index, undefined, { taskId: 'x', parentToolUseId: 'alias-1' }))
+      .toBe('running');
+    expect(lookupSubagentRunStatus(index, 'toolu_other')).toBeUndefined();
+    expect(lookupSubagentRunStatus(undefined, 'toolu_1')).toBeUndefined();
+  });
+
+  it('keeps the most recently updated run when two runs share an alias', () => {
+    const index = buildSubagentRunStatusIndex([
+      { parentToolUseId: 'toolu_1', status: 'running', updatedAt: 20 },
+      { parentToolUseId: 'toolu_1', status: 'completed', updatedAt: 10 },
+    ]);
+    expect(lookupSubagentRunStatus(index, 'toolu_1')).toBe('running');
+  });
+
+  it('skips runs with an unknown status', () => {
+    const index = buildSubagentRunStatusIndex([{ parentToolUseId: 'toolu_1', status: 'queued' }]);
+    expect(index.size).toBe(0);
+
+  });
+});
+
+describe('mergeAgentTaskUpdate', () => {
+  it('lets newer non-empty fields win but preserves the original createdAt', () => {
+    const prev: AgentTaskUpdate = { provider: 'codex', taskId: 't1', status: 'running', title: 'old', createdAt: 'c0' };
+    const next: AgentTaskUpdate = { provider: 'codex', taskId: 't1', status: 'completed', summary: 'done', updatedAt: 'u1' };
+    expect(mergeAgentTaskUpdate(prev, next)).toMatchObject({
+      status: 'completed',
+      title: 'old',
+      summary: 'done',
+      createdAt: 'c0',
+      updatedAt: 'u1',
+    });
+  });
+
+  it('returns next verbatim when there is no prior', () => {
+    const next: AgentTaskUpdate = { provider: 'codex', taskId: 't1', status: 'running' };
+    expect(mergeAgentTaskUpdate(undefined, next)).toBe(next);
+  });
+
+  it('clears a stale model when a live update explicitly sends null', () => {
+    const first = applyAgentTaskUpdateEvent(
+      undefined,
+      { provider: 'codex', taskId: 't1', status: 'running', model: 'codex/gpt-5.5' },
+      'codex',
+      NOW,
+    )!;
+    const cleared = applyAgentTaskUpdateEvent(
+      first,
+      { provider: 'codex', taskId: 't1', status: 'running', model: null },
+      'codex',
+      '2026-06-24T00:00:01.000Z',
+    )!;
+    expect(cleared.get('t1')?.model).toBeNull();
+  });
+});
+
+describe('applyAgentTaskUpdateEvent', () => {
+  it('indexes a task under both its taskId and parentToolUseId', () => {
+    const map = applyAgentTaskUpdateEvent(undefined, { taskId: 'task-1', parentToolUseId: 'tu-1', status: 'running' }, 'claude-code', NOW);
+    expect(map).not.toBeNull();
+    expect(map!.get('task-1')).toBe(map!.get('tu-1'));
+    expect(map!.get('tu-1')?.createdAt).toBe(NOW);
+  });
+
+  it('merges a follow-up update onto the same task across its aliases', () => {
+    const first = applyAgentTaskUpdateEvent(undefined, { parentToolUseId: 'tu-1', status: 'running', title: 'Work' }, 'claude-code', NOW)!;
+    const second = applyAgentTaskUpdateEvent(first, { taskId: 'task-1', parentToolUseId: 'tu-1', status: 'completed', summary: 'ok' }, 'claude-code', '2026-06-24T00:01:00.000Z')!;
+    const merged = second.get('tu-1');
+    expect(merged).toMatchObject({ status: 'completed', title: 'Work', summary: 'ok', createdAt: NOW });
+    expect(second.get('task-1')).toBe(merged);
+  });
+
+  it('returns null for an un-linkable payload', () => {
+    expect(applyAgentTaskUpdateEvent(undefined, { status: 'running' }, 'codex', NOW)).toBeNull();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// workflow_progress:字段无公开契约(SDK .d.ts 未声明,CLI 运行时携带),入口
+// 必须防御收窄;CLI 对纯心跳帧节流省略整个数组 = 沿用上一帧,merge 不得清树。
+// ---------------------------------------------------------------------------
+
+describe('normalizeWorkflowProgressEntries', () => {
+  it('非数组一律返回 undefined', () => {
+    expect(normalizeWorkflowProgressEntries(undefined)).toBeUndefined();
+    expect(normalizeWorkflowProgressEntries(null)).toBeUndefined();
+    expect(normalizeWorkflowProgressEntries({})).toBeUndefined();
+    expect(normalizeWorkflowProgressEntries('workflow_phase')).toBeUndefined();
+    expect(normalizeWorkflowProgressEntries(42)).toBeUndefined();
+  });
+
+  it('坏条目(非对象 / 缺 type / type 词表外 / index 非有限数)逐条跳过,好条目保留', () => {
+    const entries = normalizeWorkflowProgressEntries([
+      null,
+      'junk',
+      { index: 0 },
+      { type: 'workflow_step', index: 0 },
+      { type: 'workflow_agent' },
+      { type: 'workflow_agent', index: Number.NaN },
+      { type: 'workflow_agent', index: Number.POSITIVE_INFINITY },
+      { type: 'workflow_agent', index: '1' },
+      { type: 'workflow_phase', index: 0, title: 'Phase A' },
+      { type: 'workflow_agent', index: 1, label: 'worker-a', state: 'progress' },
+    ]);
+    expect(entries).toEqual([
+      { type: 'workflow_phase', index: 0, title: 'Phase A' },
+      { type: 'workflow_agent', index: 1, label: 'worker-a', state: 'progress' },
+    ]);
+  });
+
+  it('超长字符串截到各自上限并以 … 结尾(lastToolSummary 160 / resultPreview 300 / label 200)', () => {
+    const entries = normalizeWorkflowProgressEntries([
+      {
+        type: 'workflow_agent',
+        index: 0,
+        label: 'L'.repeat(201),
+        lastToolSummary: 'S'.repeat(161),
+        resultPreview: 'R'.repeat(301),
+      },
+    ]);
+    const entry = entries?.[0];
+    expect(entry?.label).toHaveLength(200);
+    expect(entry?.label?.endsWith('…')).toBe(true);
+    expect(entry?.lastToolSummary).toHaveLength(160);
+    expect(entry?.lastToolSummary?.endsWith('…')).toBe(true);
+    expect(entry?.resultPreview).toHaveLength(300);
+    expect(entry?.resultPreview?.endsWith('…')).toBe(true);
+  });
+
+  it('恰好等于上限的字符串原样透传,不加省略号', () => {
+    const entries = normalizeWorkflowProgressEntries([
+      { type: 'workflow_agent', index: 0, lastToolSummary: 'S'.repeat(160) },
+    ]);
+    expect(entries?.[0]?.lastToolSummary).toBe('S'.repeat(160));
+  });
+
+  it('条目数超过 2000 时丢弃多余(IPC/隧道 payload 体量收口)', () => {
+    const raw = Array.from({ length: 2005 }, (_, i) => ({ type: 'workflow_agent', index: i }));
+    const entries = normalizeWorkflowProgressEntries(raw);
+    expect(entries).toHaveLength(2000);
+    expect(entries?.[1999]).toMatchObject({ index: 1999 });
+  });
+
+  it('没有任何合法条目时返回 undefined(与节流帧"缺失=沿用旧树"同语义)', () => {
+    expect(normalizeWorkflowProgressEntries([])).toBeUndefined();
+    expect(normalizeWorkflowProgressEntries([null, { type: 'nope', index: 0 }])).toBeUndefined();
+  });
+
+  it('cached 布尔原样透传,非布尔丢弃', () => {
+    const entries = normalizeWorkflowProgressEntries([
+      { type: 'workflow_agent', index: 0, cached: true },
+      { type: 'workflow_agent', index: 1, cached: false },
+      { type: 'workflow_agent', index: 2, cached: 'yes' },
+    ]);
+    expect(entries?.[0]?.cached).toBe(true);
+    expect(entries?.[1]?.cached).toBe(false);
+    expect(entries && 'cached' in entries[2]).toBe(false);
+  });
+});
+
+describe('normalizeAgentTaskUpdate · workflowProgress', () => {
+  it('合法数组收窄后进入结果', () => {
+    const update = normalizeAgentTaskUpdate({
+      taskId: 't1',
+      status: 'running',
+      workflowProgress: [{ type: 'workflow_phase', index: 0, title: 'Phase A' }],
+    });
+    expect(update?.workflowProgress).toEqual([
+      { type: 'workflow_phase', index: 0, title: 'Phase A' },
+    ]);
+  });
+
+  it('非法(非数组 / 全坏条目)时字段整体缺失,而不是空数组', () => {
+    const nonArray = normalizeAgentTaskUpdate({ taskId: 't1', status: 'running', workflowProgress: 'junk' });
+    expect(nonArray).not.toBeNull();
+    expect(nonArray && 'workflowProgress' in nonArray).toBe(false);
+    const allBad = normalizeAgentTaskUpdate({ taskId: 't1', status: 'running', workflowProgress: [null, {}] });
+    expect(allBad).not.toBeNull();
+    expect(allBad && 'workflowProgress' in allBad).toBe(false);
+  });
+});
+
+describe('mergeAgentTaskUpdate · workflowProgress keep-last', () => {
+  const tree: WorkflowProgressEntry[] = [
+    { type: 'workflow_agent', index: 0, label: 'worker-a', state: 'progress' },
+  ];
+
+  it('next 不带 workflowProgress(节流帧)时沿用 prev 的树,不清空', () => {
+    const prev: AgentTaskUpdate = { provider: 'claude-code', taskId: 't1', status: 'running', workflowProgress: tree };
+    const next: AgentTaskUpdate = { provider: 'claude-code', taskId: 't1', status: 'running' };
+    expect(mergeAgentTaskUpdate(prev, next).workflowProgress).toBe(tree);
+  });
+
+  it('next 带 workflowProgress 时整树覆盖', () => {
+    const newer: WorkflowProgressEntry[] = [
+      { type: 'workflow_agent', index: 0, label: 'worker-a', state: 'done' },
+    ];
+    const prev: AgentTaskUpdate = { provider: 'claude-code', taskId: 't1', status: 'running', workflowProgress: tree };
+    const next: AgentTaskUpdate = { provider: 'claude-code', taskId: 't1', status: 'running', workflowProgress: newer };
+    expect(mergeAgentTaskUpdate(prev, next).workflowProgress).toBe(newer);
+  });
+});
+
+describe('applyAgentTaskUpdateEvent · workflowProgress 节流帧保留', () => {
+  it('第一帧带数组、第二帧不带(CLI 节流)→ map 中该任务仍保留数组', () => {
+    const first = applyAgentTaskUpdateEvent(
+      undefined,
+      {
+        taskId: 'wf-1',
+        status: 'running',
+        taskType: 'local_workflow',
+        workflowProgress: [
+          { type: 'workflow_phase', index: 0, title: 'Phase A' },
+          { type: 'workflow_agent', index: 1, label: 'worker-a', state: 'start' },
+        ],
+      },
+      'claude-code',
+      NOW,
+    );
+    expect(first).not.toBeNull();
+    const second = applyAgentTaskUpdateEvent(
+      first!,
+      { taskId: 'wf-1', status: 'running', lastToolName: 'Bash' },
+      'claude-code',
+      '2026-06-24T00:01:00.000Z',
+    );
+    const task = second?.get('wf-1');
+    expect(task?.lastToolName).toBe('Bash');
+    expect(task?.workflowProgress).toEqual([
+      { type: 'workflow_phase', index: 0, title: 'Phase A' },
+      { type: 'workflow_agent', index: 1, label: 'worker-a', state: 'start' },
+    ]);
+  });
+});
+
+describe('findAgentTaskUpdate', () => {
+  const update: AgentTaskUpdate = { provider: 'codex', taskId: 't1', status: 'running' };
+  const map = new Map<string, AgentTaskUpdate>([['tu-1', update], ['client-1', update]]);
+
+  it('prefers toolUseId, then clientId', () => {
+    expect(findAgentTaskUpdate(map, 'tu-1', 'client-1')).toBe(update);
+    expect(findAgentTaskUpdate(map, 'missing', 'client-1')).toBe(update);
+    expect(findAgentTaskUpdate(map, 'missing', 'missing')).toBeUndefined();
+    expect(findAgentTaskUpdate(undefined, 'tu-1', 'client-1')).toBeUndefined();
+  });
+});
+
+describe('buildAgentTaskCardModel', () => {
+  // Review #3024 (head 954ed53) P1: the shared card model must narrow
+  // `<tool_use_error>` by tool name like the desktop callers — PI subagent /
+  // Codex collab work products may legitimately start with that marker.
+  it('does not project a PI subagent protocol-marker work product as failed', () => {
+    const model = buildAgentTaskCardModel({
+      toolName: 'subagent',
+      toolInput: { prompt: 'write the report' },
+      result: '<tool_use_error>校验报告：3 处不一致</tool_use_error>',
+    });
+    expect(model.status).toBe('completed');
+    expect(model.provider).toBe('pi');
+  });
+
+  it('does not project a Codex collab protocol-marker work product as failed', () => {
+    const model = buildAgentTaskCardModel({
+      toolName: 'collab:spawn',
+      result: '<tool_use_error>errors: none</tool_use_error>',
+    });
+    expect(model.status).toBe('completed');
+    expect(model.provider).toBe('codex');
+  });
+
+  it('still projects a Claude tool protocol-marker result as failed', () => {
+    const model = buildAgentTaskCardModel({
+      toolName: 'Task',
+      result: '<tool_use_error>launch failed</tool_use_error>',
+    });
+    expect(model.status).toBe('failed');
+  });
+
+  it('keeps the provider fallback (claude-code) for history replay without toolName', () => {
+    const model = buildAgentTaskCardModel({
+      result: '<tool_use_error>launch failed</tool_use_error>',
+    });
+    expect(model.status).toBe('failed');
+  });
+
+  it('history replay with an explicit non-Claude provider stays completed', () => {
+    const model = buildAgentTaskCardModel({
+      result: '<tool_use_error>报告正文</tool_use_error>',
+      update: { provider: 'codex', taskId: 'c1', parentToolUseId: 'c1', status: 'running' },
+    });
+    expect(model.status).toBe('completed');
+  });
+
+  it('REPRO: treats a paired final result as terminal when the live update is stale running', () => {
+    const model = buildAgentTaskCardModel({
+      toolName: 'collab:spawnAgent',
+      result: 'child-thread: completed',
+      update: {
+        provider: 'codex',
+        taskId: 'collab-1',
+        parentToolUseId: 'collab-1',
+        status: 'running',
+      },
+    });
+
+    expect(model.status).toBe('completed');
+  });
+
+  it('REPRO: keeps a V1 spawn running when its paired result is a running state summary', () => {
+    const model = buildAgentTaskCardModel({
+      toolName: 'collab:spawnAgent',
+      result: 'child-thread: running',
+      update: {
+        provider: 'codex',
+        taskId: 'collab-1',
+        parentToolUseId: 'collab-1',
+        status: 'running',
+      },
+    });
+
+    expect(model.status).toBe('running');
+  });
+
+  it('REPRO: keeps an async Claude Agent running for its launch receipt', () => {
+    const model = buildAgentTaskCardModel({
+      toolName: 'Agent',
+      toolInput: { run_in_background: true, prompt: 'keep working' },
+      result: 'Async agent launched successfully.',
+      update: {
+        provider: 'claude-code',
+        taskId: 'agent-1',
+        parentToolUseId: 'agent-1',
+        status: 'running',
+      },
+    });
+
+    expect(model.status).toBe('running');
+  });
+
+  it('REPRO: keeps a Claude Code 2.1.280 async Agent running and hides its receipt', () => {
+    const model = buildAgentTaskCardModel({
+      toolName: 'Agent',
+      toolInput: { prompt: 'keep working' },
+      result: CLAUDE_2_1_280_ASYNC_RECEIPT,
+      update: {
+        provider: 'claude-code',
+        taskId: 'aedc178c75c770875',
+        parentToolUseId: 'toolu_1',
+        status: 'running',
+      },
+    });
+
+    expect(model.status).toBe('running');
+    expect(model.summary).toBeUndefined();
+  });
+
+  it('keeps an async Agent running from the durable run even if the receipt wording changes again', () => {
+    const model = buildAgentTaskCardModel({
+      toolName: 'Agent',
+      toolInput: { prompt: 'keep working' },
+      result: 'Background agent queued. id=abc',
+      durableStatus: 'running',
+      update: {
+        provider: 'claude-code',
+        taskId: 'abc',
+        parentToolUseId: 'toolu_1',
+        status: 'running',
+      },
+    });
+
+    expect(model.status).toBe('running');
+  });
+
+  it('REPRO: recognizes the full async Claude Agent launch receipt', () => {
+    const model = buildAgentTaskCardModel({
+      toolName: 'Agent',
+      toolInput: { run_in_background: true, prompt: 'keep working' },
+      result: [
+        'Async agent launched successfully.',
+        "agentId: agent-1 (internal ID - do not mention to user. Use SendMessage with to: 'agent-1' to continue this agent.)",
+        'The agent is working in the background. You will be notified automatically when it completes.',
+        'Briefly tell the user what you launched and end your response.',
+      ].join('\n'),
+      update: {
+        provider: 'claude-code',
+        taskId: 'agent-1',
+        parentToolUseId: 'agent-1',
+        status: 'running',
+      },
+    });
+
+    expect(model.status).toBe('running');
+  });
+
+  it('REPRO: recognizes the launch receipt whose first line carries a metadata note', () => {
+    // 现网实测格式:首句后面直接跟一段内部元数据括号,再换行 agentId。逐字整句
+    // 匹配对不上 → 回执被当成终态结果 → 卡片刚起来就翻「已完成」并折进工作组。
+    const model = buildAgentTaskCardModel({
+      toolName: 'Agent',
+      toolInput: { run_in_background: true, prompt: 'keep working' },
+      result: [
+        'Async agent launched successfully. (This tool result is internal metadata — never quote or paste any part of it, including the agentId below, into a user-facing reply.)',
+        'agentId: a0302ca518a08e3aa (internal ID - do not mention to user.)',
+        'The agent is working in the background. You will be notified automatically when it completes.',
+      ].join('\n'),
+      update: {
+        provider: 'claude-code',
+        taskId: 'agent-1',
+        parentToolUseId: 'agent-1',
+        status: 'running',
+      },
+    });
+
+    expect(model.status).toBe('running');
+  });
+
+  it.each(['in_progress', 'in-progress', 'started', 'active'])(
+    'keeps a V1 spawn running for the %s state summary',
+    (state) => {
+      const model = buildAgentTaskCardModel({
+        toolName: 'collab:spawnAgent',
+        result: `child-thread: ${state}`,
+        update: {
+          provider: 'codex',
+          taskId: 'collab-1',
+          parentToolUseId: 'collab-1',
+          status: 'running',
+        },
+      });
+
+      expect(model.status).toBe('running');
+    },
+  );
+
+  it('preserves explicit failed and stopped terminal states when a result is present', () => {
+    const input = {
+      toolName: 'collab:spawnAgent',
+      result: 'child-thread: terminal',
+      update: {
+        provider: 'codex' as const,
+        taskId: 'collab-1',
+        parentToolUseId: 'collab-1',
+      },
+    };
+    expect(buildAgentTaskCardModel({ ...input, update: { ...input.update, status: 'failed' } }).status)
+      .toBe('failed');
+    expect(buildAgentTaskCardModel({ ...input, update: { ...input.update, status: 'stopped' } }).status)
+      .toBe('stopped');
+  });
+
+  it('falls back the title through update → tool input description → prompt', () => {
+    expect(buildAgentTaskCardModel({ update: { provider: 'codex', taskId: 't', status: 'running', title: 'From update' } }).title)
+      .toBe('From update');
+    expect(buildAgentTaskCardModel({ toolName: 'Task', toolInput: { description: 'From desc', prompt: 'p' } }).title)
+      .toBe('From desc');
+    expect(buildAgentTaskCardModel({ toolName: 'Task', toolInput: { prompt: 'Only prompt' } }).title)
+      .toBe('Only prompt');
+    expect(buildAgentTaskCardModel({ toolName: 'Task', toolInput: {} }).title).toBeNull();
+  });
+
+  it('infers status (result → completed) and provider (collab → codex), and surfaces usage', () => {
+    const model = buildAgentTaskCardModel({
+      toolName: 'collab:run',
+      toolInput: { description: 'Sub task' },
+      result: 'finished',
+      update: { provider: 'codex', taskId: 't', status: 'completed', usage: { totalTokens: 9, toolUses: 2, durationMs: 5000 }, lastToolName: 'Bash' },
+    });
+    expect(model).toMatchObject({
+      status: 'completed',
+      provider: 'codex',
+      summary: 'finished',
+      totalTokens: 9,
+      toolUses: 2,
+      durationMs: 5000,
+      lastToolName: 'Bash',
+    });
+  });
+
+  it('defaults status to running with no update/result and provider from tool name', () => {
+    const model = buildAgentTaskCardModel({ toolName: 'Task', toolInput: { description: 'x' } });
+    expect(model.status).toBe('running');
+    expect(model.provider).toBe('claude-code');
+  });
+
+  it('never puts the codex spawn receipt into the card text', () => {
+    // translator 约定:collab:spawn 的 tool_result 只放 agentPath(= input.name)。
+    // 那是协议寻址名,不是卡片正文;标题由 title 归一化承担,正文只留任务说明。
+    const model = buildAgentTaskCardModel({
+      toolName: 'collab:spawn',
+      toolInput: { name: '/root/survey_startup', agentThreadId: 't-2' },
+      result: '/root/survey_startup',
+    });
+    // 裸 agentPath 与「已启动」句都不再是卡片内容(该句已无字段承载)。
+    expect(model.summary).toBeUndefined();
+    expect(model.status).toBe('completed');
+    expect(model.provider).toBe('codex');
+  });
+
+  it('keeps the task update summary when a spawn receipt is paired', () => {
+    // 回执命中只压制**回执原文**,task 更新自己的摘要照旧透出。
+    const model = buildAgentTaskCardModel({
+      toolName: 'collab:spawn',
+      toolInput: { name: '/root/survey_startup' },
+      result: '/root/survey_startup',
+      update: {
+        provider: 'codex',
+        taskId: 'spawn-1',
+        status: 'running',
+        title: '/root/survey_startup',
+        summary: 'two of three files scanned',
+        usage: { totalTokens: 1200, toolUses: 3, durationMs: 4200 },
+      },
+    });
+    expect(model.summary).toBe('two of three files scanned');
+    expect(model.status).toBe('running');
+    expect(model.totalTokens).toBe(1200);
+    expect(model.toolUses).toBe(3);
+    expect(model.durationMs).toBe(4200);
+    // 本仓的 codex 标题走 codexSubagentDisplayName(agentPath 叶段 → 分词 → 首字母
+    // 大写),不是上游这条提交的简单裁剪,'/root/survey_startup' 展示为 'Survey startup'。
+    expect(model.title).toBe('Survey startup');
+  });
+
+  it('leaves future rich collab:spawn results (agentsStates summaries) untouched', () => {
+    const model = buildAgentTaskCardModel({
+      toolName: 'collab:spawn',
+      toolInput: { name: '/root/survey_startup' },
+      result: 'thread-2: done',
+    });
+    // 富卡(agentsStates 摘要)不是启动回执判据命中的形状,原样作为摘要透出。
+    expect(model.summary).toBe('thread-2: done');
+  });
+});
+
+describe('codexSubagentDisplayName', () => {
+  it('renders an agent path the way the Codex client does: leaf name, words, capitalized', () => {
+    // 官方客户端 cb():取最后一段 → 丢掉 /root → 下划线换空格 → 首字母大写。
+    expect(codexSubagentDisplayName('/root/count_top_files')).toBe('Count top files');
+    expect(codexSubagentDisplayName('/root/long_sleep_loop')).toBe('Long sleep loop');
+    expect(codexSubagentDisplayName('/root/fixok_probe')).toBe('Fixok probe');
+    // 连字符与下划线一样当词边界;多个分隔符折叠成一个空格。
+    expect(codexSubagentDisplayName('/root/session-lister_2')).toBe('Session lister 2');
+  });
+
+  it('takes the leaf segment for a nested agent path (same as the Codex client)', () => {
+    // 官方 cb() 只取最后一段:嵌套层级不进显示名。
+    expect(codexSubagentDisplayName('/root/count_top_dirs/files_a')).toBe('Files a');
+    expect(codexSubagentDisplayName('/root/a/b/c')).toBe('C');
+  });
+
+  it('drops the root namespace wherever it appears, not just as a prefix', () => {
+    expect(codexSubagentDisplayName('/morpheus/scout')).toBe('Scout');
+    // 只有命名空间那一层:叶子段全是 root,读不出名字。
+    expect(codexSubagentDisplayName('/root')).toBeNull();
+    expect(codexSubagentDisplayName('/root/root')).toBeNull();
+  });
+
+  it('passes through non-path titles untouched', () => {
+    // 归一化只处理 codex 的 agent path;自由文本(Claude 的任务描述等)一律不碰,
+    // 否则大小写 / 分词变换会把一个正常标题改坏。
+    expect(codexSubagentDisplayName('Survey repo layout')).toBe('Survey repo layout');
+    expect(codexSubagentDisplayName('count_top_files')).toBe('count_top_files');
+    expect(codexSubagentDisplayName('  padded  ')).toBe('padded');
+  });
+
+  it('rejects V1 collab tool names so the caller falls through to the task description', () => {
+    // V1 的 collabAgentToolCall 没有名字字段,translator 早期拿 item.tool 当标题 ——
+    // 若不挡掉,列表里就出现一个名叫 spawnAgent 的子代理。
+    for (const tool of ['spawn', 'spawnAgent', 'sendInput', 'resumeAgent', 'wait', 'closeAgent']) {
+      expect(codexSubagentDisplayName(tool)).toBeNull();
+    }
+  });
+
+  it('fails closed on empty input', () => {
+    expect(codexSubagentDisplayName(undefined)).toBeNull();
+    expect(codexSubagentDisplayName(null)).toBeNull();
+    expect(codexSubagentDisplayName('')).toBeNull();
+    expect(codexSubagentDisplayName('   ')).toBeNull();
+    // 剥完命名空间段只剩空白 → 同样读不出名字。
+    expect(codexSubagentDisplayName('/root/   ')).toBeNull();
+  });
+});
+
+describe('buildAgentTaskCardModel · codex display name', () => {
+  it('prefers the codex agent nickname over the agent path', () => {
+    // 代号是 codex 给这个子代理起的名字(Averroes),比 agentPath 的改写更像人话 ——
+    // 有它就用它,title 仍装 agentPath(身份,发消息按它寻址)。
+    const model = buildAgentTaskCardModel({
+      toolName: 'collab:spawn',
+      toolInput: { name: '/root/survey_startup' },
+      update: {
+        provider: 'codex',
+        taskId: 'spawn-1',
+        status: 'running',
+        title: '/root/survey_startup',
+        agentName: 'Averroes',
+      },
+    });
+    expect(model.title).toBe('Averroes');
+  });
+
+  it('renders the codex card title as the short agent name when no nickname arrived', () => {
+    // 代号是异步 thread/read 补来的,取不到时必须退到路径的展示形 —— 不能空标题。
+    const model = buildAgentTaskCardModel({
+      toolName: 'collab:spawn',
+      toolInput: { name: '/root/survey_startup' },
+      update: {
+        provider: 'codex',
+        taskId: 'spawn-1',
+        status: 'running',
+        title: '/root/survey_startup',
+      },
+    });
+    expect(model.title).toBe('Survey startup');
+  });
+
+  it('lets an explicit null nickname fall back to the path (clear instruction)', () => {
+    const model = buildAgentTaskCardModel({
+      toolName: 'collab:spawn',
+      toolInput: { name: '/root/survey_startup' },
+      update: {
+        provider: 'codex',
+        taskId: 'spawn-1',
+        status: 'running',
+        title: '/root/survey_startup',
+        agentName: null,
+      },
+    });
+    expect(model.title).toBe('Survey startup');
+  });
+
+  it('falls back from a V1 tool-name title to the task prompt', () => {
+    // V1 的 title 是工具名;归一化读不出名字,退到 spawn 的任务说明 —— 与 Claude 卡
+    // 「一句话任务描述」的形态对齐,而不是显示 spawnAgent。
+    const model = buildAgentTaskCardModel({
+      toolName: 'collab:spawnAgent',
+      toolInput: { prompt: 'Count the .txt files in the workspace root' },
+      update: {
+        provider: 'codex',
+        taskId: 'collab-1',
+        parentToolUseId: 'collab-1',
+        status: 'running',
+        title: 'spawnAgent',
+      },
+    });
+    expect(model.title).toBe('Count the .txt files in the workspace root');
+  });
+
+  it('never uses a nickname on non-codex cards even if one is present', () => {
+    // 代号目前只有 codex 会给;Claude 卡即使带了该字段也不该改变标题口径。
+    const model = buildAgentTaskCardModel({
+      toolName: 'Task',
+      toolInput: { description: 'Audit scratch files' },
+      update: {
+        provider: 'claude-code',
+        taskId: 'agent-1',
+        status: 'running',
+        title: 'Audit scratch files',
+        agentName: 'Averroes',
+      },
+    });
+    expect(model.title).toBe('Audit scratch files');
+  });
+
+  it('keeps non-codex titles untouched', () => {
+    const model = buildAgentTaskCardModel({
+      toolName: 'Task',
+      toolInput: { description: 'Audit scratch files' },
+      update: {
+        provider: 'claude-code',
+        taskId: 'agent-1',
+        status: 'running',
+        title: 'Audit scratch files',
+      },
+    });
+    expect(model.title).toBe('Audit scratch files');
+  });
+});
+
+describe('isSubagentResultError', () => {
+  it('returns false for empty/undefined/null', () => {
+    expect(isSubagentResultError(undefined)).toBe(false);
+    expect(isSubagentResultError('')).toBe(false);
+    expect(isSubagentResultError('   ')).toBe(false);
+  });
+
+  it('returns true for Claude protocol <tool_use_error>', () => {
+    expect(isSubagentResultError('<tool_use_error>Authentication failed</tool_use_error>')).toBe(true);
+  });
+
+  it('returns false for generic <error> prefix (too generic for work product)', () => {
+    // A subagent returning <error>校验报告</error> as valid output must not be
+    // misclassified as failure. Only <tool_use_error> is a reliable protocol marker.
+    expect(isSubagentResultError('<error>Transport failure</error>')).toBe(false);
+    expect(isSubagentResultError('<error>校验报告</error>')).toBe(false);
+  });
+
+  it('returns false for JSON with error-looking fields (authority boundary)', () => {
+    // Subagent result content is arbitrary user work product.
+    // Fields like "errors", "status", "stderr" are data, not execution signals.
+    expect(isSubagentResultError('{"errors":["not found"]}')).toBe(false);
+    expect(isSubagentResultError('{"status":"failed"}')).toBe(false);
+    expect(isSubagentResultError('{"stderr":"something went wrong"}')).toBe(false);
+    expect(isSubagentResultError('{"error":"custom message"}')).toBe(false);
+    expect(isSubagentResultError('{"success":false}')).toBe(false);
+    expect(isSubagentResultError('{"ok":false}')).toBe(false);
+  });
+
+  it('returns false for natural language error phrases', () => {
+    expect(isSubagentResultError('failed to launch')).toBe(false);
+    expect(isSubagentResultError('unable to start the service')).toBe(false);
+    expect(isSubagentResultError('Error: something happened')).toBe(false);
+  });
+});
+
+describe('isClaudeSubagentToolName', () => {
+  it('accepts only Claude subagent tools', () => {
+    expect(isClaudeSubagentToolName('Agent')).toBe(true);
+    expect(isClaudeSubagentToolName('Task')).toBe(true);
+  });
+
+  it('rejects tools whose successful output may legitimately start with <tool_use_error>', () => {
+    // 后台 Bash 把该标记当搜索命中打印、PI subagent / Codex collab 透传工作产物时,
+    // 按 Claude 协议收口会把成功任务误标成 failed。
+    expect(isClaudeSubagentToolName('Bash')).toBe(false);
+    expect(isClaudeSubagentToolName(PI_SUBAGENT_TOOL_NAME)).toBe(false);
+    expect(isClaudeSubagentToolName('collab:spawn')).toBe(false);
+    expect(isClaudeSubagentToolName('collab:spawnAgent')).toBe(false);
+    expect(isClaudeSubagentToolName('Workflow')).toBe(false);
+    expect(isClaudeSubagentToolName(undefined)).toBe(false);
+  });
+});

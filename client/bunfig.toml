@@ -1,0 +1,11 @@
+# bun 安装行为配置。
+#
+# linker = "hoisted"：依赖平铺到根 node_modules，冲突版本嵌在消费方自己的
+# node_modules 下，不产生 .bun store。apps/desktop/forge.config.ts 的原生模块
+# 拷贝链路按这个布局写死，换布局要一起改。
+#
+# 这里没有等价项的两项，改由 scripts/bun-install.mjs 兜住：
+#   - frozen-lockfile：bun 只有命令行旗标，脚本统一补 --frozen-lockfile
+#   - engine-strict：bun 不读 engines，脚本按 package.json 的 engines 自查
+[install]
+linker = "hoisted"

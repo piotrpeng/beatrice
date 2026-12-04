@@ -1,0 +1,615 @@
+{
+  "schemaVersion": 1,
+  "contentByLocale": {
+    "zh-CN": {
+      "intro": "本次更新带来异步提问、Agent 浏览器沿用本机登录态、工作区视频内嵌播放和内外部网页分开的链接打开方式等能力，并修复了额度提示、子代理状态、目标续跑、定时任务和界面稳定性等一批问题；需配合服务端 1.4.0 使用。",
+      "topics": [
+        {
+          "id": "async-ask",
+          "category": "feature",
+          "title": "Claude 和 Codex 都可以向你发异步提问：聊天里出现提问卡，助手不停下手上的活，你回答后答复在同一轮里送回"
+        },
+        {
+          "id": "agent-browser-real-login",
+          "category": "feature",
+          "title": "设置 → 自动操作新增「使用我的浏览器登录态」（默认关闭），同意后 Agent 浏览器沿用本机 Chrome / Edge / Brave 当前资料的登录状态，关闭开关即删除这份拷贝"
+        },
+        {
+          "id": "link-open-split",
+          "category": "improvement",
+          "title": "链接打开方式拆成「外部网页」和「内部网页」两项，外部网页默认用系统浏览器，本地网页和 localhost 默认用内置侧边栏浏览器"
+        },
+        {
+          "id": "goal-continue-after-message",
+          "category": "improvement",
+          "title": "目标进行中发一条普通消息补充要求，目标不再暂停，助手处理完补充后接着推进"
+        },
+        {
+          "id": "review-back-to-source",
+          "category": "improvement",
+          "title": "/review 的结论自动回到发起审查的任务里，审查任务不再占用侧栏"
+        },
+        {
+          "id": "import-native-resume",
+          "category": "improvement",
+          "title": "导入的本机任务在 Server 上按所选引擎原生续接，工具调用和推理过程一并带过去，放不上去时会说明原因"
+        },
+        {
+          "id": "workspace-video-inline",
+          "category": "improvement",
+          "title": "回复里的视频可直接内嵌播放，视频文件卡片在应用内大屏打开；工作区视频边播边取，侧栏里超过 2 MB 的视频也能打开"
+        },
+        {
+          "id": "ask-other-entry",
+          "category": "improvement",
+          "title": "提问卡片不再重复出现模型自带的「其他」选项，统一在底部「输入其他回答」"
+        },
+        {
+          "id": "tok-s",
+          "category": "improvement",
+          "title": "运行中的 tok/s 按实际生成的时间计算，不再被等待和工具耗时拉低"
+        },
+        {
+          "id": "model-catalog-layout",
+          "category": "improvement",
+          "title": "模型目录正常时不再显示「已连接」，来源与引擎切换并排摆放，切换按钮不再被裁掉"
+        },
+        {
+          "id": "quota-remaining-label",
+          "category": "improvement",
+          "title": "个人额度标题括号里改显示剩余量"
+        },
+        {
+          "id": "esc-back",
+          "category": "improvement",
+          "title": "设置页和插件详情页按 Esc 逐层返回"
+        },
+        {
+          "id": "agent-browser-background",
+          "category": "improvement",
+          "title": "Agent 打开的网页默认在后台，不再抢走当前焦点"
+        },
+        {
+          "id": "cua-driver-update",
+          "category": "improvement",
+          "title": "电脑操作设置里 CUA Driver 的更新检查有了结果提示，断网时不再被当成已是最新"
+        },
+        {
+          "id": "mermaid-copy",
+          "category": "improvement",
+          "title": "Mermaid 图表可复制成图片，AWB / SSH 会话里聊天图片右键也能复制"
+        },
+        {
+          "id": "ui-menus-dialogs",
+          "category": "improvement",
+          "title": "下拉菜单统一成 12px 阴影面板，悬停高亮在行间滑动；弹窗统一外框和出场动画，遮罩带模糊"
+        },
+        {
+          "id": "long-task-smooth",
+          "category": "improvement",
+          "title": "长会话流式输出不再越来越卡，切回刚离开的长任务不用整窗重读，分页加载的长会话里计划卡也更流畅"
+        },
+        {
+          "id": "long-command-smooth",
+          "category": "improvement",
+          "title": "带超长命令的任务不再卡住界面几十秒"
+        },
+        {
+          "id": "bg-command-title",
+          "title": "后台命令卡片的标题只留真正在跑的命令，不再被 cd、环境变量、tail 等包装挤满；Claude 启动后台命令时会附一句说明当标题",
+          "category": "improvement"
+        },
+        {
+          "id": "image-placeholder",
+          "category": "improvement",
+          "title": "聊天里的图片加载完成前显示占位和转圈"
+        },
+        {
+          "id": "long-duration",
+          "category": "improvement",
+          "title": "长耗时按小时和天显示并保留分钟，思考卡的耗时文案跟随界面语言"
+        },
+        {
+          "id": "startup-log-entry",
+          "category": "improvement",
+          "title": "启动页和登录页卡住时也能找到日志，托盘菜单新增「打开日志文件夹」；装回旧版 Kwork 时，启动报错会明确指出安装包缺少已应用的迁移"
+        },
+        {
+          "id": "quota-exhausted-message",
+          "category": "fix",
+          "title": "个人额度用完后再发消息，会直接显示 Server 的提示和重置时间，不再静默没反应或只显示「回复失败」"
+        },
+        {
+          "id": "quota-countdown-cap",
+          "category": "fix",
+          "title": "额度倒计时按窗口长度封顶，周限刚重置不再显示「8天」"
+        },
+        {
+          "id": "usage-backfill",
+          "category": "fix",
+          "title": "停止或进程被关掉、一轮没正常收尾时，已消耗的 token 会补记到用量和额度，不再丢掉"
+        },
+        {
+          "id": "goal-fixes",
+          "category": "fix",
+          "title": "目标派发失败时转为「受阻」并写明原因，助手回复期间输入 /goal 不再被这一轮结束误暂停"
+        },
+        {
+          "id": "goal-limit-resume",
+          "category": "fix",
+          "title": "Claude 订阅撞到限额后，目标按重置时刻自动续跑；目标没在运行时，模型不再输出裁决块或承诺自动续跑"
+        },
+        {
+          "id": "claude-subagent-resume",
+          "category": "fix",
+          "title": "Claude 后台子代理跑完后续跑来得慢，不再误报错误、也不再吞掉续跑，子代理的输出也不再干扰主回复的补发和自动续跑"
+        },
+        {
+          "id": "claude-subagent-card",
+          "category": "fix",
+          "title": "Claude 子代理卡片的 token 数改为累计消耗，活动记录不再出现两行「已完成」，一直用同一个工具时时间会跟着刷新，启动失败显示「失败」"
+        },
+        {
+          "id": "claude-model-switch",
+          "category": "fix",
+          "title": "Claude 会话切换模型后，下一条消息立刻由新模型回复"
+        },
+        {
+          "id": "mcp-npx-windows",
+          "category": "fix",
+          "title": "Windows 上本机命令型 MCP 写 npx 也能启动，失败原因会写进日志"
+        },
+        {
+          "id": "ai-title",
+          "category": "fix",
+          "title": "Claude 订阅账号自动起标题不再因模型分组或上游限流失败，重新命名不再因标题稍长整条失败，标题上限统一为 40 个字符"
+        },
+        {
+          "id": "model-names",
+          "category": "fix",
+          "title": "用量「按模型」里 Sonnet 5、Opus 5 显示简短名称；导入本机 Claude Code 会话时，Sonnet 5.5 / Haiku 5.5 不再被记成旧型号"
+        },
+        {
+          "id": "review-scope",
+          "category": "fix",
+          "title": "/review 同时审分支上的提交和未提交修改，审查结论校验失败时仍保留并标明「未能验证是否仍然有效」"
+        },
+        {
+          "id": "scheduler-fixes",
+          "category": "fix",
+          "title": "自动任务前置检查命令写错时保存即报错，不再被当成跳过；不选模型时用 Server 给该引擎配的默认模型；收尾不再重复多写一条回复；重启后绑定会话的任务不再一直顺延；图标提示按真实频率显示"
+        },
+        {
+          "id": "queued-message-send",
+          "category": "fix",
+          "title": "上一轮的结束信号丢了时，排队的消息照样会发出去"
+        },
+        {
+          "id": "file-fetch-progress",
+          "category": "fix",
+          "title": "同一个远程大文件被两处同时打开时，两边都能看到取回进度"
+        },
+        {
+          "id": "codex-new-session",
+          "category": "fix",
+          "title": "安装包里新建会话的引擎下拉里能选到 Codex"
+        },
+        {
+          "id": "plan-edit-save",
+          "category": "fix",
+          "title": "AWB / SSH 会话里编辑计划不再弹「保存失败」"
+        },
+        {
+          "id": "folder-download",
+          "category": "fix",
+          "title": "AWB / SSH 会话里，聊天中的文件夹标签可以「下载」成 zip"
+        },
+        {
+          "id": "a11y-crash",
+          "category": "fix",
+          "title": "开着读屏软件、输入法或翻译软件时消息流不再崩溃，长会话滚动更稳"
+        },
+        {
+          "id": "prompt-suggestion",
+          "category": "fix",
+          "title": "推荐指令不再偶发消失，清空草稿后照常出现"
+        },
+        {
+          "id": "card-shortcuts",
+          "category": "fix",
+          "title": "授权、计划审批和提问卡片的 Enter / Esc / 数字键不再误操作，焦点在「拒绝」上按回车不会变成「允许一次」"
+        },
+        {
+          "id": "stale-cards",
+          "category": "fix",
+          "title": "漏收撤回通知的旧提问和计划卡不再挡住输入框，答完卡片后侧栏残留的「待处理」角标会消失"
+        },
+        {
+          "id": "modal-click-outside",
+          "category": "fix",
+          "title": "更新说明、MCP 编辑、SSH 目录浏览等弹窗点窗口外部不再误关，Mermaid 编辑器点遮罩不丢草稿"
+        },
+        {
+          "id": "find-bar",
+          "category": "fix",
+          "title": "查找栏在新建页和插件页上能正常关闭和翻页"
+        },
+        {
+          "id": "resume-fold",
+          "category": "fix",
+          "title": "中断续跑后，被打断那次尝试的工作过程照常折叠"
+        },
+        {
+          "id": "task-switch-jump",
+          "category": "fix",
+          "title": "切到执行中的任务时消息区不再上下跳"
+        },
+        {
+          "id": "reference-chip",
+          "category": "fix",
+          "title": "消息里的任务 / 消息引用胶囊不再露出上下文范围和内部 ID"
+        },
+        {
+          "id": "local-command-cards",
+          "category": "fix",
+          "title": "/cost、/pwd、/status 的结果卡片跟随界面语言显示"
+        },
+        {
+          "id": "share-image-table",
+          "category": "fix",
+          "title": "分享图里的表格不再出现滚动条"
+        },
+        {
+          "id": "new-task-input-lock",
+          "category": "fix",
+          "title": "新建任务回车后输入框先锁住，创建过程中补写的内容不会被清掉"
+        },
+        {
+          "id": "sidebar-preview-freeze",
+          "category": "fix",
+          "title": "消息里带方括号包代码片段时，侧栏预览不再卡死窗口"
+        },
+        {
+          "id": "terminal-collapsed-size",
+          "category": "fix",
+          "title": "右栏收起时终端保持原尺寸，Server 上的输出不再按两三列回绕"
+        },
+        {
+          "id": "list-backspace",
+          "category": "fix",
+          "title": "空列表项按退格只退出列表，不再直接跳回上一行"
+        },
+        {
+          "id": "cross-engine-warning",
+          "category": "fix",
+          "title": "模型面板浏览「全部」或在同一 Harness 内换模型时，不再弹「切换引擎会重建上下文」警示"
+        },
+        {
+          "id": "deeplink-brand",
+          "category": "fix",
+          "title": "Windows 上浏览器拉起 Kwork 时的确认弹窗显示 Kwork，而不是 Electron"
+        },
+        {
+          "id": "github-token-scope",
+          "category": "fix",
+          "title": "读取 GitHub 登录时只取 github.com 的 token，不再把企业版 token 发到公网"
+        },
+        {
+          "id": "login-page-polish",
+          "category": "fix",
+          "title": "登录页背景色与登录后的主界面一致，输入框悬停效果生效，返回钮和方式行悬停时不再盖住内容"
+        },
+        {
+          "id": "first-send-spinner",
+          "category": "fix",
+          "title": "新会话发第一条消息时，聊天区顶部不再闪出加载转圈"
+        }
+      ]
+    },
+    "en": {
+      "intro": "This update adds asynchronous questions, an Agent browser that can reuse your local login state, inline workspace video playback and separate external / internal link opening, and fixes issues with quota notices, subagent status, goal resumption, automations and interface stability. Requires server 1.4.0.",
+      "topics": [
+        {
+          "id": "async-ask",
+          "category": "feature",
+          "title": "Claude and Codex can both ask you questions asynchronously: a question card appears in the chat, the assistant keeps working, and your answer is delivered within the same turn"
+        },
+        {
+          "id": "agent-browser-real-login",
+          "category": "feature",
+          "title": "Settings → Automation adds \"Use my browser's login state\" (off by default); once you agree, the Agent browser reuses the signed-in state of your local Chrome / Edge / Brave profile, and turning it off deletes the copy"
+        },
+        {
+          "id": "link-open-split",
+          "category": "improvement",
+          "title": "Link opening is split into \"external pages\" and \"internal pages\": external pages open in the system browser by default, local HTML and localhost open in the built-in side browser"
+        },
+        {
+          "id": "goal-continue-after-message",
+          "category": "improvement",
+          "title": "Sending a normal message to add requirements while a goal is running no longer pauses the goal; the assistant handles it and keeps going"
+        },
+        {
+          "id": "review-back-to-source",
+          "category": "improvement",
+          "title": "The /review result now returns to the task that started it, and review tasks no longer take up space in the sidebar"
+        },
+        {
+          "id": "import-native-resume",
+          "category": "improvement",
+          "title": "Imported local tasks continue natively on the server with the chosen engine, carrying over tool calls and reasoning; if something cannot be carried over, the reason is shown"
+        },
+        {
+          "id": "workspace-video-inline",
+          "category": "improvement",
+          "title": "Videos in replies play inline and video file cards open in an in-app large player; workspace videos stream as you play, and videos over 2 MB now open in the side panel"
+        },
+        {
+          "id": "ask-other-entry",
+          "category": "improvement",
+          "title": "Question cards no longer show a duplicate \"Other\" option from the model; use \"Enter another answer\" at the bottom instead"
+        },
+        {
+          "id": "tok-s",
+          "category": "improvement",
+          "title": "Live tok/s is measured over actual generation time, no longer dragged down by waiting and tool time"
+        },
+        {
+          "id": "model-catalog-layout",
+          "category": "improvement",
+          "title": "The model catalog no longer shows \"Connected\" when healthy, and the source and engine switch sit side by side without being clipped"
+        },
+        {
+          "id": "quota-remaining-label",
+          "category": "improvement",
+          "title": "The personal quota heading now shows the remaining amount in brackets"
+        },
+        {
+          "id": "esc-back",
+          "category": "improvement",
+          "title": "Press Esc to go back one level in Settings and in plugin details"
+        },
+        {
+          "id": "agent-browser-background",
+          "category": "improvement",
+          "title": "Pages opened by the agent now open in the background and no longer steal focus"
+        },
+        {
+          "id": "cua-driver-update",
+          "category": "improvement",
+          "title": "The CUA Driver update check in computer-use settings now reports its result and no longer treats being offline as up to date"
+        },
+        {
+          "id": "mermaid-copy",
+          "category": "improvement",
+          "title": "Mermaid diagrams can be copied as images, and right-clicking chat images in AWB / SSH sessions can copy them too"
+        },
+        {
+          "id": "ui-menus-dialogs",
+          "category": "improvement",
+          "title": "Dropdown menus share a 12px shadowed panel with a hover highlight that slides between rows, and dialogs share one frame, entrance animation and blurred backdrop"
+        },
+        {
+          "id": "long-task-smooth",
+          "category": "improvement",
+          "title": "Streaming in long sessions no longer gets slower and slower, switching back to a long task you just left no longer reloads the whole window, and plan cards stay smooth in paged long sessions"
+        },
+        {
+          "id": "long-command-smooth",
+          "category": "improvement",
+          "title": "Tasks with extremely long commands no longer freeze the interface for tens of seconds"
+        },
+        {
+          "id": "bg-command-title",
+          "title": "Background command cards now show only the command that is actually running, without cd, environment variables or tail wrappers crowding the title; Claude also adds a one-line description as the title when it starts a background command",
+          "category": "improvement"
+        },
+        {
+          "id": "image-placeholder",
+          "category": "improvement",
+          "title": "Chat images show a placeholder and spinner until they finish loading"
+        },
+        {
+          "id": "long-duration",
+          "category": "improvement",
+          "title": "Long durations are shown in hours and days with minutes kept, and the thinking-card duration follows the interface language"
+        },
+        {
+          "id": "startup-log-entry",
+          "category": "improvement",
+          "title": "Logs are reachable from the startup and login screens even when they hang, the tray menu adds \"Open log folder\", and reinstalling an older Kwork now reports clearly that the build is missing already-applied migrations"
+        },
+        {
+          "id": "quota-exhausted-message",
+          "category": "fix",
+          "title": "After the personal quota runs out, sending a message now shows the server's notice and reset time instead of doing nothing or showing only \"Reply failed\""
+        },
+        {
+          "id": "quota-countdown-cap",
+          "category": "fix",
+          "title": "Quota countdowns are capped to the window length, so a just-reset weekly limit no longer shows \"8 days\""
+        },
+        {
+          "id": "usage-backfill",
+          "category": "fix",
+          "title": "When you stop a run, a process is killed or a turn does not end cleanly, the tokens already spent are now recorded in usage and quota instead of being lost"
+        },
+        {
+          "id": "goal-fixes",
+          "category": "fix",
+          "title": "A goal whose dispatch fails now becomes \"Blocked\" with the reason, and starting /goal while the assistant is replying is no longer paused when that turn ends"
+        },
+        {
+          "id": "goal-limit-resume",
+          "category": "fix",
+          "title": "After a Claude subscription hits its limit, the goal resumes automatically at the reset time, and when no goal is running the model no longer emits verdict blocks or promises to auto-resume"
+        },
+        {
+          "id": "claude-subagent-resume",
+          "category": "fix",
+          "title": "When a Claude background subagent's follow-up arrives late, it is no longer reported as an error or swallowed, and subagent output no longer interferes with resending the main reply or auto-continuing"
+        },
+        {
+          "id": "claude-subagent-card",
+          "category": "fix",
+          "title": "Claude subagent cards show cumulative token usage, the activity log no longer shows two \"Completed\" rows, timestamps keep refreshing when the same tool is used repeatedly, and failed launches show \"Failed\""
+        },
+        {
+          "id": "claude-model-switch",
+          "category": "fix",
+          "title": "In Claude sessions, the next message after switching models is answered by the new model right away"
+        },
+        {
+          "id": "mcp-npx-windows",
+          "category": "fix",
+          "title": "On Windows, local command-type MCP servers written with npx now start, and failures are logged with the reason"
+        },
+        {
+          "id": "ai-title",
+          "category": "fix",
+          "title": "Automatic titles for Claude subscription accounts no longer fail because of model groups or upstream rate limits, renaming no longer fails when a title is slightly long, and the title limit is a uniform 40 characters"
+        },
+        {
+          "id": "model-names",
+          "category": "fix",
+          "title": "Usage by model shows short names for Sonnet 5 and Opus 5, and importing local Claude Code sessions no longer records Sonnet 5.5 / Haiku 5.5 as older models"
+        },
+        {
+          "id": "review-scope",
+          "category": "fix",
+          "title": "/review now covers both commits on the branch and uncommitted changes, and a review result that fails validation is kept and marked as unverified"
+        },
+        {
+          "id": "scheduler-fixes",
+          "category": "fix",
+          "title": "A syntax error in an automation's pre-check command now fails loudly instead of being treated as a skip; automations without a chosen model use the server's default for that engine; wrap-up no longer writes a duplicate reply; bound-session tasks are no longer postponed forever after a restart; the icon tooltip shows the real frequency"
+        },
+        {
+          "id": "queued-message-send",
+          "category": "fix",
+          "title": "Queued messages are now sent even when the previous turn's end signal was lost"
+        },
+        {
+          "id": "file-fetch-progress",
+          "category": "fix",
+          "title": "When the same large remote file is opened in two places at once, both show the fetch progress"
+        },
+        {
+          "id": "codex-new-session",
+          "category": "fix",
+          "title": "Codex is now available in the engine dropdown when creating a new session in the installed app"
+        },
+        {
+          "id": "plan-edit-save",
+          "category": "fix",
+          "title": "Editing a plan in AWB / SSH sessions no longer pops up \"Save failed\""
+        },
+        {
+          "id": "folder-download",
+          "category": "fix",
+          "title": "In AWB / SSH sessions, folder chips in chat can now be downloaded as a zip"
+        },
+        {
+          "id": "a11y-crash",
+          "category": "fix",
+          "title": "The message stream no longer crashes with screen readers, input methods or translation tools, and long sessions scroll more steadily"
+        },
+        {
+          "id": "prompt-suggestion",
+          "category": "fix",
+          "title": "Suggested prompts no longer disappear intermittently and reappear normally after you clear the draft"
+        },
+        {
+          "id": "card-shortcuts",
+          "category": "fix",
+          "title": "Enter / Esc / number keys on approval, plan and question cards no longer act by mistake; pressing Enter on \"Deny\" no longer turns into \"Allow once\""
+        },
+        {
+          "id": "stale-cards",
+          "category": "fix",
+          "title": "Stale question and plan cards whose withdrawal was missed no longer block the input box, and the sidebar \"pending\" badge clears after you answer a card"
+        },
+        {
+          "id": "modal-click-outside",
+          "category": "fix",
+          "title": "Dialogs such as release notes, MCP editing and SSH folder browsing no longer close when you click outside, and clicking the backdrop in the Mermaid editor no longer loses your draft"
+        },
+        {
+          "id": "find-bar",
+          "category": "fix",
+          "title": "The find bar can now be closed and paged through on the new-task and plugin pages"
+        },
+        {
+          "id": "resume-fold",
+          "category": "fix",
+          "title": "After an interrupted run resumes, the work log of the interrupted attempt folds as usual"
+        },
+        {
+          "id": "task-switch-jump",
+          "category": "fix",
+          "title": "Switching to a running task no longer makes the message area jump up and down"
+        },
+        {
+          "id": "reference-chip",
+          "category": "fix",
+          "title": "Task and message reference chips in messages no longer expose the context scope or internal IDs"
+        },
+        {
+          "id": "local-command-cards",
+          "category": "fix",
+          "title": "The result cards of /cost, /pwd and /status follow the interface language"
+        },
+        {
+          "id": "share-image-table",
+          "category": "fix",
+          "title": "Tables in shared images no longer show scrollbars"
+        },
+        {
+          "id": "new-task-input-lock",
+          "category": "fix",
+          "title": "After pressing Enter on a new task the input is locked, so text typed while the task is being created is not wiped"
+        },
+        {
+          "id": "sidebar-preview-freeze",
+          "category": "fix",
+          "title": "Messages containing bracketed code snippets no longer freeze the window through the sidebar preview"
+        },
+        {
+          "id": "terminal-collapsed-size",
+          "category": "fix",
+          "title": "The terminal keeps its size when the right panel is collapsed, so server output no longer wraps at two or three columns"
+        },
+        {
+          "id": "list-backspace",
+          "category": "fix",
+          "title": "Backspace on an empty list item now only leaves the list instead of jumping to the previous line"
+        },
+        {
+          "id": "cross-engine-warning",
+          "category": "fix",
+          "title": "Browsing \"All\" in the model panel or switching models within the same harness no longer shows the \"switching engines rebuilds context\" warning"
+        },
+        {
+          "id": "deeplink-brand",
+          "category": "fix",
+          "title": "On Windows, the browser's confirmation prompt for launching Kwork now says Kwork instead of Electron"
+        },
+        {
+          "id": "github-token-scope",
+          "category": "fix",
+          "title": "Reading the GitHub login now only uses the github.com token, so an enterprise token is no longer sent to the public site"
+        },
+        {
+          "id": "login-page-polish",
+          "category": "fix",
+          "title": "The login page background matches the main window, input hover effects work, and hovering the back button and method row no longer covers content"
+        },
+        {
+          "id": "first-send-spinner",
+          "category": "fix",
+          "title": "The loading spinner no longer flashes at the top of the chat when sending the first message in a new session"
+        }
+      ]
+    }
+  }
+}

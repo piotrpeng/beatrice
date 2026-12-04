@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "contentByLocale": {
+    "zh-CN": {
+      "intro": "本次更新改善 Windows 客户端升级时的迁移体验。完成迁移后即可进入 Kwork。",
+      "topics": [
+        {
+          "id": "migration-progress",
+          "category": "improvement",
+          "title": "迁移页显示当前阶段和已处理的旧消息数量，等待期间留在迁移页"
+        },
+        {
+          "id": "migration-shutdown",
+          "category": "fix",
+          "title": "修复迁移期间关闭 Kwork 时的数据库锁等待"
+        }
+      ]
+    },
+    "en": {
+      "intro": "This update improves Windows upgrades. You can open Kwork after migration finishes.",
+      "topics": [
+        {
+          "id": "migration-progress",
+          "category": "improvement",
+          "title": "See the current migration step and the number of old messages processed while waiting"
+        },
+        {
+          "id": "migration-shutdown",
+          "category": "fix",
+          "title": "Fix a database lock delay when closing Kwork during migration"
+        }
+      ]
+    }
+  }
+}

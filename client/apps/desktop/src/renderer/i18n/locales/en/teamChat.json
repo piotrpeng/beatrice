@@ -1,0 +1,187 @@
+{
+  "readAll": "Mark all conversations as read",
+  "readAllFailed": "Could not mark conversations as read",
+  "untitled": "New chat",
+  "list": {
+    "title": "Chats",
+    "new": "New chat",
+    "pinned": "Pinned",
+    "unread": "Unread",
+    "menu": "More actions for {{title}}",
+    "archived": "Archived",
+    "pinnedGroup": "Pinned",
+    "recent": "Recent",
+    "empty": "No chats yet",
+    "typing": "Replying…",
+    "you": "You: ",
+    "noMessages": "No messages yet",
+    "failed": "Reply failed",
+    "noEmployees": "This space has no AI employees yet",
+    "createEmployee": "Create an AI employee",
+    "back": "Back to chats",
+    "needEmployee": "Create a digital employee first",
+    "issueChat": "Chat about an issue",
+    "quickBar": "Frequent digital employees",
+    "addPinned": "Add a frequent digital employee",
+    "unpinEmployee": "Remove from frequent",
+    "stopAria": "Stop the current run",
+    "stop": "Stop",
+    "stopTitle": "Stop this run?",
+    "stopKeep": "Keep running",
+    "stopConfirm": "Stop run",
+    "deleteTitle": "Delete chat",
+    "deleteCancel": "Cancel",
+    "deleting": "Deleting…",
+    "awaiting": "Waiting for you"
+  },
+  "menu": {
+    "rename": "Rename",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "archive": "Archive",
+    "unarchive": "Unarchive",
+    "delete": "Delete"
+  },
+  "delete": {
+    "title": "Delete this chat?",
+    "description": "\"{{title}}\" and all its messages will be permanently deleted, and any unfinished run is stopped. This cannot be undone.",
+    "confirm": "Delete"
+  },
+  "failure": {
+    "generic": "This turn failed",
+    "dismiss": "Ignore"
+  },
+  "message": {
+    "stopped": "Stopped."
+  },
+  "status": {
+    "label": "Run status"
+  },
+  "steps": {
+    "loading": "Loading steps…",
+    "none": "No intermediate steps in this turn",
+    "details": "View details",
+    "failed": "Failed to load steps",
+    "retry": "Retry"
+  },
+  "stage": {
+    "retrying": "Retrying",
+    "queued": "Queued",
+    "nodeBusy": "Node busy, queued",
+    "employeeBusy": "Waiting for a free slot on the assigned digital employee",
+    "waiting": "Waiting for the working directory",
+    "starting": "Starting up"
+  },
+  "window": {
+    "employeeSettings": "Employee settings",
+    "newChat": "New chat",
+    "menu": "Chat actions",
+    "messages": "Messages",
+    "notFound": "This chat does not exist or is not yours.",
+    "noEmployees": "Create a digital employee first to start chatting.",
+    "loadingOlder": "Loading older messages…",
+    "renameHint": "Click to rename"
+  },
+  "project": {
+    "label": "Project context",
+    "none": "No project"
+  },
+  "starters": {
+    "title": "Conversation starters",
+    "capabilities": {
+      "label": "What can you help with?",
+      "prompt": "What are you best at helping with? Give me a concise overview."
+    },
+    "firstTask": {
+      "label": "Suggest a first issue",
+      "prompt": "Suggest three useful issues I could assign to you."
+    },
+    "recommend": {
+      "label": "Recommend an action",
+      "prompt": "Review what you know about my team space and recommend a useful first action."
+    },
+    "customize": "Customize conversation starters"
+  },
+  "blocked": {
+    "archived": "This chat is archived and read-only. Unarchive it to keep chatting.",
+    "employeeArchived": "{{name}} has been archived and can no longer take messages.",
+    "noAccess": "You no longer have permission to work with {{name}}.",
+    "noEmployee": "This digital employee is not available."
+  },
+  "queue": {
+    "title": "Queued messages",
+    "clear": "Clear all",
+    "edit": "Edit (move back to the input)",
+    "remove": "Remove",
+    "steer": "Steer",
+    "steerHint": "Interrupt the current turn and handle this one first",
+    "steerWaiting": "Steer is available after the current reply starts",
+    "steerFailed": "Steer is unavailable. Refreshing the queue."
+  },
+  "slash": {
+    "label": "Choose a skill",
+    "group": "Skills"
+  },
+  "wakeups": {
+    "heading": "Follow-ups ({{count}} active)",
+    "cancel": "Cancel follow-up",
+    "retry": "Retry update",
+    "active": "Waiting",
+    "fired": "Triggered",
+    "expired": "Time limit reached",
+    "cancelled": "Cancelled",
+    "failed": "Could not start",
+    "reportFailed": "Update failed",
+    "reportPending": "Update queued"
+  },
+  "input": {
+    "sendCurrentRun": "Sends to the current run",
+    "sendAfterRun": "Sends after the current run",
+    "label": "Message",
+    "placeholder": "Message {{name}}…",
+    "disabled": "Sending is not available",
+    "stop": "Stop",
+    "send": "Send",
+    "add": "Add",
+    "attach": "Attachment",
+    "uploading": "Uploading…",
+    "removeProject": "Remove project context",
+    "removeAttachment": "Remove {{name}}",
+    "switchEmployee": "Switch digital employee",
+    "removeIssueRef": "Remove issue reference",
+    "sendWaitUpload": "Send once the attachment finishes uploading",
+    "regeneratePrediction": "Suggest another",
+    "regeneratePredictionFailed": "Couldn’t get a new suggestion. Try again later."
+  },
+  "dock": {
+    "title": "Private chat",
+    "new": "New chat",
+    "expand": "Open in Chat",
+    "close": "Close",
+    "minimize": "Minimize",
+    "resize": "Drag to resize",
+    "history": "Chat history",
+    "newReply": "New reply",
+    "othersRunning": "{{count}} other chats replying",
+    "othersRunningShort": "{{count}} replying",
+    "othersUnread": "{{count}} other chats with new replies"
+  },
+  "floating": {
+    "quickEmployee": "Quick chat employee",
+    "autoEmployee": "Choose automatically",
+    "title": "Chat",
+    "default": "Open chat",
+    "unread": "{{count}} unread, open chat",
+    "running": "An employee is replying, open chat",
+    "expand": "Expand",
+    "restore": "Restore",
+    "setting": "Show floating chat",
+    "settingTitle": "Chat"
+  },
+  "kwork": {
+    "title": "Enable {{appName}}, your team assistant",
+    "hint": "Tell it a goal and it breaks it into issues and routes them to the right people.",
+    "engine": "Engine for {{appName}}",
+    "enable": "Enable"
+  }
+}

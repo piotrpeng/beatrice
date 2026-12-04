@@ -1,0 +1,285 @@
+{
+  "title": "Skills",
+  "new": "新建 Skill",
+  "search": "搜索 Skill",
+  "noMatch": "没有匹配的 Skill",
+  "empty": {
+    "title": "还没有 Skill",
+    "description": "Skill 是数字员工可复用的工作方法。"
+  },
+  "table": {
+    "name": "名称",
+    "usedBy": "数字员工",
+    "source": "来源",
+    "createdBy": "创建者",
+    "updated": "更新时间",
+    "select": "选择 {{name}}",
+    "selectAll": "全选",
+    "created": "创建时间",
+    "rowMenu": "{{name}} 的操作"
+  },
+  "origin": {
+    "manual": "在 {{appName}} 中创建",
+    "github": "GitHub",
+    "skills_sh": "Skills.sh",
+    "clawhub": "ClawHub",
+    "runtime_local": "从工位复制",
+    "solo": "从 Solo 复制"
+  },
+  "provider": {
+    "claude": "Claude Code",
+    "codex": "Codex",
+    "agents": "共用（.agents）"
+  },
+  "fields": {
+    "name": "名称",
+    "description": "描述",
+    "content": "SKILL.md",
+    "nameTooLong": "名称最多 {{max}} 个字。"
+  },
+  "common": {
+    "cancel": "取消"
+  },
+  "create": {
+    "methodHelp": {
+      "manual": "从 SKILL.md 模板开始。",
+      "local": "选文件夹或技能包。",
+      "url": "从支持的技能链接导入。",
+      "machine": "复制已安装在这台电脑的技能。",
+      "solo": "复制你个人空间的技能。",
+      "employee": "复制你所拥有员工工位上的技能。"
+    },
+    "title": "新建 Skill",
+    "back": "返回",
+    "manual": {
+      "title": "手动创建",
+      "contentPlaceholder": "适用场景、开始前检查什么、执行步骤、结果怎么提交……",
+      "submit": "创建",
+      "created": "已创建 Skill",
+      "template": "## 适用场景\n\n什么时候用这个 Skill。\n\n## 开始前检查\n\n- \n\n## 执行步骤\n\n1. \n\n## 交付形式\n\n结果以什么形式提交。\n\n## 何时停下确认\n\n遇到哪些情况先停下来问人。\n",
+      "contentRequired": "SKILL.md 不能为空"
+    },
+    "local": {
+      "submitMany": "导入 {{count}} 个",
+      "title": "从本机导入",
+      "chooseFolder": "选择文件夹…",
+      "choose": "选择 .zip / .skill…",
+      "uploading": "上传中…",
+      "none": "未选择文件",
+      "submit": "导入"
+    },
+    "url": {
+      "title": "从 URL 导入",
+      "label": "链接",
+      "supported": "支持 github.com、skills.sh、clawhub.ai。",
+      "submit": "导入",
+      "importing": "导入中…"
+    },
+    "machine": {
+      "title": "从本机复制",
+      "scanning": "正在扫描…",
+      "empty": "这台电脑上没有找到 Skill。",
+      "submit": "复制"
+    },
+    "solo": {
+      "title": "从 Solo 复制",
+      "scanning": "正在读取…",
+      "empty": "你的 Solo 里还没有 Skill。",
+      "submit": "复制"
+    },
+    "employee": {
+      "title": "从数字员工工位复制",
+      "employee": "数字员工",
+      "pick": "选择数字员工",
+      "noneOwned": "只能从你名下的数字员工复制。",
+      "empty": "这个工位里没有找到 Skill。",
+      "submit": "复制"
+    },
+    "close": "关闭"
+  },
+  "import": {
+    "created": "已导入 {{name}}",
+    "updated": "已覆盖 {{name}}",
+    "skipped": "已跳过：已存在同名 Skill",
+    "conflict": "本团队空间已经有名为「{{name}}」的 Skill。",
+    "overwrite": "覆盖原内容",
+    "rename": "使用新名称保存",
+    "skip": "跳过",
+    "overwriteHint": "通过导入覆盖仅限它的创建者本人。"
+  },
+  "copy": {
+    "selectAll": "全选（{{count}} 个）",
+    "submitMany": "复制 {{count}} 个",
+    "summary": "已复制 {{count}} 个 Skill",
+    "skipped": "跳过 {{count}} 个",
+    "failed": "失败 {{count}} 个",
+    "sep": "，",
+    "conflict": "本团队空间已经有同名 Skill：{{names}}。",
+    "overwriteAll": "全部覆盖",
+    "renameAll": "全部另存为新名称",
+    "skipAll": "全部跳过",
+    "overwriteHint": "其中有不是你创建的 Skill，通过导入覆盖仅限创建者本人。"
+  },
+  "detail": {
+    "files": "文件",
+    "newFile": "新建文件",
+    "save": "保存",
+    "saved": "已保存",
+    "delete": "删除",
+    "deleteFile": "删除文件",
+    "deleteFileTitle": "删除 {{path}}？",
+    "deleteFileDesc": "文件会从这个 Skill 中移除，数字员工从下一次运行起生效。",
+    "deleteTitle": "删除 Skill「{{name}}」？",
+    "deleteDesc": "删除是永久操作，同时会从 {{count}} 名数字员工上移除。",
+    "deleted": "已删除 Skill",
+    "refresh": "从来源更新",
+    "refreshTitle": "从来源更新？",
+    "refreshDesc": "重新下载最新版本，替换名称、描述、SKILL.md 和全部支持文件。本地修改会被覆盖；已挂载的数字员工保持不变。",
+    "refreshed": "已从来源更新",
+    "source": "来源",
+    "employees": "数字员工（{{count}}）",
+    "attach": "挂载",
+    "noEmployees": "还没有挂给任何数字员工。",
+    "enabledFor": "为 {{name}} 启用",
+    "detach": "从 {{name}} 卸载",
+    "preview": "预览",
+    "raw": "原文",
+    "viewMode": "查看方式",
+    "mainFile": "主文件",
+    "supportFiles_one": "支持文件 {{count}}",
+    "supportFiles_other": "支持文件 {{count}}",
+    "fileCount_one": "{{count}} 个文件",
+    "fileCount_other": "{{count}} 个文件",
+    "unsaved": "有未保存的修改",
+    "emptyPreview": "还没有内容，切到「原文」开始写。",
+    "attachTo": "挂到数字员工",
+    "addDescription": "添加描述",
+    "placeholder": {
+      "skill": "写下这个 Skill 的适用场景、开始前检查、执行步骤、交付形式和何时停下确认……",
+      "doc": "这份参考资料的内容……",
+      "script": "脚本内容",
+      "file": "文件内容"
+    },
+    "properties": "属性",
+    "creator": "创建者",
+    "createdOn": "创建于",
+    "version": "版本",
+    "updatedShort": "{{when}} 更新"
+  },
+  "employeeTab": {
+    "add": "添加 Skill",
+    "addTitle": "给 {{name}} 挂上 Skill",
+    "addSubmit": "添加（{{count}}）",
+    "createdAttached": "已加入团队空间，并挂给 {{name}}",
+    "noneLeft": "团队空间里的 Skill 都已经挂上了。要加新的，点左下角「新建 Skill」。",
+    "search": "搜索 skill…",
+    "noMatch": "没有匹配的 skill。",
+    "empty": "还没有 Skill。",
+    "enabled": "启用 {{name}}",
+    "remove": "卸载 {{name}}",
+    "localEnabled": "启用 {{name}}",
+    "title": "Skill",
+    "fromSpace": "团队空间",
+    "selfInstalled": "它自己装的"
+  },
+  "errors": {
+    "generic": "出了点问题，请重试。",
+    "team_skill_name_taken": "本团队空间已经有同名 Skill。",
+    "team_skill_manage_forbidden": "只有 Skill 创建者、空间所有者和管理员能修改它。",
+    "team_skill_overwrite_forbidden": "通过导入覆盖仅限 Skill 的创建者本人。",
+    "team_skill_local_forbidden": "只有数字员工的所有者能从它的工位复制 Skill。",
+    "team_skill_archive_invalid": "不是有效的 Skill 压缩包：.zip 或 .skill 里需要有 SKILL.md。",
+    "team_skill_too_large": "Skill 太大了（单个文件 1 MiB，合计 8 MiB、最多 512 个文件）。",
+    "team_skill_import_unsupported": "只支持 github.com、skills.sh、clawhub.ai 的链接。",
+    "team_skill_import_unavailable": "控制面下载不到这个 Skill（可能无法访问外网）。可以先下载下来，再用 .zip 导入。",
+    "team_skill_import_not_found": "这个链接下没有找到内容。",
+    "team_skill_import_invalid": "这个链接没有指向单个 Skill。",
+    "team_skill_not_refreshable": "只有从 GitHub、Skills.sh 或 ClawHub 导入的 Skill 能从来源更新。",
+    "team_skill_file_reserved": "SKILL.md 是保留路径，请直接编辑 SKILL.md。",
+    "team_skill_file_path_invalid": "文件路径不合法。",
+    "team_employee_manage_forbidden": "只有数字员工的所有者、空间所有者和管理员能修改它的 Skill。",
+    "team_node_error": "数字员工所在的执行节点没有响应。",
+    "skill_version_conflict": "别人刚改过这个 Skill，重新载入后再试。",
+    "team_skill_version_not_found": "这个版本不存在。",
+    "team_skill_file_exists": "已经有同名文件了。",
+    "team_skill_file_not_found": "这个文件已经不存在了。"
+  },
+  "labels": {
+    "title": "标签",
+    "add": "添加标签",
+    "create": "新建标签「{{name}}」",
+    "remove": "移除标签 {{name}}",
+    "none": "还没有标签"
+  },
+  "batch": {
+    "update": "从来源更新",
+    "updateNone": "选中的 Skill 都不是从 GitHub、Skills.sh 或 ClawHub 导入的，或你没有权限管理",
+    "updateTitle": "从来源更新 {{count}} 个 Skill",
+    "updateDesc": "重新下载并替换它们的 SKILL.md 和全部文件，数字员工的挂载保持不变。",
+    "updateSkipped": "{{count}} 个不能更新（手动创建、从工位复制或没有权限），会跳过。",
+    "updated": "已更新 {{count}} 个 Skill",
+    "partial": "已更新 {{count}} 个，{{failed}} 个失败",
+    "attached": "已挂到 {{name}}",
+    "attachedAll": "已全部挂上",
+    "attachedSome": "已有 {{has}}/{{total}}",
+    "attachNone": "没有你能管理的数字员工",
+    "deleteNoPermission": "选中的 Skill 里有你没有权限删除的",
+    "deleteTitle_other": "删除 {{count}} 个 Skill？",
+    "deleteDesc_other": "选中的 {{count}} 个 Skill 会被永久删除，并从所有数字员工上移除。",
+    "deleted_other": "已删除 {{count}} 个 Skill",
+    "deletePartial": "已删除 {{count}} 个，{{failed}} 个失败"
+  },
+  "count_one": "{{count}} 个",
+  "count_other": "{{count}} 个",
+  "unsaved": {
+    "title": "{{path}} 有未保存的修改",
+    "body": "不保存的话，这些修改会丢失。",
+    "keep": "继续编辑",
+    "discard": "放弃修改",
+    "save": "保存并离开"
+  },
+  "history": {
+    "open": "历史版本",
+    "title": "历史版本 · {{name}}",
+    "list": "版本列表",
+    "version": "第 {{version}} 版",
+    "current": "当前",
+    "byLegacy": "有版本史之前的内容",
+    "byEmployee": "{{name}}（数字员工）",
+    "restoredFrom": "从第 {{version}} 版恢复",
+    "size": "SKILL.md {{size}} · {{files}} 个支持文件",
+    "isCurrent": "这是当前版本。",
+    "compare": "第 {{version}} 版 → 当前第 {{current}} 版的变化",
+    "restore": "恢复为新版本",
+    "confirm": "把第 {{version}} 版的内容存成第 {{next}} 版？第 {{current}} 版仍留在历史里。",
+    "restoreConfirm": "恢复",
+    "restored": "已把第 {{from}} 版恢复为第 {{version}} 版",
+    "same": "和当前版本内容相同。",
+    "field": "{{field}}：",
+    "kind": {
+      "added": "之后新增",
+      "removed": "之后删除",
+      "changed": "有改动"
+    },
+    "conflict": "别人刚改过这个 Skill，已是第 {{version}} 版。",
+    "conflictDraft": "你的修改没有保存；重新载入会丢掉它，需要的话先复制出来。",
+    "reload": "重新载入"
+  },
+  "filter": {
+    "usage": "使用状态",
+    "used": "已使用",
+    "unused": "未使用",
+    "labels": "标签"
+  },
+  "loadFailedTitle": "无法加载 Skill 列表",
+  "tree": {
+    "actions": "{{path}} 的操作",
+    "edit": "编辑",
+    "rename": "重命名",
+    "delete": "删除",
+    "renameLabel": "{{path}} 的新路径",
+    "errEmpty": "路径不能为空。",
+    "errInvalid": "路径不能以 / 开头或结尾，也不能含有 .. 。",
+    "errExists": "已经有同名文件了。"
+  }
+}

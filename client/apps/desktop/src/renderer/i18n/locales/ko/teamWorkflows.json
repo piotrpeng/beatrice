@@ -1,0 +1,259 @@
+{
+  "common": {
+    "cancel": "취소",
+    "save": "저장",
+    "close": "닫기"
+  },
+  "defaultName": "기본",
+  "listSeparator": ", ",
+  "errors": {
+    "generic": "문제가 발생했습니다. 다시 시도해 주세요.",
+    "team_admin_required": "팀 스페이스 소유자나 관리자(또는 프로젝트 리드)만 이 작업을 할 수 있습니다.",
+    "team_status_exists": "같은 이름이나 키의 상태가 이미 있습니다.",
+    "team_status_builtin": "기본 제공 상태는 수정하거나 보관할 수 없습니다.",
+    "team_color_invalid": "색상은 #rrggbb 형식이어야 합니다.",
+    "workflow_name_taken": "같은 이름의 워크플로가 이미 있습니다.",
+    "workflow_in_use": "이 워크플로를 사용하는 프로젝트가 있습니다. 먼저 다른 워크플로로 전환하세요.",
+    "workflow_is_default": "기본 워크플로는 삭제할 수 없습니다."
+  },
+  "categories": {
+    "unstarted": "시작 전",
+    "started": "진행 중",
+    "done": "완료됨",
+    "closed": "종료됨"
+  },
+  "categoryHints": {
+    "unstarted": "아직 시작하지 않은 작업입니다. 계획 여부와 관계없습니다.",
+    "started": "진행 중이거나 검토 대기 중이거나 차단된 작업입니다.",
+    "done": "완료된 작업입니다.",
+    "closed": "더 이상 진행하지 않는 작업입니다."
+  },
+  "builtinDescriptions": {
+    "backlog": "보류. 이슈를 이곳으로 옮겨도 디지털 직원은 시작되지 않습니다.",
+    "todo": "대기 중. 이슈를 이곳으로 옮기면 배정된 디지털 직원이 시작됩니다.",
+    "in_progress": "진행 중입니다.",
+    "in_review": "전달되어 사람의 검토를 기다립니다. 자동화 실행이 종료됩니다.",
+    "blocked": "외부 의존성으로 인해 멈춰 있습니다.",
+    "done": "완료되었습니다.",
+    "cancelled": "하지 않기로 결정했습니다."
+  },
+  "handler": {
+    "none": "담당자 유지",
+    "projectLead": "프로젝트 리드",
+    "projectLeadNamed": "{{name}}(프로젝트 리드)"
+  },
+  "settings": {
+    "title": "워크플로",
+    "new": "새 워크플로",
+    "newBlank": "빈 워크플로",
+    "fromTemplate": "템플릿에서 만들기",
+    "noProjects": "아직 사용 안 함",
+    "delete": "삭제",
+    "deleteInUse": "이 워크플로를 사용하는 프로젝트를 먼저 다른 워크플로로 전환하세요.",
+    "deleted": "워크플로가 삭제되었습니다",
+    "statuses_one": "상태 {{count}}개",
+    "statuses_other": "상태 {{count}}개",
+    "handoffs_one": "자동 전달 {{count}}단계",
+    "handoffs_other": "자동 전달 {{count}}단계",
+    "usedBy_one": "프로젝트 {{count}}개에서 사용: {{names}}",
+    "usedBy_other": "프로젝트 {{count}}개에서 사용: {{names}}",
+    "usedByDefault_one": "프로젝트 {{count}}개에서 사용: {{names}}, 프로젝트 없는 이슈에서도 사용",
+    "usedByDefault_other": "프로젝트 {{count}}개에서 사용: {{names}}, 프로젝트 없는 이슈에서도 사용",
+    "usedByDefaultNone": "프로젝트 없는 이슈에서 사용"
+  },
+  "editor": {
+    "createTitle": "새 워크플로",
+    "name": "이름",
+    "namePlaceholder": "예: 딜리버리",
+    "description": "설명",
+    "descriptionPlaceholder": "설명 추가",
+    "addStep": "단계 추가",
+    "start": "시작",
+    "remove": "열 제거",
+    "onEnter": "진입 시 전달 대상",
+    "create": "만들기",
+    "saved": "워크플로가 저장되었습니다",
+    "created": "워크플로가 생성되었습니다",
+    "usedByNote_one": "프로젝트 {{count}}개에서 사용: {{names}}",
+    "usedByNote_other": "프로젝트 {{count}}개에서 사용: {{names}}",
+    "unusedNote": "아직 사용하는 프로젝트가 없습니다.",
+    "duplicate": "새 워크플로로 복제",
+    "copyName": "{{name}} 사본",
+    "reorder": "{{name}} 순서 변경",
+    "cardHandTo": "전달 대상",
+    "cardThen": "완료 후 → {{status}}",
+    "unsaved": "저장되지 않은 변경 사항",
+    "notFound": "이 워크플로는 더 이상 존재하지 않습니다.",
+    "newBadge": "신규",
+    "includeStatus": "{{status}} 포함",
+    "stepOffShort": "꺼짐",
+    "stepOff": "꺼짐: 이 워크플로는 이 상태를 사용하지 않습니다. 단계 목록에서 켜면 사용할 수 있습니다.",
+    "noHandoffStep": "이 단계는 전달하지 않습니다.",
+    "newStatus": "새 상태…",
+    "newStatusPlaceholder": "상태 이름",
+    "statusNeedsAdmin": "템플릿에 필요한 상태가 이 공간에 아직 없습니다: {{names}}. 상태는 공간 관리자만 만들 수 있습니다. 해당 열을 삭제하거나 관리자에게 추가를 요청하세요.",
+    "add": "추가"
+  },
+  "handoff": {
+    "to": "전달 대상",
+    "mode": {
+      "none": "전달 안 함",
+      "employee": "디지털 직원 또는 스쿼드에게 전달",
+      "member": "멤버에게 전달"
+    },
+    "modeHint": {
+      "none": "담당자가 그대로 유지됩니다",
+      "employee": "즉시 실행을 시작합니다",
+      "member": "담당자만 변경되고 실행되지 않습니다"
+    },
+    "pickEmployee": "디지털 직원 또는 스쿼드 선택",
+    "pickMember": "멤버 선택",
+    "instructions": "이 단계에서 하는 일",
+    "instructionsPlaceholder": "이 단계에서 무엇을 해야 하나요?",
+    "next": "완료 시 설정할 상태",
+    "back": "재작업 시 설정할 상태",
+    "notSet": "지정 안 함",
+    "nextDefault": "다음 열({{status}})",
+    "previewBrief": "디지털 직원이 받는 브리프 미리보기",
+    "previewTitle": "“{{status}}” 단계의 브리프",
+    "add": "전달…",
+    "title": "이슈가 “{{status}}”에 들어올 때",
+    "saved": "전달이 저장되었습니다",
+    "readOnly": "전달은 워크플로에 속하며 팀 스페이스 관리자가 변경합니다.",
+    "scopeLine": "{{workflow}} 워크플로에 속함",
+    "scopeLineShared": "{{workflow}}에 속하며 {{projects}}에서도 사용",
+    "scopeMore": "{{names}} 등 {{count}}개 프로젝트",
+    "scopeQuestion": "이 변경을 어디에 적용할까요?",
+    "scopeAll": "{{workflow}}를 사용하는 프로젝트 {{count}}개 전체",
+    "scopeAllHint": "{{projects}} 모두 새 전달 방식을 따릅니다",
+    "scopeProject": "{{project}}에만 적용",
+    "scopeProjectHint": "{{project}}용으로 “{{copy}}” 사본을 만들어 사용하며, 다른 프로젝트는 그대로 유지됩니다",
+    "savedCopy": "“{{workflow}}”에 저장되었으며 {{project}}만 사용합니다"
+  },
+  "mapping": {
+    "issues_one": "이슈 {{count}}개",
+    "issues_other": "이슈 {{count}}개",
+    "noHandoff": "이렇게 옮겨도 전달이 트리거되지 않고 실행도 시작되지 않습니다.",
+    "switchTitle": "“{{project}}”를 “{{workflow}}” 워크플로로 전환할까요?",
+    "switchDescription_one": "{{project}}에 이슈가 {{count}}개 있습니다. “{{workflow}}”에 없는 상태의 이슈만 새 상태를 선택하면 됩니다.",
+    "switchDescription_other": "{{project}}에 이슈가 {{count}}개 있습니다. “{{workflow}}”에 없는 상태의 이슈만 새 상태를 선택하면 됩니다.",
+    "needsMapping_one": "새 상태 필요 · 이슈 {{count}}개",
+    "needsMapping_other": "새 상태 필요 · 이슈 {{count}}개",
+    "unchanged_one": "나머지 이슈 {{count}}개({{statuses}})는 두 워크플로에 모두 있는 상태이므로 그대로 유지됩니다.",
+    "unchanged_other": "나머지 이슈 {{count}}개({{statuses}})는 두 워크플로에 모두 있는 상태이므로 그대로 유지됩니다.",
+    "switchNote": "전환은 관리 작업입니다. 전달이 트리거되지 않고 디지털 직원도 시작되지 않으며 담당자가 유지됩니다.",
+    "confirmCount_one": "전환하고 이슈 {{count}}개 업데이트",
+    "confirmCount_other": "전환하고 이슈 {{count}}개 업데이트",
+    "confirmPlain": "전환",
+    "editTitle": "“{{workflow}}”를 저장할까요?",
+    "editDescription": "이 워크플로를 사용하는 프로젝트에 삭제한 상태에 있는 이슈가 있습니다. 어디로 옮길지 선택하세요. 나머지는 그대로 유지됩니다.",
+    "confirmSaveCount_one": "저장하고 이슈 {{count}}개 업데이트",
+    "confirmSaveCount_other": "저장하고 이슈 {{count}}개 업데이트",
+    "switched_one": "이제 “{{project}}”에서 “{{workflow}}” 워크플로를 사용합니다. 이슈 {{count}}개 업데이트됨",
+    "switched_other": "이제 “{{project}}”에서 “{{workflow}}” 워크플로를 사용합니다. 이슈 {{count}}개 업데이트됨",
+    "nothingMoves": "모든 이슈의 상태가 두 워크플로에 모두 있어 변경되는 항목이 없습니다."
+  },
+  "project": {
+    "label": "워크플로",
+    "pickerTitle": "워크플로 선택",
+    "defaultBadge": "기본",
+    "usedByShort": "사용: {{names}}",
+    "usedByNobody": "아직 프로젝트 없음",
+    "manage": "워크플로 관리…"
+  },
+  "confirm": {
+    "title": "{{issue}}을(를) “{{status}}” 상태로 옮길까요?",
+    "reassignRun": "담당자가 {{from}}에서 {{to}}(으)로 바뀌고, 곧바로 작업을 시작합니다.",
+    "reassign": "담당자가 {{from}}에서 {{to}}(으)로 바뀝니다.",
+    "sameHandlerRun": "담당자는 {{to}} 그대로 유지되며, 이 단계에서 작업을 시작합니다.",
+    "unassigned": "미배정",
+    "runningTitle": "{{name}} 실행이 아직 진행 중입니다({{duration}} 경과)",
+    "stopLabel": "{{name}}의 실행 중지",
+    "stopHint": "이미 생성된 코드와 댓글은 유지됩니다. 중지하지 않으면 두 디지털 직원이 동시에 이 이슈를 처리합니다.",
+    "queuedTitle": "{{name}}의 실행이 아직 대기 중입니다",
+    "cancelQueuedLabel": "{{name}}의 대기 중인 실행 취소",
+    "queuedHint": "취소하지 않으면 {{name}}이(가) 나중에 이 이슈를 처리하기 시작합니다.",
+    "briefToggle": "{{name}}에게 전달되는 내용",
+    "confirm": "“{{status}}” 상태로 이동",
+    "minutes_one": "{{count}}분",
+    "minutes_other": "{{count}}분",
+    "hours_one": "{{count}}시간",
+    "hours_other": "{{count}}시간",
+    "underMinute": "1분 미만",
+    "error": "이 전달을 미리 볼 수 없습니다"
+  },
+  "statuses": {
+    "title": "상태 라이브러리",
+    "add": "새 상태",
+    "createTitle": "새 상태",
+    "editTitle": "상태 편집",
+    "name": "이름",
+    "namePlaceholder": "예: 코드 리뷰",
+    "category": "분류",
+    "categoryLocked": "상태는 한 번 만들면 분류를 변경할 수 없습니다.",
+    "color": "색상",
+    "description": "설명",
+    "descriptionPlaceholder": "팀에서 이 상태가 의미하는 것",
+    "created": "상태가 생성되었습니다. 도구와 API에서는 키 {{key}}를 사용합니다.",
+    "builtin": "기본 제공",
+    "builtinLocked": "기본 제공 상태는 시스템 동작을 좌우하며 편집하거나 보관할 수 없습니다.",
+    "edit": "편집",
+    "archive": "보관",
+    "archived": "상태가 보관되었습니다",
+    "actions": "{{name}} 작업",
+    "archiveTitle": "“{{name}}”을(를) 보관할까요?",
+    "archiveDesc": "보관하면 보드와 상태 메뉴에서 사라집니다. 이슈(완료 및 취소 포함)가 아직 사용 중이거나 워크플로에 이 상태가 있으면 보관이 거부됩니다.",
+    "usedBy_one": "· 워크플로 {{count}}개에서 사용",
+    "usedBy_other": "· 워크플로 {{count}}개에서 사용",
+    "unused": "· 어떤 워크플로도 사용하지 않음",
+    "moveUp": "위로 이동",
+    "moveDown": "아래로 이동",
+    "reorder": "{{name}} 순서 변경",
+    "nameTooLong": "이름은 {{max}}자까지 입력할 수 있습니다.",
+    "descriptionTooLong": "설명은 {{max}}자까지 입력할 수 있습니다."
+  },
+  "templates": {
+    "delivery": {
+      "name": "딜리버리",
+      "summary": "개발, 검토 후 QA를 거쳐 완료",
+      "statuses": {
+        "qa": "QA"
+      }
+    },
+    "content": {
+      "name": "콘텐츠",
+      "summary": "작성, 편집, 예약 발행",
+      "statuses": {
+        "drafting": "작성 중",
+        "editing": "편집 중",
+        "scheduled": "예약됨"
+      }
+    },
+    "community": {
+      "name": "커뮤니티",
+      "summary": "분류, 답변, 리포터 응답 대기",
+      "statuses": {
+        "triage": "분류 대기",
+        "replying": "답변 중",
+        "waiting": "리포터 응답 대기"
+      }
+    }
+  },
+  "createHandoffHint": "생성 후 {{name}}에게 전달",
+  "handsOffTo": "{{name}}에게 전달",
+  "menu": {
+    "viewFlow": "전체 흐름 보기",
+    "switch": "워크플로 전환"
+  },
+  "flow": {
+    "title": "{{workflow}} 워크플로",
+    "scopeOwn": "이 프로젝트만 이 워크플로를 사용합니다.",
+    "scopeShared_one": "프로젝트 {{count}}개가 이 워크플로를 사용합니다. 전달 설정은 이를 사용하는 모든 프로젝트에 적용됩니다.",
+    "scopeShared_other": "프로젝트 {{count}}개가 이 워크플로를 사용합니다. 전달 설정은 이를 사용하는 모든 프로젝트에 적용됩니다.",
+    "noHandoffHere": "전달 없음"
+  },
+  "detail": {
+    "followsProject": "(프로젝트 따름)",
+    "cardTitle": "{{workflow}} · {{project}} 따름"
+  }
+}

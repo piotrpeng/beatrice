@@ -1,0 +1,262 @@
+{
+  "kind": "synthetic-production-AST-CPU-only",
+  "recorded_at": "2026-11-07T06:47:06.452Z",
+  "machine": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 5 5600H with Radeon Graphics         ",
+    "logical_cpus": 12,
+    "node": "v24.16.0",
+    "typescript": "5.9.3"
+  },
+  "source": "client/apps/desktop/src/renderer/features/team/issues/detail/Timeline.tsx",
+  "sha256": "3bc9919ff9141f1a8ba75b6f5d741bc941c93e9b0e7cb84442ba6c424980340d",
+  "extraction": {
+    "declarations": [
+      "COALESCE_MS",
+      "NEVER_COALESCE",
+      "same",
+      "netNoop",
+      "VIA_ACTIONS",
+      "coalesceActivities",
+      "reuseGroups",
+      "HANDOFF_WINDOW_MS",
+      "mergeHandoffs",
+      "timelineBlocks"
+    ],
+    "replies_callback_line": 1208
+  },
+  "boundaries": [
+    "Uninstrumented CPU wall-time, no React/UI/DOM/IPC/network",
+    "Warm JIT; 25 warmups; 61 timed batches; nearest-rank median/p95",
+    "n comments OR n activities; interleaved case adds ceil(n/10) roots",
+    "sparse = 8 members x 4 actions, one event/minute across up to ~33h; dense = same actor/status every 100ms (stress boundary)",
+    "replies distributed = up to 10 replies/root; hot = n-1 replies/root (skew boundary)",
+    "instrumentation separate: callback invocation and yielded array spread elements, not allocations or JS-engine bytes",
+    "fresh replies cache; same-array memo cache bypass and React lifecycle not measured"
+  ],
+  "records": [
+    {
+      "name": "replies/distributed",
+      "n": 50,
+      "median_ms": 0.011639999999999873,
+      "p95_ms": 0.025514999999998622,
+      "samples": 61,
+      "batch": 20,
+      "output_groups": 5,
+      "findLastPredicates": 0,
+      "spreadElements": 190
+    },
+    {
+      "name": "replies/hot",
+      "n": 50,
+      "median_ms": 0.009335000000001514,
+      "p95_ms": 0.031299999999998815,
+      "samples": 61,
+      "batch": 20,
+      "output_groups": 1,
+      "findLastPredicates": 0,
+      "spreadElements": 1176
+    },
+    {
+      "name": "coalesce/sparse",
+      "n": 50,
+      "median_ms": 0.04097500000000309,
+      "p95_ms": 0.07878000000000043,
+      "samples": 61,
+      "batch": 20,
+      "output_groups": 50,
+      "findLastPredicates": 1225,
+      "spreadElements": 0
+    },
+    {
+      "name": "coalesce/dense",
+      "n": 50,
+      "median_ms": 0.08646999999999708,
+      "p95_ms": 0.18302499999999783,
+      "samples": 61,
+      "batch": 20,
+      "output_groups": 1,
+      "findLastPredicates": 49,
+      "spreadElements": 1176
+    },
+    {
+      "name": "blocks/sparse-interleaved-roots",
+      "n": 50,
+      "median_ms": 0.03145999999999845,
+      "p95_ms": 0.08370499999999766,
+      "samples": 61,
+      "batch": 20,
+      "output_groups": 10,
+      "findLastPredicates": 225,
+      "spreadElements": 0
+    },
+    {
+      "name": "replies/distributed",
+      "n": 200,
+      "median_ms": 0.03065000000000282,
+      "p95_ms": 0.05051000000000272,
+      "samples": 61,
+      "batch": 20,
+      "output_groups": 19,
+      "findLastPredicates": 0,
+      "spreadElements": 810
+    },
+    {
+      "name": "replies/hot",
+      "n": 200,
+      "median_ms": 0.10434500000000071,
+      "p95_ms": 0.14341499999999882,
+      "samples": 61,
+      "batch": 20,
+      "output_groups": 1,
+      "findLastPredicates": 0,
+      "spreadElements": 19701
+    },
+    {
+      "name": "coalesce/sparse",
+      "n": 200,
+      "median_ms": 0.8121199999999931,
+      "p95_ms": 1.2095450000000028,
+      "samples": 61,
+      "batch": 20,
+      "output_groups": 200,
+      "findLastPredicates": 19900,
+      "spreadElements": 0
+    },
+    {
+      "name": "coalesce/dense",
+      "n": 200,
+      "median_ms": 0.3523550000000114,
+      "p95_ms": 0.4246099999999842,
+      "samples": 61,
+      "batch": 20,
+      "output_groups": 1,
+      "findLastPredicates": 199,
+      "spreadElements": 19701
+    },
+    {
+      "name": "blocks/sparse-interleaved-roots",
+      "n": 200,
+      "median_ms": 0.049660000000017135,
+      "p95_ms": 0.0975650000000087,
+      "samples": 61,
+      "batch": 20,
+      "output_groups": 40,
+      "findLastPredicates": 900,
+      "spreadElements": 0
+    },
+    {
+      "name": "replies/distributed",
+      "n": 500,
+      "median_ms": 0.03226666666675252,
+      "p95_ms": 0.04550000000002304,
+      "samples": 61,
+      "batch": 3,
+      "output_groups": 46,
+      "findLastPredicates": 0,
+      "spreadElements": 2031
+    },
+    {
+      "name": "replies/hot",
+      "n": 500,
+      "median_ms": 0.357466666666672,
+      "p95_ms": 0.5006333333334018,
+      "samples": 61,
+      "batch": 3,
+      "output_groups": 1,
+      "findLastPredicates": 0,
+      "spreadElements": 124251
+    },
+    {
+      "name": "coalesce/sparse",
+      "n": 500,
+      "median_ms": 5.310133333333245,
+      "p95_ms": 7.35626666666667,
+      "samples": 61,
+      "batch": 3,
+      "output_groups": 500,
+      "findLastPredicates": 124750,
+      "spreadElements": 0
+    },
+    {
+      "name": "coalesce/dense",
+      "n": 500,
+      "median_ms": 1.2044000000000779,
+      "p95_ms": 1.7955999999999221,
+      "samples": 61,
+      "batch": 3,
+      "output_groups": 1,
+      "findLastPredicates": 499,
+      "spreadElements": 124251
+    },
+    {
+      "name": "blocks/sparse-interleaved-roots",
+      "n": 500,
+      "median_ms": 0.14743333333323486,
+      "p95_ms": 0.21943333333335127,
+      "samples": 61,
+      "batch": 3,
+      "output_groups": 100,
+      "findLastPredicates": 2250,
+      "spreadElements": 0
+    },
+    {
+      "name": "replies/distributed",
+      "n": 2000,
+      "median_ms": 0.17956666666668752,
+      "p95_ms": 0.2962999999999738,
+      "samples": 61,
+      "batch": 3,
+      "output_groups": 182,
+      "findLastPredicates": 0,
+      "spreadElements": 8173
+    },
+    {
+      "name": "replies/hot",
+      "n": 2000,
+      "median_ms": 5.241466666666686,
+      "p95_ms": 6.088066666666539,
+      "samples": 61,
+      "batch": 3,
+      "output_groups": 1,
+      "findLastPredicates": 0,
+      "spreadElements": 1997001
+    },
+    {
+      "name": "coalesce/sparse",
+      "n": 2000,
+      "median_ms": 112.91603333333357,
+      "p95_ms": 151.39783333333375,
+      "samples": 61,
+      "batch": 3,
+      "output_groups": 2000,
+      "findLastPredicates": 1999000,
+      "spreadElements": 0
+    },
+    {
+      "name": "coalesce/dense",
+      "n": 2000,
+      "median_ms": 9.042199999999866,
+      "p95_ms": 11.75706666666641,
+      "samples": 61,
+      "batch": 3,
+      "output_groups": 1,
+      "findLastPredicates": 1999,
+      "spreadElements": 1997001
+    },
+    {
+      "name": "blocks/sparse-interleaved-roots",
+      "n": 2000,
+      "median_ms": 0.8964666666676445,
+      "p95_ms": 1.1875666666674078,
+      "samples": 61,
+      "batch": 3,
+      "output_groups": 400,
+      "findLastPredicates": 9000,
+      "spreadElements": 0
+    }
+  ],
+  "sink": 991616
+}

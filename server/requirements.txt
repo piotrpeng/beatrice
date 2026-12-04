@@ -1,0 +1,14 @@
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+watchfiles>=1.2.0,<2.0
+python-multipart>=0.0.9
+PyMySQL>=1.1.0
+cryptography>=42.0.0
+tomli>=2.0.1; python_version < "3.11"
+SQLAlchemy>=2.0,<3.0
+minio>=7.2.0
+Pillow>=12.3,<14
+# 钉钉 Stream 模式的 WebSocket 客户端（uvicorn[standard] 也带它；sync client 的心跳、recv(timeout) 和读 HTTPS_PROXY 要 15 起）
+websockets>=15.0
+ldap3>=2.9,<3
+orjson>=3.13.0,<4

@@ -1,0 +1,221 @@
+name: Kwork Client Release (macOS & Windows)
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version in x.y.z format
+        type: string
+        default: '2.2.2'
+        required: true
+      control_plane_url:
+        description: Default Control Plane URL baked into the desktop client (leave empty for public server-URL input build)
+        type: string
+        default: ''
+        required: false
+      platforms:
+        description: Platforms to build (both, windows, macos, or none when publishing an existing run)
+        type: string
+        default: 'windows'
+        required: true
+      publish_from_run_id:
+        description: Optional existing workflow run ID whose artifacts should be published to GitHub Release
+        type: string
+        default: ''
+        required: false
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  package-macos:
+    name: Package macOS (darwin-arm64)
+    if: ${{ inputs.publish_from_run_id == '' && (inputs.platforms == 'both' || inputs.platforms == 'macos') }}
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      KWORK_RELEASE_VERSION: ${{ inputs.version || '2.2.2' }}
+      KWORK_BUILD_FLAVOR: awb
+      AWB_CONTROL_PLANE_URL: ${{ inputs.control_plane_url }}
+      KWORK_PUBLIC_BUILD: ${{ inputs.control_plane_url == '' && '1' || '0' }}
+      CINDY_AUTH_REGION: cn
+      XDT_MIGRATION_BASE_REF: HEAD
+      XDT_DESKTOP_LOW_MEMORY_BUILD: '1'
+      KWORK_REQUIRE_LIVE_ACTIVITY: '0'
+      npm_config_registry: https://registry.npmjs.org
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.14'
+
+      - name: Download pinned ripgrep (darwin-arm64)
+        working-directory: client
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/ensure-agent-binaries.mjs --kinds=ripgrep --platform=darwin-arm64
+
+      - name: Install dependencies and package macOS app
+        working-directory: client
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$KWORK_RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          vec="apps/desktop/native/sqlite-vec/darwin-arm64/vec0.dylib"
+          test "$(shasum -a 256 "$vec" | cut -d ' ' -f 1)" = "193e480c50b59a55977d166f4aaf0e1bc8832d6963516e5950f39e4d2ce0b793"
+          bun run install:deps
+          (
+            cd apps/desktop
+            bun -e 'import { loadConfigFromFile } from "vite"; const r = await loadConfigFromFile({command:"build",mode:"production"},"vite.main.config.ts"); const expected = process.env.KWORK_PUBLIC_BUILD === "1" ? "\"\"" : JSON.stringify((process.env.AWB_CONTROL_PLANE_URL || "").trim().replace(/\/+$/, "")); if (r.config.define["process.env.AWB_CONTROL_PLANE_URL"] !== expected) throw new Error("Control Plane URL mismatch: " + r.config.define["process.env.AWB_CONTROL_PLANE_URL"]); console.log("Verified baked AWB_CONTROL_PLANE_URL =", expected);'
+          )
+          bun run release:package -- --region cn --version "$KWORK_RELEASE_VERSION" --no-sign
+          cd "release/$KWORK_RELEASE_VERSION/client/darwin-arm64"
+          shasum -a 256 "kwork-$KWORK_RELEASE_VERSION-macos-arm64.app.zip" > "kwork-$KWORK_RELEASE_VERSION-macos-arm64.app.zip.sha256"
+          shasum -a 256 "kwork-$KWORK_RELEASE_VERSION-arm64-hotfix.zip" > "kwork-$KWORK_RELEASE_VERSION-arm64-hotfix.zip.sha256"
+          cp build-info.json build-info-darwin-arm64.json
+
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: kwork-${{ inputs.version || '2.2.2' }}-darwin-arm64
+          path: |
+            client/release/${{ inputs.version || '2.2.2' }}/client/darwin-arm64/*.zip
+            client/release/${{ inputs.version || '2.2.2' }}/client/darwin-arm64/*.sha256
+            client/release/${{ inputs.version || '2.2.2' }}/client/darwin-arm64/build-info-darwin-arm64.json
+          if-no-files-found: error
+          compression-level: 0
+
+  package-windows:
+    name: Package Windows (win32-x64)
+    if: ${{ inputs.publish_from_run_id == '' && (inputs.platforms == 'both' || inputs.platforms == 'windows') }}
+    runs-on: windows-2025
+    timeout-minutes: 60
+    env:
+      KWORK_RELEASE_VERSION: ${{ inputs.version || '2.2.2' }}
+      KWORK_BUILD_FLAVOR: awb
+      AWB_CONTROL_PLANE_URL: ${{ inputs.control_plane_url }}
+      KWORK_PUBLIC_BUILD: ${{ inputs.control_plane_url == '' && '1' || '0' }}
+      CINDY_AUTH_REGION: cn
+      XDT_MIGRATION_BASE_REF: HEAD
+      XDT_DESKTOP_LOW_MEMORY_BUILD: '1'
+      npm_config_registry: https://registry.npmjs.org
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.14'
+
+      - name: Download pinned ripgrep (win32-x64)
+        working-directory: client
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/ensure-agent-binaries.mjs --kinds=ripgrep --platform=win32-x64
+
+      - name: Install dependencies and package Windows app
+        working-directory: client
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:KWORK_RELEASE_VERSION -notmatch '^[0-9]+[.][0-9]+[.][0-9]+$') {
+            throw "Invalid release version: $env:KWORK_RELEASE_VERSION"
+          }
+          $asset = 'client/apps/desktop/native/sqlite-vec/win32-x64/vec0.dll'
+          git -C .. lfs pull --include=$asset --exclude=''
+          if ($LASTEXITCODE) { throw 'SQLite vec0.dll LFS pull failed' }
+          $vec = (Get-FileHash '../client/apps/desktop/native/sqlite-vec/win32-x64/vec0.dll' -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($vec -ne 'fcf98662a7ad9dce394b96a88f91032047823831b951c76636787c312a6476e6') {
+            throw "SQLite vec0.dll digest mismatch: $vec"
+          }
+          bun run install:deps
+          if ($LASTEXITCODE) { throw 'Dependency install failed' }
+          Push-Location apps/desktop
+          try {
+            @'
+          import { loadConfigFromFile } from "vite";
+          const result = await loadConfigFromFile({command:"build",mode:"production"},"vite.main.config.ts");
+          const expected = process.env.KWORK_PUBLIC_BUILD === "1"
+            ? "\"\""
+            : JSON.stringify((process.env.AWB_CONTROL_PLANE_URL || "").trim().replace(/\/+$/, ""));
+          if (result.config.define["process.env.AWB_CONTROL_PLANE_URL"] !== expected) {
+            throw new Error("Control Plane URL mismatch: " + result.config.define["process.env.AWB_CONTROL_PLANE_URL"]);
+          }
+          console.log("Verified baked AWB_CONTROL_PLANE_URL =", expected);
+          '@ | bun -
+            if ($LASTEXITCODE) { throw 'Control Plane URL verification failed' }
+          } finally { Pop-Location }
+          $env:PSModulePath = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\Modules'
+          bun run release:package -- --region cn --version $env:KWORK_RELEASE_VERSION --no-sign
+          if ($LASTEXITCODE) { throw 'Windows installer build failed' }
+          $output = "release/$env:KWORK_RELEASE_VERSION/client/win32-x64"
+          $installer = "kwork-$env:KWORK_RELEASE_VERSION-Setup.exe"
+          $hotfix = "kwork-$env:KWORK_RELEASE_VERSION-hotfix.zip"
+          $h1 = (Get-FileHash "$output/$installer" -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$h1  $installer" | Set-Content "$output/$installer.sha256" -Encoding ascii
+          $h2 = (Get-FileHash "$output/$hotfix" -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$h2  $hotfix" | Set-Content "$output/$hotfix.sha256" -Encoding ascii
+          Copy-Item "$output/build-info.json" "$output/build-info-win32-x64.json"
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: kwork-${{ inputs.version || '2.2.2' }}-win32-x64
+          path: |
+            client/release/${{ inputs.version || '2.2.2' }}/client/win32-x64/*.exe
+            client/release/${{ inputs.version || '2.2.2' }}/client/win32-x64/*.zip
+            client/release/${{ inputs.version || '2.2.2' }}/client/win32-x64/*.sha256
+            client/release/${{ inputs.version || '2.2.2' }}/client/win32-x64/build-info-win32-x64.json
+          if-no-files-found: error
+          compression-level: 0
+
+  publish-release:
+    name: Publish GitHub Release
+    if: ${{ always() && (inputs.publish_from_run_id != '' || needs.package-windows.result == 'success' || needs.package-macos.result == 'success') }}
+    needs: [package-macos, package-windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      KWORK_RELEASE_VERSION: ${{ inputs.version || '2.2.2' }}
+      SOURCE_RUN_ID: ${{ inputs.publish_from_run_id }}
+    steps:
+      - name: Download artifacts from current run
+        if: ${{ env.SOURCE_RUN_ID == '' }}
+        uses: actions/download-artifact@v4
+        with:
+          path: dist-assets
+          merge-multiple: true
+
+      - name: Download artifacts from existing run
+        if: ${{ env.SOURCE_RUN_ID != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ env.SOURCE_RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: dist-assets
+          merge-multiple: true
+
+      - name: List downloaded assets
+        run: ls -lh dist-assets/
+
+      - name: Publish to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.KWORK_RELEASE_VERSION }}
+          name: Kwork v${{ env.KWORK_RELEASE_VERSION }} (macOS arm64 & Windows x64)
+          files: dist-assets/*

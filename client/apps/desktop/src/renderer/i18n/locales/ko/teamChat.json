@@ -1,0 +1,187 @@
+{
+  "readAll": "모든 대화를 읽음 처리",
+  "readAllFailed": "대화를 읽음으로 표시할 수 없습니다",
+  "untitled": "새 대화",
+  "list": {
+    "title": "대화",
+    "new": "새 대화",
+    "pinned": "고정됨",
+    "unread": "읽지 않음",
+    "menu": "{{title}} 추가 작업",
+    "archived": "보관됨",
+    "pinnedGroup": "고정됨",
+    "recent": "최근",
+    "empty": "아직 대화가 없습니다",
+    "typing": "답변 작성 중…",
+    "you": "나: ",
+    "noMessages": "아직 메시지가 없습니다",
+    "failed": "답변 실패",
+    "noEmployees": "이 스페이스에는 아직 AI 직원이 없습니다",
+    "createEmployee": "AI 직원 만들기",
+    "back": "대화 목록으로",
+    "needEmployee": "먼저 디지털 직원을 만드세요",
+    "issueChat": "작업 관련 대화",
+    "quickBar": "자주 쓰는 디지털 직원",
+    "addPinned": "자주 쓰는 디지털 직원 추가",
+    "unpinEmployee": "자주 쓰기에서 제거",
+    "stopAria": "현재 실행 중지",
+    "stop": "중지",
+    "stopTitle": "이 실행을 중지할까요?",
+    "stopKeep": "계속 실행",
+    "stopConfirm": "실행 중지",
+    "deleteTitle": "대화 삭제",
+    "deleteCancel": "취소",
+    "deleting": "삭제 중…",
+    "awaiting": "답변 대기 중"
+  },
+  "menu": {
+    "rename": "이름 바꾸기",
+    "pin": "고정",
+    "unpin": "고정 해제",
+    "archive": "보관",
+    "unarchive": "보관 해제",
+    "delete": "삭제"
+  },
+  "delete": {
+    "title": "이 대화를 삭제할까요?",
+    "description": "“{{title}}” 및 모든 메시지가 영구 삭제되고, 완료되지 않은 실행은 중지됩니다. 되돌릴 수 없습니다.",
+    "confirm": "삭제"
+  },
+  "failure": {
+    "generic": "이번 턴이 실패했습니다",
+    "dismiss": "무시"
+  },
+  "message": {
+    "stopped": "중지되었습니다."
+  },
+  "status": {
+    "label": "실행 상태"
+  },
+  "steps": {
+    "loading": "단계를 불러오는 중…",
+    "none": "이번 턴에는 중간 단계가 없습니다",
+    "details": "상세 보기",
+    "failed": "단계를 불러오지 못했습니다",
+    "retry": "다시 시도"
+  },
+  "stage": {
+    "retrying": "재시도 중",
+    "queued": "대기 중",
+    "nodeBusy": "노드 혼잡, 대기 중",
+    "employeeBusy": "디지털 직원의 동시 실행 슬롯을 기다리는 중",
+    "waiting": "작업 디렉터리 대기 중",
+    "starting": "시작 중"
+  },
+  "window": {
+    "employeeSettings": "디지털 직원 설정",
+    "newChat": "새 대화",
+    "menu": "대화 작업",
+    "messages": "메시지",
+    "notFound": "이 대화가 존재하지 않거나 내 대화가 아닙니다.",
+    "noEmployees": "대화를 시작하려면 먼저 디지털 직원을 만드세요.",
+    "loadingOlder": "이전 메시지를 불러오는 중…",
+    "renameHint": "클릭하여 이름 바꾸기"
+  },
+  "project": {
+    "label": "프로젝트 컨텍스트",
+    "none": "프로젝트 없음"
+  },
+  "starters": {
+    "title": "대화 시작 제안",
+    "capabilities": {
+      "label": "무엇을 도와줄 수 있나요?",
+      "prompt": "가장 잘 도와줄 수 있는 일은 무엇인가요? 간단히 알려 주세요."
+    },
+    "firstTask": {
+      "label": "첫 이슈 제안",
+      "prompt": "나에게 맡길 만한 유용한 이슈 세 가지를 제안해 주세요."
+    },
+    "recommend": {
+      "label": "작업 추천",
+      "prompt": "내 팀 스페이스에 대해 알고 있는 내용을 바탕으로 유용한 첫 작업을 추천해 주세요."
+    },
+    "customize": "대화 시작 제안 사용자 지정"
+  },
+  "blocked": {
+    "archived": "이 대화는 보관되어 읽기 전용입니다. 보관을 해제하면 계속 대화할 수 있습니다.",
+    "employeeArchived": "{{name}}은(는) 보관되어 더 이상 메시지를 받을 수 없습니다.",
+    "noAccess": "{{name}}과(와) 함께 작업할 권한이 없습니다.",
+    "noEmployee": "이 디지털 직원은 사용할 수 없습니다."
+  },
+  "queue": {
+    "title": "대기 중인 메시지",
+    "clear": "모두 지우기",
+    "edit": "편집(입력창으로 이동)",
+    "remove": "제거",
+    "steer": "개입",
+    "steerHint": "현재 턴을 중단하고 이 메시지를 먼저 처리합니다",
+    "steerWaiting": "현재 답변이 시작된 후에 개입할 수 있습니다",
+    "steerFailed": "지금은 개입할 수 없습니다. 대기열을 새로 고치는 중입니다."
+  },
+  "slash": {
+    "label": "스킬 선택",
+    "group": "스킬"
+  },
+  "wakeups": {
+    "heading": "후속 확인 (진행 중 {{count}}개)",
+    "cancel": "후속 확인 취소",
+    "retry": "보고 다시 시도",
+    "active": "대기 중",
+    "fired": "실행됨",
+    "expired": "기한 도달",
+    "cancelled": "취소됨",
+    "failed": "시작 실패",
+    "reportFailed": "보고 실패",
+    "reportPending": "보고 대기 중"
+  },
+  "input": {
+    "sendCurrentRun": "현재 실행에 전송",
+    "sendAfterRun": "현재 실행이 끝난 후에 전송",
+    "label": "메시지",
+    "placeholder": "{{name}}에게 메시지 보내기…",
+    "disabled": "지금은 보낼 수 없습니다",
+    "stop": "중지",
+    "send": "보내기",
+    "add": "추가",
+    "attach": "첨부",
+    "uploading": "업로드 중…",
+    "removeProject": "프로젝트 컨텍스트 제거",
+    "removeAttachment": "{{name}} 제거",
+    "switchEmployee": "디지털 직원 전환",
+    "removeIssueRef": "작업 참조 제거",
+    "sendWaitUpload": "첨부 파일 업로드가 끝나야 보낼 수 있습니다",
+    "regeneratePrediction": "다른 추천",
+    "regeneratePredictionFailed": "새 추천을 가져오지 못했어요. 잠시 후 다시 시도해 주세요."
+  },
+  "dock": {
+    "title": "비공개 채팅",
+    "new": "새 대화",
+    "expand": "대화 페이지에서 열기",
+    "close": "닫기",
+    "minimize": "최소화",
+    "resize": "드래그하여 너비 조정",
+    "history": "대화 기록",
+    "newReply": "새 답장",
+    "othersRunning": "다른 대화 {{count}}개 답장 중",
+    "othersRunningShort": "{{count}}개 답장 중",
+    "othersUnread": "다른 대화 {{count}}개에 새 답장"
+  },
+  "floating": {
+    "quickEmployee": "빠른 대화 디지털 직원",
+    "autoEmployee": "자동 선택",
+    "title": "대화",
+    "default": "대화 열기",
+    "unread": "읽지 않음 {{count}}건, 대화 열기",
+    "running": "직원이 답변 중입니다. 대화 열기",
+    "expand": "펼치기",
+    "restore": "복원",
+    "setting": "빠른 대화 표시",
+    "settingTitle": "대화"
+  },
+  "kwork": {
+    "title": "팀 어시스턴트 {{appName}} 사용하기",
+    "hint": "목표를 말하면 작업으로 나눠 알맞은 담당에게 배정합니다.",
+    "engine": "{{appName}} 엔진",
+    "enable": "사용하기"
+  }
+}

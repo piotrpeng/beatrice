@@ -1,0 +1,100 @@
+{
+  "page": {
+    "title": "Quick actions",
+    "search": "Search quick actions",
+    "new": "New quick action",
+    "noResults": "No matching quick actions.",
+    "emptyTitle": "No quick actions yet"
+  },
+  "table": {
+    "name": "Name",
+    "target": "Executor",
+    "visibility": "Visible to",
+    "usage": "Usage",
+    "updated": "Updated",
+    "archived": "Archived",
+    "targetMissing": "Executor unavailable",
+    "targetPrivate": "not shared with the team",
+    "neverUsed": "Never used",
+    "usedCount": "Used {{count}}×",
+    "actions": "Actions for {{name}}",
+    "edit": "Edit",
+    "archive": "Archive",
+    "restore": "Restore",
+    "delete": "Delete"
+  },
+  "visibility": {
+    "private": "Only me",
+    "public": "Team"
+  },
+  "executor": {
+    "employee": "Digital employee",
+    "squad": "Squad",
+    "none": "No target"
+  },
+  "dialog": {
+    "createTitle": "New quick action",
+    "editTitle": "Edit quick action",
+    "name": "Name",
+    "namePlaceholder": "e.g. Code review",
+    "descriptionLabel": "Description (optional)",
+    "descriptionPlaceholder": "What this action is for",
+    "visibility": "Visible to",
+    "visibilityMemberHint": "Only owners and admins can create team actions.",
+    "executor": "Executor",
+    "executorPublicHint": "Team actions need an employee every member can invoke (for a squad, its leader).",
+    "target": "Target",
+    "targetPlaceholder": "Choose…",
+    "noTargets": "No eligible targets",
+    "prompt": "Prompt",
+    "promptHint": "Variables and @mentions aren't supported.",
+    "promptPlaceholder": "Please review the changes on this issue, check for bugs or missing tests, and reply here with what you find.",
+    "templateToken": "Remove {{token}} — template variables aren't supported.",
+    "create": "Create"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "toast": {
+    "created": "Quick action created",
+    "saved": "Quick action saved",
+    "deleted": "Quick action deleted"
+  },
+  "delete": {
+    "title": "Delete \"{{name}}\"?",
+    "description": "The saved action is removed. Comments and runs it already produced are kept. Archive it instead if you may need it again.",
+    "confirm": "Delete"
+  },
+  "section": {
+    "title": "Quick actions",
+    "more": "{{count}} more",
+    "targetFallback": "the executor",
+    "runsAs": "Handled by {{name}}",
+    "blockedTitle": "You can't run this quick action",
+    "blockedBody": "\"{{name}}\" is handled by a digital employee you aren't allowed to invoke. Ask an admin to share that employee with the team, or rebind the action to a shared one.",
+    "blockedOk": "Got it"
+  },
+  "run": {
+    "queued": "{{name}} started working on it",
+    "coalesced": "Added to {{name}}'s pending run",
+    "steered": "Sent to {{name}}'s current run",
+    "deferred": "{{name}} will pick it up later",
+    "blocked": "Couldn't trigger {{name}}",
+    "posted": "Comment posted"
+  },
+  "card": {
+    "used": "used a quick action",
+    "usedFor": "asked {{name}} via a quick action"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "team_admin_required": "Only owners and admins can manage team quick actions.",
+    "team_quick_action_limit": "A team space can have at most 30 active quick actions. Archive one first.",
+    "team_quick_action_archived": "This quick action is archived.",
+    "team_quick_action_not_found": "This quick action no longer exists.",
+    "team_quick_action_forbidden": "Only the creator can delete a private quick action.",
+    "target_unavailable": "The quick action's employee or squad is no longer available.",
+    "invocation_not_allowed": "You aren't allowed to invoke this quick action's employee."
+  }
+}

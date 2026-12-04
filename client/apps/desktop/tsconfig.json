@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "sourceMap": true,
+    "outDir": "dist",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/renderer/*"],
+      "@kwork/login-page": ["src/renderer/components/login/LoginPage.awb.tsx"],
+      "@kwork/device-link-runtime": ["src/main/product-runtime/deviceLink.awb.ts"],
+      "@kwork/device-link-bootstrap": ["src/main/product-runtime/deviceLinkBootstrap.awb.ts"]
+    }
+  },
+  "include": ["src/**/*", "*.d.ts"]
+}

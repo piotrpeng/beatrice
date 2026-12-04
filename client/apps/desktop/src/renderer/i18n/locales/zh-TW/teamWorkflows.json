@@ -1,0 +1,243 @@
+{
+  "common": {
+    "cancel": "取消",
+    "save": "保存",
+    "close": "關閉"
+  },
+  "defaultName": "預設工作流程",
+  "listSeparator": "、",
+  "errors": {
+    "generic": "操作失敗，請重試。",
+    "team_admin_required": "只有團隊空間的所有者或管理員（或項目負責人）可以這樣做。",
+    "team_status_exists": "已有同名或同 key 的狀態。",
+    "team_status_builtin": "內置狀態不能修改或歸檔。",
+    "team_color_invalid": "顏色格式應為 #rrggbb。",
+    "workflow_name_taken": "已有同名的工作流。",
+    "workflow_in_use": "還有項目在用這個工作流，請先把它們切換到其他工作流。",
+    "workflow_is_default": "Default 工作流不能刪除。"
+  },
+  "categories": {
+    "unstarted": "未開始",
+    "started": "已開始",
+    "done": "已完成",
+    "closed": "已關閉"
+  },
+  "categoryHints": {
+    "unstarted": "尚未開始的工作，包括待規劃和已規劃的任務。",
+    "started": "正在進行、待驗收或已阻塞的工作。",
+    "done": "已經完成的工作。",
+    "closed": "不再繼續的工作。"
+  },
+  "builtinDescriptions": {
+    "backlog": "擱置。把任務移到這裡不會啟動數字員工。",
+    "todo": "排隊中。把任務移到這裡會啟動指派的數字員工。",
+    "in_progress": "正在進行。",
+    "in_review": "已交付，等待人工驗收。會結束自動化運行。",
+    "blocked": "被外部依賴阻塞。",
+    "done": "已完成。",
+    "cancelled": "決定不做。"
+  },
+  "handler": {
+    "none": "負責人不變",
+    "projectLead": "項目負責人",
+    "projectLeadNamed": "{{name}}（項目負責人）"
+  },
+  "settings": {
+    "title": "工作流",
+    "new": "新建工作流",
+    "newBlank": "空白工作流",
+    "fromTemplate": "從模板創建",
+    "noProjects": "暫未使用",
+    "delete": "刪除",
+    "deleteInUse": "請先把使用它的項目切換到其他工作流。",
+    "deleted": "工作流已刪除",
+    "statuses_other": "{{count}} 個狀態",
+    "handoffs_other": "{{count}} 步自動交接",
+    "usedBy_other": "用於 {{count}} 個項目：{{names}}",
+    "usedByDefault_other": "用於 {{count}} 個項目：{{names}}，以及沒有項目的任務",
+    "usedByDefaultNone": "用於沒有項目的任務"
+  },
+  "editor": {
+    "createTitle": "新建工作流",
+    "name": "名稱",
+    "namePlaceholder": "例如：研發流程",
+    "description": "描述",
+    "descriptionPlaceholder": "添加描述",
+    "addStep": "添加步驟",
+    "start": "起始",
+    "remove": "移除列",
+    "onEnter": "進入時交給",
+    "create": "創建",
+    "saved": "工作流已保存",
+    "created": "工作流已創建",
+    "usedByNote_other": "用於 {{count}} 個項目：{{names}}",
+    "unusedNote": "暫無項目使用。",
+    "duplicate": "複製為新工作流",
+    "copyName": "{{name}} 副本",
+    "reorder": "調整「{{name}}」的順序",
+    "cardHandTo": "交給",
+    "cardThen": "完成後 → {{status}}",
+    "unsaved": "有未保存的修改",
+    "notFound": "這個工作流已不存在。",
+    "newBadge": "新建",
+    "includeStatus": "包含「{{status}}」",
+    "stepOffShort": "未啟用",
+    "stepOff": "已關閉：這個工作流不使用這個狀態。在左側列表打開開關即可使用。",
+    "noHandoffStep": "這一步不交接。",
+    "newStatus": "新建狀態…",
+    "newStatusPlaceholder": "狀態名稱",
+    "statusNeedsAdmin": "範本需要的狀態「{{names}}」空間裡還沒有，只有空間管理員能新建。移除這些欄，或請管理員先新增。",
+    "add": "添加"
+  },
+  "handoff": {
+    "to": "交給誰",
+    "mode": {
+      "none": "不交接",
+      "employee": "交給數字員工或小隊",
+      "member": "交給成員"
+    },
+    "modeHint": {
+      "none": "負責人不變",
+      "employee": "立即開始運行",
+      "member": "只改負責人，不會自動運行"
+    },
+    "pickEmployee": "選擇數字員工或小隊",
+    "pickMember": "選擇成員",
+    "instructions": "這一步要做什麼",
+    "instructionsPlaceholder": "這一步要做什麼？",
+    "next": "完成時改為",
+    "back": "需要返工時改為",
+    "notSet": "不指定",
+    "nextDefault": "下一列（{{status}}）",
+    "previewBrief": "預覽數字員工收到的說明",
+    "previewTitle": "「{{status}}」這一步的說明",
+    "add": "交給…",
+    "title": "任務進入「{{status}}」時",
+    "saved": "交接已儲存",
+    "readOnly": "交接屬於工作流程，由團隊空間管理員修改。",
+    "scopeLine": "屬於「{{workflow}}」工作流程",
+    "scopeLineShared": "屬於「{{workflow}}」，也用於 {{projects}}",
+    "scopeMore": "{{names}} 等 {{count}} 個項目",
+    "scopeQuestion": "這次修改用在哪？",
+    "scopeAll": "用於「{{workflow}}」的 {{count}} 個項目",
+    "scopeAllHint": "{{projects}} 都按新的交接執行",
+    "scopeProject": "只用於{{project}}",
+    "scopeProjectHint": "複製一份「{{copy}}」給{{project}}用，其他項目不變",
+    "savedCopy": "已儲存到「{{workflow}}」，只有{{project}}使用"
+  },
+  "mapping": {
+    "issues_other": "{{count}} 個任務",
+    "noHandoff": "這樣移動不會觸發交接，也不會啟動運行。",
+    "switchTitle": "把「{{project}}」切換到「{{workflow}}」？",
+    "switchDescription_other": "{{project}} 共 {{count}} 個任務。只有狀態不在「{{workflow}}」裡的任務需要重新選擇狀態。",
+    "needsMapping_other": "需要映射 · {{count}} 個任務",
+    "unchanged_other": "其余 {{count}} 個任務的狀態（{{statuses}}）两個工作流都有，保持不變。",
+    "switchNote": "切換是管理操作：不會觸發交接，也不會啟動數字員工，負責人保持不變。",
+    "confirmCount_other": "切換並更新 {{count}} 個任務",
+    "confirmPlain": "切換",
+    "editTitle": "保存「{{workflow}}」？",
+    "editDescription": "使用這個工作流的項目裡，有任務處在被移除的狀態上。請為它們選擇新狀態，其他任務不變。",
+    "confirmSaveCount_other": "保存並更新 {{count}} 個任務",
+    "switched_other": "「{{project}}」已切換到「{{workflow}}」，{{count}} 個任務已更新狀態",
+    "nothingMoves": "所有任務的狀態两個工作流都有，保持不變。"
+  },
+  "project": {
+    "label": "工作流",
+    "pickerTitle": "選擇工作流",
+    "defaultBadge": "默認",
+    "usedByShort": "用於：{{names}}",
+    "usedByNobody": "暫無項目",
+    "manage": "管理工作流…"
+  },
+  "confirm": {
+    "title": "將 {{issue}} 移到「{{status}}」？",
+    "reassignRun": "負責人將從 {{from}} 改為 {{to}}，它會立即開始運行。",
+    "reassign": "負責人將從 {{from}} 改為 {{to}}。",
+    "sameHandlerRun": "負責人仍是 {{to}}，它會開始處理這一步。",
+    "unassigned": "未分配",
+    "runningTitle": "{{name}} 還在運行（已運行 {{duration}}）",
+    "stopLabel": "停止 {{name}} 的運行",
+    "stopHint": "已經提交的代碼和評論會保留。不停止的話，两個數字員工會同時處理這個任務。",
+    "queuedTitle": "{{name}} 的運行還在排隊",
+    "cancelQueuedLabel": "取消 {{name}} 排隊中的運行",
+    "queuedHint": "不取消的話，{{name}} 之後仍會開始處理這個任務。",
+    "briefToggle": "{{name}} 會收到的說明",
+    "confirm": "移到{{status}}",
+    "minutes_other": "{{count}} 分鐘",
+    "hours_other": "{{count}} 小時",
+    "underMinute": "不到 1 分鐘",
+    "error": "無法預覽這次交接"
+  },
+  "statuses": {
+    "title": "狀態庫",
+    "add": "新建狀態",
+    "createTitle": "新建狀態",
+    "editTitle": "編輯狀態",
+    "name": "名稱",
+    "namePlaceholder": "例如：Code Review",
+    "category": "分類",
+    "categoryLocked": "狀態創建後不能修改分類。",
+    "color": "顏色",
+    "description": "描述",
+    "descriptionPlaceholder": "這個狀態對團隊意味著什麼",
+    "created": "狀態已創建，工具和 API 裡用 {{key}} 引用。",
+    "builtin": "內置",
+    "builtinLocked": "內置狀態驅動系統行為，不能編輯或歸檔。",
+    "edit": "編輯",
+    "archive": "歸檔",
+    "archived": "狀態已歸檔",
+    "actions": "{{name}} 的操作",
+    "archiveTitle": "歸檔「{{name}}」？",
+    "archiveDesc": "歸檔後從看板和狀態選項中移除。還有任務（包括已完成和已取消的）在用、或有工作流列著它時會被拒絕。",
+    "usedBy_other": "· {{count}} 個工作流在用",
+    "unused": "· 未被工作流使用",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "reorder": "拖曳排序 {{name}}",
+    "nameTooLong": "名稱最多 {{max}} 個字。",
+    "descriptionTooLong": "描述最多 {{max}} 個字。"
+  },
+  "templates": {
+    "delivery": {
+      "name": "研發交付",
+      "summary": "開發、評審，再經過 QA 完成",
+      "statuses": {
+        "qa": "QA"
+      }
+    },
+    "content": {
+      "name": "內容生產",
+      "summary": "撰寫、編輯、排期發布",
+      "statuses": {
+        "drafting": "撰寫中",
+        "editing": "編輯中",
+        "scheduled": "已排期"
+      }
+    },
+    "community": {
+      "name": "社區維護",
+      "summary": "分診、回複、等待反饋",
+      "statuses": {
+        "triage": "待分診",
+        "replying": "回複中",
+        "waiting": "等待反饋"
+      }
+    }
+  },
+  "createHandoffHint": "建立後交給 {{name}}",
+  "handsOffTo": "交給 {{name}}",
+  "menu": {
+    "viewFlow": "查看完整流程",
+    "switch": "切換工作流程"
+  },
+  "flow": {
+    "title": "「{{workflow}}」工作流程",
+    "scopeOwn": "只有這個項目使用這個工作流程。",
+    "scopeShared_other": "{{count}} 個項目使用這個工作流程，它的交接對這些項目都生效。",
+    "noHandoffHere": "不交接"
+  },
+  "detail": {
+    "followsProject": "（跟隨項目）",
+    "cardTitle": "「{{workflow}}」· 跟隨項目「{{project}}」"
+  }
+}

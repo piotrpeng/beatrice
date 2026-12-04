@@ -1,0 +1,242 @@
+{
+  "bar": "Saved views",
+  "all": "All issues",
+  "personal": "Personal",
+  "team": "Team",
+  "shared": "Shared",
+  "save": "Save",
+  "saveAs": "Save as new view",
+  "saveView": "Save view",
+  "manage": "Manage views",
+  "saveTitle": "Save view",
+  "name": "View name",
+  "namePlaceholder": "e.g. Urgent bugs",
+  "shareWithTeam": "Share with the team",
+  "cancel": "Cancel",
+  "saveSubmit": "Save",
+  "manageTitle": "Manage views",
+  "reorder": "Drag to reorder: {{name}}",
+  "pin": "Pin to sidebar",
+  "unpin": "Unpin",
+  "delete": "Delete",
+  "deleteTitle": "Delete view?",
+  "deleteDescription": "\"{{name}}\" will be deleted for everyone who can see it.",
+  "deletePersonalDescription": "\"{{name}}\" will be deleted. This cannot be undone.",
+  "empty": "No saved views yet.",
+  "close": "Close",
+  "selectAll": "Select all",
+  "selectIssue": "Select {{id}}",
+  "mode": {
+    "table": "Table",
+    "swimlane": "Swimlanes",
+    "gantt": "Gantt"
+  },
+  "column": {
+    "title": "Title",
+    "identifier": "ID",
+    "status": "Status",
+    "priority": "Priority",
+    "assignee": "Assignee",
+    "labels": "Labels",
+    "project": "Project",
+    "start_date": "Start date",
+    "due_date": "Due date",
+    "created_at": "Created",
+    "updated_at": "Updated",
+    "child_progress": "Sub-issues",
+    "creator": "Creator"
+  },
+  "display": {
+    "label": "Display",
+    "swimlane": "Swimlanes by",
+    "showSubIssues": "Show sub-issues",
+    "columns": "Columns",
+    "cardProperties": "Card properties",
+    "hiddenColumns": "Visible columns",
+    "grouping": "Grouping",
+    "tableGrouping": "Grouping",
+    "group": {
+      "none": "None",
+      "status": "Status",
+      "assignee": "Assignee",
+      "project": "Project"
+    },
+    "hierarchy": "Hierarchy",
+    "hierarchyHint": "Show sub-issues indented under their parent",
+    "rowProperties": "Show in rows",
+    "shownStatuses": "Statuses shown",
+    "collapseEmpty": "Collapse empty columns"
+  },
+  "card": {
+    "priority": "Priority",
+    "description": "Description",
+    "assignee": "Assignee",
+    "startDate": "Start date",
+    "dueDate": "Due date",
+    "project": "Project",
+    "labels": "Labels",
+    "childProgress": "Sub-issue progress",
+    "updatedAgo": "Updated {{time}}",
+    "unassigned": "Unassigned"
+  },
+  "swimlane": {
+    "by": {
+      "assignee": "Assignee",
+      "project": "Project",
+      "parent": "Parent"
+    },
+    "none": {
+      "assignee": "No assignee",
+      "project": "No project",
+      "parent": "No parent issue"
+    },
+    "parentUnknown": "Parent issue not in this list"
+  },
+  "gantt": {
+    "zoom": "Zoom",
+    "day": "Day",
+    "week": "Week",
+    "month": "Month",
+    "issue": "Issue",
+    "undated": "No dates"
+  },
+  "filter": {
+    "property": "Properties",
+    "propertyValue": "Value of {{name}}",
+    "propertyValuePlaceholder": "Type a value, press Enter",
+    "noValue": "No value",
+    "date": "Date",
+    "dateField": {
+      "created": "Created",
+      "updated": "Updated"
+    },
+    "from": "From",
+    "to": "To",
+    "today": "Today",
+    "last3Days": "Last 3 days",
+    "last7Days": "Last 7 days",
+    "clear": "Clear",
+    "agentStatus": "Digital employee activity",
+    "idle": "Idle",
+    "working": "Agents working",
+    "subscribed": "Subscribed by me",
+    "clearOne": "Clear {{name}} filter",
+    "active": "Active filters",
+    "operator": "Match",
+    "op": {
+      "is": "is",
+      "contains": "contains",
+      "before": "before",
+      "after": "after"
+    },
+    "chip": {
+      "contains": "contains {{value}}",
+      "before": "before {{value}}",
+      "after": "after {{value}}"
+    },
+    "label": "Filter",
+    "workingCount_one": "{{count}} agent working",
+    "workingCount_other": "{{count}} agents working",
+    "workingIdle": "Agents working 0",
+    "workingHint": "Only issues an agent is working on",
+    "failed": "Run failed",
+    "failedCount_one": "{{count}} run failed",
+    "failedCount_other": "{{count}} runs failed",
+    "failedHint": "Only issues whose latest run failed",
+    "runsWorking_one": "{{count}} working",
+    "runsWorking_other": "{{count}} working",
+    "runsFailed_one": "{{count}} failed",
+    "runsFailed_other": "{{count}} failed",
+    "runsScopeNote": "current filter",
+    "runsScopeFiltered": "Counting only issues in the current filter",
+    "runsTitle": "Run status",
+    "runsWorkingSection": "Working",
+    "runsFailedSection": "Run failed",
+    "runsOnly": "Only these",
+    "runsLog": "Transcript",
+    "runsElapsed": "Running for {{time}}",
+    "issueCount_other": "{{count}} issues",
+    "issueCount_one": "{{count}} issue",
+    "archived": "Include archived"
+  },
+  "batch": {
+    "results": "View batch result",
+    "customProperties": "Custom properties",
+    "label": "Bulk actions",
+    "selected": "{{count}} selected",
+    "clear": "Clear selection",
+    "status": "Status",
+    "priority": "Priority",
+    "assignee": "Assignee",
+    "delete": "Delete",
+    "deleteTitle": "Delete {{count}} issues?",
+    "deleteDescription": "Permanently delete the {{count}} selected issues, their comments, and attachment links. Active runs will stop. Unselected sub-issues will become standalone issues.",
+    "deleteRestricted": "Some selected issues can't be deleted by you, so none will be deleted",
+    "updated": "Updated {{count}} issues",
+    "deleted": "Deleted {{count}} issues",
+    "outcomeSummary": "Updated {{updated}} · unchanged {{unchanged}} · skipped {{skipped}}",
+    "deletePartial": "Deleted {{deleted}} · skipped {{skipped}}",
+    "clearLabels": "Clear all labels",
+    "selectSkipped": "Select only skipped issues",
+    "writeFailed": "The operation did not complete for this issue."
+  },
+  "sort": {
+    "properties": "Properties"
+  },
+  "conflict": "Someone else edited this view — reopen it and try again",
+  "table": {
+    "toggleChildren": "Toggle sub-issues",
+    "rename": "Rename issue",
+    "addSubIssue": "Add sub-issue",
+    "resize": "Resize the {{column}} column"
+  },
+  "working": {
+    "badge": "Working",
+    "who": "{{names}} working on it"
+  },
+  "group": {
+    "emptyStatus": "No issues in this status",
+    "emptyGroup": "No issues in this group",
+    "add": "New issue in “{{name}}”",
+    "selectAll": "Select all in “{{name}}”",
+    "menu": "“{{name}}” column actions",
+    "hide": "Hide column",
+    "expand": "Expand “{{name}}” (no issues)",
+    "firstTask": "Create your first issue here",
+    "more_one": "{{count}} more column: {{names}}",
+    "more_other": "{{count}} more columns: {{names}}",
+    "scrollRight": "Scroll right",
+    "scrollLeft": "Scroll left"
+  },
+  "hidden": {
+    "count_one": "{{count}} issue in “{{names}}” hidden",
+    "count_other": "{{count}} issues in “{{names}}” hidden",
+    "show": "Unhide"
+  },
+  "saveViewMenu": "Save current view…",
+  "manageMenu": "Manage views…",
+  "paging": {
+    "loading": "Loading…",
+    "loadMoreFailed": "Failed to load more — retry",
+    "noMore": "No more"
+  },
+  "board": {
+    "emptyColumn": "No issues",
+    "orderedBy": "Board ordered by {{field}}",
+    "manualReorderHint": "Switch to Manual ordering to rearrange issues within a column.",
+    "dropHint": "Drop to hand to {{name}}",
+    "dropHintRun": "Drop to hand to {{name}} and start the run"
+  },
+  "workflow": {
+    "dropBlocked": "{{status}} isn't part of the {{name}} workflow"
+  },
+  "activity": {
+    "headerRuns_one": "{{count}} active run",
+    "headerRuns_other": "{{count}} active runs",
+    "headerQueued_one": "{{count}} queued run",
+    "headerQueued_other": "{{count}} queued runs",
+    "running": "Working",
+    "queued": "Queued",
+    "queuedWho": "{{names}} queued"
+  }
+}

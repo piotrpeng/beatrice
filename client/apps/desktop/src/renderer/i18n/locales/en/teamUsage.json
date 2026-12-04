@@ -1,0 +1,169 @@
+{
+  "page": {
+    "title": "Usage",
+    "refresh": "Refresh",
+    "range": "Time range",
+    "project": "Project",
+    "allProjects": "All projects",
+    "clearProject": "Clear the project filter",
+    "timezoneUpdated": "{{tz}} · updated {{time}}"
+  },
+  "tabs": {
+    "usage": "Overview",
+    "errors": "Errors"
+  },
+  "range": {
+    "days": "{{count}}d"
+  },
+  "kpi": {
+    "cost": "Cost · {{count}}d",
+    "tokens": "Tokens · {{count}}d",
+    "tokensHint": "{{input}} in · {{output}} out",
+    "time": "Run time · {{count}}d",
+    "timeHint": "{{runs}} runs",
+    "runs": "Runs · {{count}}d",
+    "runsHint": "{{failed}} failed · {{issues}} issues",
+    "title": "Totals",
+    "unpriced": "Not priced",
+    "unpricedHint": "The models used have no price configured, so cost counts as 0. Use Tokens and run time instead."
+  },
+  "trend": {
+    "title": "Trend",
+    "grain": "Granularity",
+    "metric": "Metric",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "cost": "Cost",
+    "tokens": "Tokens",
+    "time": "Time",
+    "runs": "Runs",
+    "series": {
+      "completed": "Succeeded",
+      "failed": "Failed",
+      "cancelled": "Stopped"
+    },
+    "empty": {
+      "cost": "No cost recorded in this period",
+      "tokens": "No tokens recorded in this period",
+      "time": "No run time recorded in this period",
+      "runs": "No runs in this period"
+    }
+  },
+  "leaderboard": {
+    "squads": "Squad usage",
+    "squad": "Squad",
+    "title": "By digital employee",
+    "empty": "No runs in this period.",
+    "employee": "Digital employee",
+    "cost": "Cost",
+    "tokens": "Tokens",
+    "time": "Run time",
+    "runs": "Runs",
+    "restricted": "Restricted employees",
+    "deleted": "Deleted employee",
+    "archived": "Archived",
+    "failed": "Failed",
+    "openEmployee": "Open the AI employee",
+    "relative": "Relative usage",
+    "sortLabel": "Compare by",
+    "showAll": "Show all",
+    "showLess": "Show less",
+    "countHint": "Showing {{visible}} / {{total}} digital employees"
+  },
+  "empty": {
+    "title": "No usage yet",
+    "projectTitle": "No runs in this project for the selected period",
+    "projectBody": "Try another time range, or go back to All projects to see the whole workspace."
+  },
+  "errors": {
+    "failed": "Failed runs · {{count}}d",
+    "failedHint": "out of {{total}} finished runs",
+    "rate": "Failure rate",
+    "affected": "Employees affected · {{count}}d",
+    "affectedHint": "Most: {{name}} · {{count}}",
+    "trend": "Failed runs over time",
+    "byReason": "By reason",
+    "byEmployee": "By digital employee",
+    "none": "No failures in this period.",
+    "colReason": "Reason",
+    "colFailed": "Failed",
+    "colRuns": "Runs",
+    "colRunsHint": "Finished runs in this period",
+    "showRuns": "List these failed runs",
+    "runsTitle": "Failed runs · {{filter}}",
+    "closeRuns": "Close the failed runs",
+    "runsHidden": "Not listed: {{parts}}.",
+    "runsEmpty": "None of these failed runs can be listed: {{parts}}.",
+    "noIssue": "Run outside a task",
+    "openRun": "Open the task",
+    "transcript": "Transcript",
+    "visibleOf": "{{shown}} of {{total}} viewable",
+    "hidden": {
+      "restricted_employee": "{{count}} by private AI employees you can't see",
+      "private_chat": "{{count}} in other people's private chats",
+      "deleted_chat": "{{count}} in deleted chats",
+      "limit": "{{count}} older ones past the list limit (200)"
+    },
+    "hiddenJoin": ", ",
+    "issueDeleted": "Issue deleted",
+    "chat": "Chat: {{title}}",
+    "untitledChat": "Untitled chat",
+    "openChat": "Open this chat",
+    "sortLabel": "Rank employees by",
+    "sortFailed": "Failures",
+    "sortRate": "Rate",
+    "mix": "Failure mix",
+    "mixCount": "{{count}} failed",
+    "smallSample": "Fewer than {{count}} runs — rate is indicative only"
+  },
+  "duration": {
+    "lessThanMinute": "<1 min",
+    "minutes": "{{m}} min",
+    "hoursMinutes": "{{h}} h {{m}} min",
+    "tick": {
+      "seconds": "{{n}} s",
+      "minutes": "{{n}} min",
+      "hours": "{{n}} h"
+    }
+  },
+  "status": {
+    "completed": "Completed",
+    "failed": "Failed",
+    "cancelled": "Cancelled"
+  },
+  "employee": {
+    "title": "Usage",
+    "cost": "Cost",
+    "tokens": "Tokens",
+    "runs": "Runs",
+    "time": "Run time",
+    "failed": "{{count}} failed",
+    "chart": "Daily cost",
+    "successRate": "Success rate",
+    "successHint": "Success rate counts completed and failed runs; stopped runs are excluded.",
+    "successUnavailable": "No completed or failed runs in this period, so there is no success rate.",
+    "avgDuration": "Avg. duration"
+  },
+  "reasons": {
+    "cancelled": "Cancelled",
+    "unclassified": "Unclassified",
+    "queued_expired": "Expired in queue",
+    "timeout": "Timed out",
+    "codex_semantic_inactivity": "No output for too long",
+    "resume_invalid": "Session could not be resumed",
+    "idle_watchdog": "Stopped as unresponsive",
+    "runtime_offline": "Node offline",
+    "runtime_recovery": "Interrupted by node restart",
+    "environment_prepare_failed": "Workspace preparation failed",
+    "agent_error_unknown": "Engine error",
+    "agent_error_context_overflow": "Context too long",
+    "agent_error_model_not_found_or_unavailable": "Model unavailable",
+    "agent_error_process_failure": "Engine process crashed",
+    "agent_error_provider_auth_or_access": "Provider auth error",
+    "agent_error_provider_capacity_or_rate_limit": "Provider rate limited",
+    "agent_error_provider_network": "Provider network error",
+    "agent_error_provider_quota_limit": "Model quota exhausted",
+    "agent_error_provider_server_error": "Provider server error",
+    "quota_window_exhausted": "{{appName}} 5-hour quota used up"
+  }
+}

@@ -1,0 +1,7 @@
+deploy/systemd/* text eol=lf
+# 沙箱里的包装脚本靠 shebang 起解释器：带上 CRLF 后内核会去找名叫
+# "sh\r" 的解释器，execvp 直接 ENOENT，表现为节点启动沙箱自检失败。
+# Windows 检出必须强制 LF。
+*.sh text eol=lf
+server/shared/awb_common/libexec/* text eol=lf
+acceptance/上线测试/team-launch/执行记录/截图/*.png filter=lfs diff=lfs merge=lfs -text

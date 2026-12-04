@@ -1,0 +1,69 @@
+/* 团队空间页：列表页的风险列，详情页的页头、风险条、弹窗表单。 */
+.team-failed { color: var(--bad-fg); }
+.team-risks { display: flex; flex-direction: column; gap: 2px; }
+.team-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; }
+.team-head .ava.lg { width: 41px; height: 41px; font-size: 17.5px; }
+.team-head-id { min-width: 0; flex: 1 1 206px; }
+.team-head-act { display: flex; align-items: center; gap: 7px; margin-left: auto; }
+.team-title { margin: 0; font-size: 19px; font-weight: 600; line-height: 26px; color: var(--t1); overflow-wrap: anywhere; }
+.team-meta { display: flex; flex-wrap: wrap; margin-top: 3px; font-size: 12.5px; color: var(--t3); }
+.team-meta > span + span::before { content: "·"; margin: 0 7px; color: var(--t4); }
+.team-risk-box { display: flex; flex-direction: column; gap: 7px; }
+.team-banner { display: flex; align-items: center; gap: 7px; padding: 2px 0 2px 10px; border-left: 2px solid var(--line-strong); font-size: 12.5px; color: var(--t2); }
+.team-modal-form { display: flex; flex-direction: column; gap: 9px; }
+.team-modal-form label { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--t2); }
+.team-modal-form select { width: 100%; }
+.team-modal-form p { margin: 0; font-size: 12.5px; }
+.ent-foot b { font-weight: 600; color: var(--t1); }
+.ent-kv .team-failed { font-size: 12.5px; font-weight: 500; }
+
+.ent-go { flex: none; align-self: center; margin-left: 2px; font-size: 16px; line-height: 1; color: var(--t5); transition: color .15s, transform .15s; }
+button.ent:hover .ent-go { color: var(--t2); transform: translateX(2px); }
+/* 团队空间：近 7 天对比 */
+.team-cmp { display: flex; flex-direction: column; margin: -5px -7px; }
+.team-cmp-row { display: grid; grid-template-columns: minmax(103px, 1fr) minmax(0, 2fr) 103px minmax(0, 1.4fr) 77px; align-items: center; gap: 14px; min-height: 38px; padding: 0 7px; border: 0; border-radius: var(--r-sm); background: none; color: var(--t2); font-size: 12.5px; font-weight: 400; text-align: left; white-space: nowrap; }
+button.team-cmp-row:hover:not(:disabled) { background: var(--hover-soft); }
+.team-cmp-row.th { min-height: 28px; font-size: 11.5px; color: var(--t4); }
+.team-cmp-row .r { text-align: right; }
+.team-cmp-name { overflow: hidden; text-overflow: ellipsis; color: var(--t1); font-weight: 500; }
+.team-cmp-bar { display: flex; gap: 2px; height: 7px; border-radius: 3px; background: var(--chip); overflow: hidden; }
+.team-cmp-bar.thin { flex: 1; height: 5px; }
+.team-cmp-bar i { display: block; height: 100%; border-radius: 3px; }
+.team-cmp-bar i.ok { background: var(--ok); } .team-cmp-bar i.bad { background: var(--bad); } .team-cmp-bar i.info { background: var(--d3); }
+.team-cmp-tok { display: flex; align-items: center; gap: 9px; }
+.team-cmp-tok .num { min-width: 55px; text-align: right; }
+
+/* 工位看板 */
+.seats { display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; }
+.seat-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.seat { --tc: var(--t4); width: 22px; height: 22px; display: grid; place-items: center; flex: none; border-radius: 6px; font-size: 11px; font-weight: 600; color: var(--t2); background: var(--chip); position: relative; }
+.seat::after { content: ''; position: absolute; right: -2px; bottom: -2px; width: 6px; height: 6px; border-radius: 50%; background: var(--tc); box-shadow: 0 0 0 2px var(--card); }
+.seat.busy { --tc: var(--ok); }
+.seat.ready { --tc: var(--t4); } .seat.idle { --tc: var(--c-amber); } .seat.stuck { --tc: var(--bad-fg); } .seat.archived { --tc: transparent; opacity: .55; }
+DELETE
+.seat-sum { color: var(--t3); }
+.seat-issues { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.seat-issues button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 22px minmax(69px, auto) minmax(52px, auto) auto minmax(0, 1fr); align-items: center; gap: 9px; padding: 5px 7px; border-radius: 7px; cursor: pointer; font-size: 12.5px; }
+.seat-issues button:hover { background: var(--hover-soft); }
+.seat-issues button > * { min-width: 0; }
+.seat-why { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; color: var(--t3); }
+.seat-issues-h { margin: 12px 0 0; font-size: 11.5px; color: var(--t3); }
+.seat-issues { margin-top: 5px; }
+
+/* 团队详情：工位卡 */
+.seat-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(198px, 1fr)); gap: 9px; }
+.seat-card { --tc: var(--t4); display: flex; flex-direction: column; gap: 7px; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); color: inherit; text-decoration: none; transition: border-color .15s; }
+.seat-card:hover { border-color: var(--line-strong); }
+.seat-card.busy { --tc: var(--ok); } .seat-card.idle { --tc: var(--c-amber); } .seat-card.stuck { --tc: var(--bad-fg); border-color: color-mix(in srgb, var(--bad-fg) 30%, var(--line)); }
+.seat-card-top { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.seat-card-top .seat { width: 28px; height: 28px; border-radius: 8px; font-size: 12.5px; }
+.seat-card-top .seat::after { content: none; }
+.seat-card-id { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.seat-card-id b { font-size: 13px; font-weight: 600; color: var(--t1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.seat-card-id small { font-size: 11px; color: var(--t3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.seat-card-why { font-size: 11.5px; color: var(--t2); }
+.seat-card-runs { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--t3); }
+.seat-card-runs b { font-family: var(--font-num); color: var(--t1); }
+.seat-card-track { height: 3px; border-radius: 2px; background: var(--chip); overflow: hidden; }
+.seat-card-track i { display: block; height: 100%; background: var(--d2); border-radius: 2px; }
+.seat-card-foot { display: flex; justify-content: space-between; gap: 7px; padding-top: 7px; border-top: 1px solid var(--line-soft); font-size: 11px; color: var(--t3); }

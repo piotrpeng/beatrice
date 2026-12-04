@@ -1,0 +1,79 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+client/node_modules/
+server/admin-ui/node_modules/
+# 目录改名前（awb_server → control-plane/execution-node）留在本机的旧产物：
+# 已不参与任何构建，忽略掉免得混进 status。Admin UI 现在的产物在
+# server/control-plane/awb_cp/static/admin/ 下，是有意入仓的，不要加规则去盖它。
+server/awb_server/
+.zcode/plans/
+
+# Local brand asset previews and intermediate image exports
+assets/brand/**/preview-*
+assets/brand/**/inspect-*
+assets/brand/**/*-cut-isnet-*
+assets/brand/**/*-cut-u2net*
+assets/brand/login-ocr-*
+assets/brand/login-up-*
+assets/brand/**/*-preview*.png
+data/
+# 内网离线迁移导出包（大体积，勿提交）
+migration-export/
+migration-export.zip
+*.log
+.env
+.env.*
+!.env.example
+
+# 用户上传的临时文件
+uploads/
+# Electron 崩溃时产生的 core dump
+core.*
+!server/control-plane/awb_cp/team/core.py
+# 发版产物统一目录（安装包/热更包/离线镜像，大体积，勿提交）
+/release/
+# Cindy 上游参照 worktree（git worktree 检出，勿提交）
+/.cindy-upstream/
+# 产品托管的会话工作树（改名前的 .cindy-worktrees 仍可能存在，勿提交）
+/.kwork-worktrees/
+/.cindy-worktrees/
+# 手工任务 worktree（见 AGENTS.md「任务走 worktree」）
+/.task-worktrees/
+
+# Buzz 参照源码（频道能力的设计蓝本，独立 clone，勿提交）
+/.multica-upstream/
+
+# Claude Code 本地设置(含机器相关 PATH),不入库
+.claude/settings.local.json
+
+# 本机调试/打包残留，不入库
+/package.json
+/run-dev.bat
+/build-done.flag
+/BackgroundTasksBody-*.js
+/client/dev-*.err
+/client/dev-*.out
+/client/probe.txt
+/client/tc.err
+/deploy/docker/build-*.err
+# 预置的 codex 二进制（大体积，走传输不进 git；见开发手册-远程测试机）
+/scripts/_cdp_*.py
+/assets/brand/*.png
+/assets/brand/*-preview.html
+.pytest_cache/
+
+# SSH 走查本机驱动、lab token 与结果，不入库
+/.ssh-walkthrough*
+/.ssh-walk-*
+/.extract-events.mjs
+
+# 本机临时的抓取 / 探测产物，不入库
+/.tmp_*
+/client/.tmp_*
+.zcodeignore
+/r2.txt
+/resp.txt
+/report.xml

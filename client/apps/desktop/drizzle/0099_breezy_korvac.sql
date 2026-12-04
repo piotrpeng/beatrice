@@ -1,0 +1,1 @@
+ALTER TABLE `subagent_runs` ADD `agent_name` text;

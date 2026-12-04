@@ -1,0 +1,13 @@
+/**
+ * 右侧栏 tab 持久化上限 —— main(权威校验)与 renderer(写入前预检)共用同一常量,
+ * 避免跨进程两份定义漂移。单行 tab state JSON 序列化字节上限。
+ */
+// Modified by the Kwork project.
+export const MAX_STATE_JSON_BYTES = 16 * 1024;
+
+/** A browser tab can be shown in a host sidebar while belonging to its auxiliary chat. */
+export function browserTabAutomationSessionId(state: unknown): string | undefined {
+  if (!state || typeof state !== 'object') return undefined;
+  const id = (state as { automationSessionId?: unknown }).automationSessionId;
+  return typeof id === 'string' && id !== '' ? id : undefined;
+}

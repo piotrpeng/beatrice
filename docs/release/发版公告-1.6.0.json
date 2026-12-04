@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "contentByLocale": {
+    "zh-CN": {
+      "intro": "本次更新带来额度叫停与自动续跑、侧栏额度入口、Claude 生图、协同模式开放等能力，并修复了会话续接、用量记账、协同派单和会话卡顿等一批问题；需配合服务端 1.6.0 使用。",
+      "topics": [
+        {
+          "id": "quota-stop-running-agents",
+          "category": "feature",
+          "title": "AWB 账号额度用完时，正在运行的 Agent 会被叫停，不再继续消耗额度"
+        },
+        {
+          "id": "quota-auto-resume",
+          "category": "feature",
+          "title": "额度耗尽暂停的会话会提示原因，额度恢复后自动续跑，可在设置里关闭"
+        },
+        {
+          "id": "subscription-account-pool",
+          "category": "feature",
+          "title": "节点配置多个订阅账号时，会话自动分到剩余额度最多的账号，用完后自动切换"
+        },
+        {
+          "id": "account-profile-edit",
+          "category": "feature",
+          "title": "AWB 账号可在设置里修改显示名和头像，换电脑登录后仍保留"
+        },
+        {
+          "id": "sidebar-quota-entry",
+          "category": "feature",
+          "title": "侧栏底部新增额度入口，不进会话也能查看 Claude 与 Codex 的剩余额度"
+        },
+        {
+          "id": "claude-image-generation",
+          "category": "feature",
+          "title": "Claude 会话在节点开通 Codex 订阅时可直接生成和修改图片，图片显示在消息流里"
+        },
+        {
+          "id": "collab-mode",
+          "category": "feature",
+          "title": "协同模式开放给 AWB 与 SSH 项目：Lead 可把任务派给另一引擎的 Worker，Worker 完成后回报；协同面板里可修改 Worker 的角色和标识、查看和管理排队消息、切换 Agent 与模型、发送图片，新建 Worker 时可选择项目目录和源分支"
+        },
+        {
+          "id": "mermaid-lightbox-export",
+          "category": "improvement",
+          "title": "聊天里的 Mermaid 图放大后可下载 PNG、SVG 和源码"
+        },
+        {
+          "id": "markdown-table-expand",
+          "category": "improvement",
+          "title": "聊天里的 Markdown 表格可展开成大窗，点表头排序、筛选行，并复制为 CSV 或 Markdown"
+        },
+        {
+          "id": "global-select-field",
+          "category": "improvement",
+          "title": "桌面端下拉框统一为同一套外观，各设置页的交互保持一致"
+        },
+        {
+          "id": "subscription-usage-backoff",
+          "category": "improvement",
+          "title": "订阅用量被限流或重置时保留已有数值并自动退避，不再反复请求"
+        },
+        {
+          "id": "avatar-rounded-square",
+          "category": "improvement",
+          "title": "个人头像统一为圆角方形，上传时可在弹窗里裁剪；侧栏账号卡仍为圆形"
+        },
+        {
+          "id": "update-notice-bullets",
+          "category": "improvement",
+          "title": "版本更新公告的每条标题前都带圆点，长标题折行也能分清条目"
+        },
+        {
+          "id": "session-reclaim-keep-background",
+          "category": "fix",
+          "title": "节点按空闲时长回收会话时，仍有后台任务在跑的会话不再被提前结束"
+        },
+        {
+          "id": "claude-reclaimed-idle-order",
+          "category": "fix",
+          "title": "节点回收空闲的 Claude 会话后，它不再被顶到侧栏最上面，时间也不再显示成「刚刚」"
+        },
+        {
+          "id": "subagent-model-pin",
+          "category": "fix",
+          "title": "订阅模式下子 agent 指定 sonnet 或 haiku 时，按所选模型运行"
+        },
+        {
+          "id": "subagent-reply-no-split",
+          "category": "fix",
+          "title": "后台子 agent 回话时，主 agent 正在输出的一句话不再被切成两条消息"
+        },
+        {
+          "id": "tok-speed-spike",
+          "category": "fix",
+          "title": "工具调用后输出一次性到达时，实时速度不再冲到几千 tok/s"
+        },
+        {
+          "id": "claude-subscription-revoked",
+          "category": "fix",
+          "title": "Claude 订阅登录被撤销后不再每 5 分钟反复重试，改为冷却一天"
+        },
+        {
+          "id": "awb-context-window",
+          "category": "fix",
+          "title": "AWB 会话的上下文圆环和切模型容量按服务端模型信息计算，新 Claude 模型不再按 128K 估算"
+        },
+        {
+          "id": "awb-model-effort",
+          "category": "fix",
+          "title": "定时任务和 AWB Claude 会话的推理强度档位按服务端模型目录显示，不再沿用旧档位"
+        },
+        {
+          "id": "awb-session-start-catalog",
+          "category": "fix",
+          "title": "AWB 会话附着时先读取服务端模型目录，换账号后模型列表不再回落到本地旧目录"
+        },
+        {
+          "id": "session-detail-query",
+          "category": "fix",
+          "title": "消息很多或预览尚未回填的会话打开时不再卡顿，消息数、预览和标签恢复正常"
+        },
+        {
+          "id": "turn-end-interrupt-banner",
+          "category": "fix",
+          "title": "任务正常回复完成后不再闪出「应用退出已被中断」提示条"
+        },
+        {
+          "id": "main-process-stall",
+          "category": "fix",
+          "title": "会话多时应用不再周期性卡顿，启动时清理历史会话不再卡住界面"
+        },
+        {
+          "id": "codex-daemon-uid",
+          "category": "fix",
+          "title": "节点重建或重装导致账号用户 ID 变化后，Codex 会话仍能正常启动"
+        },
+        {
+          "id": "resume-after-disconnect",
+          "category": "fix",
+          "title": "第一轮还没结束就断开的会话，之后发消息能接回原对话，不再悄悄开一条新对话"
+        },
+        {
+          "id": "resume-failure-no-silent-new",
+          "category": "fix",
+          "title": "会话续接信息读取失败时，发送会直接报错让用户重发，不再开一条没有上下文的新对话"
+        },
+        {
+          "id": "composer-list-quote",
+          "category": "fix",
+          "title": "在列表项里用「添加到当前任务」引用选中文本时，引用不再跳出列表"
+        },
+        {
+          "id": "codex-image-stream",
+          "category": "fix",
+          "title": "Codex 生成的图片稳定显示在消息流中，不再偶发读到未写完的文件"
+        },
+        {
+          "id": "tool-use-duplicate-rows",
+          "category": "fix",
+          "title": "生成图片等工具调用重复到达时，消息流不再出现两行"
+        },
+        {
+          "id": "image-load-failure",
+          "category": "fix",
+          "title": "图片加载失败时区分「正在加载」「暂时无法显示」「已丢失」，流式结束后自动重试"
+        },
+        {
+          "id": "personal-quota-window",
+          "category": "fix",
+          "title": "个人 5 小时额度改为发送消息时开窗，不发消息就不推进，重置时间只在开窗后出现"
+        },
+        {
+          "id": "usage-node-restart",
+          "category": "fix",
+          "title": "节点重启时尚未绑定会话的用量记录不再丢失"
+        },
+        {
+          "id": "usage-after-engine-switch",
+          "category": "fix",
+          "title": "会话换过引擎后，用量和额度照常记账，不再整段丢失"
+        },
+        {
+          "id": "usage-model-short-name",
+          "category": "fix",
+          "title": "用量面板里 Fable 等新模型族显示缩写，与其他模型一致"
+        },
+        {
+          "id": "codex-stop-subagents",
+          "category": "fix",
+          "title": "Codex 主任务点「停止」后，它的子代理一并停止，不再继续跑工具"
+        },
+        {
+          "id": "codex-desktop-tools",
+          "category": "fix",
+          "title": "Claude 订阅没有有效凭证时，Codex 会话的桌面工具不再整组缺失"
+        },
+        {
+          "id": "remote-helper-drift",
+          "category": "fix",
+          "title": "协同和记忆都关闭时，SSH 远程 Codex 会话不再每次发送都重复注入 helper"
+        },
+        {
+          "id": "side-chat-engine-switch",
+          "category": "fix",
+          "title": "辅助对话切换过引擎后不再拿宿主会话分叉，避免卡在「no rollout found」"
+        },
+        {
+          "id": "pi-ssh-draft-hint",
+          "category": "fix",
+          "title": "在 SSH 远程项目上发送 Pi 草稿时直接提示不支持，不再建了会话却起不来"
+        },
+        {
+          "id": "session-delete-worktree-guard",
+          "category": "fix",
+          "title": "删除或归档会话时，若 Agent 关不掉，它的工作目录会保留，不再被误删"
+        },
+        {
+          "id": "credential-file-confirm",
+          "category": "fix",
+          "title": "Agent 读取 .key、.pfx 私钥文件前会先请求确认，不再被自动放行"
+        },
+        {
+          "id": "windows-exdev-fallback",
+          "category": "fix",
+          "title": "Windows 上被加密或杀毒软件拦截同目录重命名时，登录状态和缓存仍能保存，冷启动登录不再失败"
+        },
+        {
+          "id": "i18n-fixes",
+          "category": "fix",
+          "title": "英文、繁中、日文、韩文界面不再出现裸 key，韩文端点清单标题改为 Kwork"
+        },
+        {
+          "id": "plugin-add-dialog-scrim",
+          "category": "fix",
+          "title": "添加插件包弹窗点外部不再关闭，避免丢失填到一半的表单"
+        },
+        {
+          "id": "project-order-menu",
+          "category": "fix",
+          "title": "项目排序菜单与列表显示一致，单机视图不再被折成自定义排序"
+        },
+        {
+          "id": "collab-fixes",
+          "category": "fix",
+          "title": "协同派单、排队、停止与回报等环节的问题修复：派单不再卡死，失败的派单和停止状态正确回滚，通知直达所属账号与 Worker 消息，分离侧栏的协同 tab 不再崩溃"
+        }
+      ]
+    },
+    "en": {
+      "intro": "This update adds quota stop and auto-resume, a sidebar quota entry, Claude image generation and collaboration mode for AWB and SSH projects, while fixing session resume, usage metering, collaboration dispatch and session stalls. Requires server 1.6.0.",
+      "topics": [
+        {
+          "id": "quota-stop-running-agents",
+          "category": "feature",
+          "title": "When an AWB account runs out of quota, running agents are stopped and stop consuming quota"
+        },
+        {
+          "id": "quota-auto-resume",
+          "category": "feature",
+          "title": "Sessions paused by quota show the reason and resume automatically after quota recovers; this can be turned off in Settings"
+        },
+        {
+          "id": "subscription-account-pool",
+          "category": "feature",
+          "title": "When a node has several subscription accounts, sessions go to the account with the most remaining quota and switch automatically when it runs out"
+        },
+        {
+          "id": "account-profile-edit",
+          "category": "feature",
+          "title": "AWB accounts can edit their display name and avatar in Settings, and the changes persist across devices"
+        },
+        {
+          "id": "sidebar-quota-entry",
+          "category": "feature",
+          "title": "A quota entry at the bottom of the sidebar shows Claude and Codex remaining quota without opening a session"
+        },
+        {
+          "id": "claude-image-generation",
+          "category": "feature",
+          "title": "Claude sessions can generate and edit images when the node has a Codex subscription, and images appear in the message stream"
+        },
+        {
+          "id": "collab-mode",
+          "category": "feature",
+          "title": "Collaboration mode is open to AWB and SSH projects: a Lead can hand work to a Worker on the other engine, and the Worker reports back when done; in the collaboration panel you can edit a Worker's role and name, view and manage queued messages, switch agent and model, send images, and choose a project directory and source branch when creating a Worker"
+        },
+        {
+          "id": "mermaid-lightbox-export",
+          "category": "improvement",
+          "title": "Enlarged Mermaid diagrams in chat can be downloaded as PNG, SVG or source"
+        },
+        {
+          "id": "markdown-table-expand",
+          "category": "improvement",
+          "title": "Markdown tables in chat can be expanded, sorted by header, filtered by row, and copied as CSV or Markdown"
+        },
+        {
+          "id": "global-select-field",
+          "category": "improvement",
+          "title": "Dropdowns across the desktop app share one appearance and behave consistently across settings pages"
+        },
+        {
+          "id": "subscription-usage-backoff",
+          "category": "improvement",
+          "title": "When subscription usage is rate-limited or reset, existing values are kept and retries back off instead of repeating"
+        },
+        {
+          "id": "avatar-rounded-square",
+          "category": "improvement",
+          "title": "Personal avatars are now rounded squares, and can be cropped in a dialog on upload; the sidebar account card stays circular"
+        },
+        {
+          "id": "update-notice-bullets",
+          "category": "improvement",
+          "title": "Each item in the update notice now has a bullet before its title, so items stay distinct when titles wrap"
+        },
+        {
+          "id": "session-reclaim-keep-background",
+          "category": "fix",
+          "title": "When a node reclaims idle sessions, sessions with background tasks still running are no longer ended early"
+        },
+        {
+          "id": "claude-reclaimed-idle-order",
+          "category": "fix",
+          "title": "After a node reclaims an idle Claude session, it no longer jumps to the top of the sidebar or shows as 'just now'"
+        },
+        {
+          "id": "subagent-model-pin",
+          "category": "fix",
+          "title": "In subscription mode, sub-agents set to sonnet or haiku run on the chosen model"
+        },
+        {
+          "id": "subagent-reply-no-split",
+          "category": "fix",
+          "title": "When a background sub-agent replies, a sentence the main agent is streaming is no longer split into two messages"
+        },
+        {
+          "id": "tok-speed-spike",
+          "category": "fix",
+          "title": "When output arrives all at once after a tool call, the live speed no longer spikes to thousands of tok/s"
+        },
+        {
+          "id": "claude-subscription-revoked",
+          "category": "fix",
+          "title": "After a Claude subscription login is revoked, retries no longer repeat every 5 minutes; they back off for a day"
+        },
+        {
+          "id": "awb-context-window",
+          "category": "fix",
+          "title": "AWB session context ring and model-switch capacity use server model data, so newer Claude models are no longer estimated at 128K"
+        },
+        {
+          "id": "awb-model-effort",
+          "category": "fix",
+          "title": "Reasoning effort levels for scheduled tasks and AWB Claude sessions follow the server model catalog instead of stale local data"
+        },
+        {
+          "id": "awb-session-start-catalog",
+          "category": "fix",
+          "title": "AWB sessions read the server model catalog when attaching, so the model list no longer falls back to stale local data after switching accounts"
+        },
+        {
+          "id": "session-detail-query",
+          "category": "fix",
+          "title": "Sessions with many messages, or whose previews have not loaded, no longer stall on open; message counts, previews and tags recover"
+        },
+        {
+          "id": "turn-end-interrupt-banner",
+          "category": "fix",
+          "title": "A normal reply that completes no longer briefly shows the 'interrupted by app exit' banner"
+        },
+        {
+          "id": "main-process-stall",
+          "category": "fix",
+          "title": "The app no longer stalls periodically with many sessions, and cleaning up old sessions at startup no longer freezes the window"
+        },
+        {
+          "id": "codex-daemon-uid",
+          "category": "fix",
+          "title": "After a node is rebuilt or reinstalled and the account user ID changes, Codex sessions still start normally"
+        },
+        {
+          "id": "resume-after-disconnect",
+          "category": "fix",
+          "title": "A session disconnected before its first turn finished now resumes the original conversation when you send again, instead of silently starting a new one"
+        },
+        {
+          "id": "resume-failure-no-silent-new",
+          "category": "fix",
+          "title": "If session resume information cannot be read, sending now reports an error and asks you to retry, instead of starting a new session without context"
+        },
+        {
+          "id": "composer-list-quote",
+          "category": "fix",
+          "title": "Quoting selected text from a list item with 'Add to current task' no longer breaks out of the list"
+        },
+        {
+          "id": "codex-image-stream",
+          "category": "fix",
+          "title": "Images generated by Codex reliably appear in the message stream, instead of occasionally reading a file that is still being written"
+        },
+        {
+          "id": "tool-use-duplicate-rows",
+          "category": "fix",
+          "title": "When tool calls such as image generation arrive twice, the message stream no longer shows two rows"
+        },
+        {
+          "id": "image-load-failure",
+          "category": "fix",
+          "title": "Image loading failures now distinguish loading, temporarily unavailable and lost, and retry automatically after streaming ends"
+        },
+        {
+          "id": "personal-quota-window",
+          "category": "fix",
+          "title": "The personal 5-hour quota window starts when you send a message and does not advance without one; the reset time appears only after the window opens"
+        },
+        {
+          "id": "usage-node-restart",
+          "category": "fix",
+          "title": "Usage records for sessions not yet linked are no longer lost when a node restarts"
+        },
+        {
+          "id": "usage-after-engine-switch",
+          "category": "fix",
+          "title": "Usage and quota keep being recorded after a session switches engines, instead of being dropped"
+        },
+        {
+          "id": "usage-model-short-name",
+          "category": "fix",
+          "title": "Newer model families such as Fable now use short names in the usage panel, consistent with other models"
+        },
+        {
+          "id": "codex-stop-subagents",
+          "category": "fix",
+          "title": "Stopping a Codex main task now also stops its sub-agents, which no longer keep running tools"
+        },
+        {
+          "id": "codex-desktop-tools",
+          "category": "fix",
+          "title": "When the Claude subscription has no valid credentials, the desktop tools for Codex sessions are no longer missing as a group"
+        },
+        {
+          "id": "remote-helper-drift",
+          "category": "fix",
+          "title": "With both collaboration and memory off, SSH remote Codex sessions no longer re-inject the helper on every send"
+        },
+        {
+          "id": "side-chat-engine-switch",
+          "category": "fix",
+          "title": "A side chat that switched engines no longer forks the host session, which could get stuck at 'no rollout found'"
+        },
+        {
+          "id": "pi-ssh-draft-hint",
+          "category": "fix",
+          "title": "Sending a Pi draft in an SSH remote project now shows a not-supported notice, instead of creating a session that fails to start"
+        },
+        {
+          "id": "session-delete-worktree-guard",
+          "category": "fix",
+          "title": "When an agent cannot be shut down while deleting or archiving a session, its working directory is kept instead of removed"
+        },
+        {
+          "id": "credential-file-confirm",
+          "category": "fix",
+          "title": "Agents now ask for confirmation before reading .key and .pfx private key files instead of allowing them automatically"
+        },
+        {
+          "id": "windows-exdev-fallback",
+          "category": "fix",
+          "title": "On Windows, when encryption or antivirus software blocks a same-folder rename, login state and caches are still saved and cold-start login no longer fails"
+        },
+        {
+          "id": "i18n-fixes",
+          "category": "fix",
+          "title": "English, Traditional Chinese, Japanese and Korean interfaces no longer show raw keys, and the Korean endpoint list title now says Kwork"
+        },
+        {
+          "id": "plugin-add-dialog-scrim",
+          "category": "fix",
+          "title": "Clicking outside the Add Plugin Package dialog no longer closes it and loses a half-filled form"
+        },
+        {
+          "id": "project-order-menu",
+          "category": "fix",
+          "title": "The project sort menu matches the project list, and the single-machine view is no longer folded into custom order"
+        },
+        {
+          "id": "collab-fixes",
+          "category": "fix",
+          "title": "Fixes across collaboration dispatch, queuing, stopping and reporting: dispatch no longer deadlocks, failed dispatches and stop states roll back correctly, notifications open the owning account and Worker message, and the collaboration tab in a detached sidebar no longer crashes"
+        }
+      ]
+    }
+  }
+}

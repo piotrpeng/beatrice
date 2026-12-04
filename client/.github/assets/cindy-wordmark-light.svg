@@ -1,0 +1,6 @@
+<!-- Modified by the Kwork project. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="KWORK">
+  <text x="40" y="220" font-family="Arial Black, Arial, sans-serif" font-size="180" font-weight="700" fill="#040303" letter-spacing="-4">KWORK</text>
+  <polygon points="95,90 165,160 95,230 125,160" fill="#F70121"/>
+  <rect x="1120" y="210" width="40" height="40" fill="#F70121"/>
+</svg>

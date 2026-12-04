@@ -1,0 +1,2 @@
+ALTER TABLE `sessions` ADD `awb_session_id` text;--> statement-breakpoint
+UPDATE `sessions` SET `awb_session_id` = trim(substr(trim(`sdk_session_id`), 5)) WHERE trim(`sdk_session_id`) LIKE 'awb:sess%';

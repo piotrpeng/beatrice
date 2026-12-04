@@ -1,0 +1,288 @@
+{
+  "title": "Skills",
+  "new": "New skill",
+  "search": "Search skills",
+  "noMatch": "No skills match your search",
+  "empty": {
+    "title": "No skills yet",
+    "description": "A skill is a reusable way of working for your digital employees. Create one, or import it from this computer or a URL."
+  },
+  "table": {
+    "name": "Name",
+    "usedBy": "Digital employees",
+    "source": "Source",
+    "createdBy": "Created by",
+    "updated": "Updated",
+    "select": "Select {{name}}",
+    "selectAll": "Select all",
+    "created": "Created",
+    "rowMenu": "Actions for {{name}}"
+  },
+  "origin": {
+    "manual": "Created in {{appName}}",
+    "github": "GitHub",
+    "skills_sh": "Skills.sh",
+    "clawhub": "ClawHub",
+    "runtime_local": "Copied from a workspace",
+    "solo": "Copy from Solo"
+  },
+  "provider": {
+    "claude": "Claude Code",
+    "codex": "Codex",
+    "agents": "Shared (.agents)"
+  },
+  "fields": {
+    "name": "Name",
+    "description": "Description",
+    "content": "SKILL.md",
+    "nameTooLong": "The name can be up to {{max}} characters."
+  },
+  "common": {
+    "cancel": "Cancel"
+  },
+  "create": {
+    "methodHelp": {
+      "manual": "Start with a SKILL.md template.",
+      "local": "Select a folder or packaged skill.",
+      "url": "Import a supported skill link.",
+      "machine": "Copy an installed skill on this computer.",
+      "solo": "Copy a skill from your personal space.",
+      "employee": "Copy a skill from an employee you own."
+    },
+    "title": "New skill",
+    "back": "Back",
+    "manual": {
+      "title": "Create manually",
+      "contentPlaceholder": "When to use this skill, what to check first, the steps, how to deliver results…",
+      "submit": "Create",
+      "created": "Skill created",
+      "template": "## When to use\n\nWhen this skill applies.\n\n## Check before starting\n\n- \n\n## Steps\n\n1. \n\n## Deliverable\n\nHow results should be handed in.\n\n## When to stop and ask\n\nSituations where the agent should stop and check with a person.\n",
+      "contentRequired": "SKILL.md can't be empty"
+    },
+    "local": {
+      "submitMany": "Import {{count}} skills",
+      "title": "Import from this computer",
+      "chooseFolder": "Choose folder…",
+      "choose": "Choose .zip / .skill…",
+      "uploading": "Uploading…",
+      "none": "No file chosen",
+      "submit": "Import"
+    },
+    "url": {
+      "title": "Import from URL",
+      "label": "URL",
+      "supported": "Supported: github.com, skills.sh, clawhub.ai.",
+      "submit": "Import",
+      "importing": "Importing…"
+    },
+    "machine": {
+      "title": "Copy from this computer",
+      "scanning": "Scanning…",
+      "empty": "No skills found on this computer.",
+      "submit": "Copy"
+    },
+    "solo": {
+      "title": "Copy from Solo",
+      "scanning": "Loading…",
+      "empty": "No skills in your Solo yet.",
+      "submit": "Copy"
+    },
+    "employee": {
+      "title": "Copy from a digital employee",
+      "employee": "Digital employee",
+      "pick": "Choose a digital employee",
+      "noneOwned": "Only digital employees you own can be copied from.",
+      "empty": "No skills found in this workspace.",
+      "submit": "Copy"
+    },
+    "close": "Close"
+  },
+  "import": {
+    "created": "Imported {{name}}",
+    "updated": "Overwrote {{name}}",
+    "skipped": "Skipped: a skill with this name already exists",
+    "conflict": "A skill named \"{{name}}\" already exists in this team space.",
+    "overwrite": "Overwrite it",
+    "rename": "Save as a new name",
+    "skip": "Skip",
+    "overwriteHint": "Only its creator can overwrite it by importing."
+  },
+  "copy": {
+    "selectAll": "Select all ({{count}})",
+    "submitMany": "Copy {{count}}",
+    "summary": "Copied {{count}} skills",
+    "skipped": "skipped {{count}}",
+    "failed": "{{count}} failed",
+    "sep": ", ",
+    "conflict": "This team space already has skills named {{names}}.",
+    "overwriteAll": "Overwrite all",
+    "renameAll": "Save all under new names",
+    "skipAll": "Skip all",
+    "overwriteHint": "Some of them weren't created by you; only the creator can overwrite by import."
+  },
+  "detail": {
+    "files": "Files",
+    "newFile": "New file",
+    "save": "Save",
+    "saved": "Saved",
+    "delete": "Delete",
+    "deleteFile": "Delete file",
+    "deleteFileTitle": "Delete {{path}}?",
+    "deleteFileDesc": "The file is removed from the skill; digital employees get the change from their next run.",
+    "deleteTitle": "Delete skill \"{{name}}\"?",
+    "deleteDesc": "This is permanent and removes it from {{count}} digital employee(s).",
+    "deleted": "Skill deleted",
+    "refresh": "Update from source",
+    "refreshTitle": "Update from source?",
+    "refreshDesc": "Downloads the latest version and replaces the name, description, SKILL.md and every file. Local edits are overwritten; attached digital employees stay attached.",
+    "refreshed": "Updated from source",
+    "source": "Source",
+    "employees": "Digital employees ({{count}})",
+    "attach": "Attach",
+    "noEmployees": "Not attached to any digital employee yet.",
+    "enabledFor": "Enabled for {{name}}",
+    "detach": "Detach from {{name}}",
+    "preview": "Preview",
+    "raw": "Plain text",
+    "viewMode": "View",
+    "mainFile": "Main file",
+    "supportFiles_one": "Supporting {{count}}",
+    "supportFiles_other": "Supporting {{count}}",
+    "fileCount_one": "{{count}} file",
+    "fileCount_other": "{{count}} files",
+    "unsaved": "Unsaved changes",
+    "emptyPreview": "Nothing here yet. Switch to Plain text to start writing.",
+    "attachTo": "Add to digital employee",
+    "addDescription": "Add description",
+    "placeholder": {
+      "skill": "When to use this Skill, what to check first, the steps, the deliverable, and when to stop and ask…",
+      "doc": "Contents of this reference…",
+      "script": "Script contents",
+      "file": "File contents"
+    },
+    "properties": "Properties",
+    "creator": "Creator",
+    "createdOn": "Created",
+    "version": "Version",
+    "updatedShort": "updated {{when}}"
+  },
+  "employeeTab": {
+    "add": "Add skill",
+    "addTitle": "Attach skills to {{name}}",
+    "addSubmit": "Add ({{count}})",
+    "createdAttached": "Added to the team space and attached to {{name}}",
+    "noneLeft": "Every skill in this team space is already attached. To add another, use “New skill” at the bottom left.",
+    "search": "Search skills…",
+    "noMatch": "No matching skills.",
+    "empty": "No skills yet.",
+    "enabled": "{{name}} enabled",
+    "remove": "Detach {{name}}",
+    "localEnabled": "Enable {{name}}",
+    "title": "Skills",
+    "fromSpace": "Team space",
+    "selfInstalled": "Installed by itself"
+  },
+  "errors": {
+    "generic": "Something went wrong. Try again.",
+    "team_skill_name_taken": "A skill with this name already exists in this team space.",
+    "team_skill_manage_forbidden": "Only the skill's creator or a team space owner/admin can change it.",
+    "team_skill_overwrite_forbidden": "Only the skill's creator can overwrite it by importing.",
+    "team_skill_local_forbidden": "Only the digital employee's owner can copy skills from its workspace.",
+    "team_skill_archive_invalid": "This is not a valid skill package: it needs a SKILL.md inside a .zip or .skill file.",
+    "team_skill_too_large": "The skill is too large (1 MiB per file, 8 MiB and 512 files in total).",
+    "team_skill_import_unsupported": "Only github.com, skills.sh and clawhub.ai links are supported.",
+    "team_skill_import_unavailable": "The control plane could not download this skill (it may have no internet access). Download it and import the .zip instead.",
+    "team_skill_import_not_found": "Nothing was found at that link.",
+    "team_skill_import_invalid": "That link does not point to a single skill.",
+    "team_skill_not_refreshable": "Only skills imported from GitHub, Skills.sh or ClawHub can be updated from source.",
+    "team_skill_file_reserved": "SKILL.md is reserved; edit the SKILL.md entry instead.",
+    "team_skill_file_path_invalid": "Invalid file path.",
+    "team_employee_manage_forbidden": "Only the digital employee's owner or a team space owner/admin can change its skills.",
+    "team_node_error": "The digital employee's execution node did not respond.",
+    "skill_version_conflict": "Someone else just changed this skill. Reload and try again.",
+    "team_skill_version_not_found": "This version no longer exists.",
+    "team_skill_file_exists": "A file with that path already exists.",
+    "team_skill_file_not_found": "That file no longer exists."
+  },
+  "labels": {
+    "title": "Labels",
+    "add": "Add label",
+    "create": "Create label \"{{name}}\"",
+    "remove": "Remove label {{name}}",
+    "none": "No labels yet"
+  },
+  "batch": {
+    "update": "Update from source",
+    "updateNone": "None of the selected skills came from GitHub, Skills.sh or ClawHub, or you can't manage them",
+    "updateTitle": "Update {{count}} skills from source",
+    "updateDesc": "Their SKILL.md and all files are downloaded again and replaced; digital employees keep them attached.",
+    "updateSkipped": "{{count}} can't be updated (created by hand, copied from a workspace, or no permission) and will be skipped.",
+    "updated": "Updated {{count}} skills",
+    "partial": "Updated {{count}}, {{failed}} failed",
+    "attached": "Added to {{name}}",
+    "attachedAll": "Already has all",
+    "attachedSome": "Has {{has}}/{{total}}",
+    "attachNone": "No digital employees you can manage",
+    "deleteNoPermission": "Some selected skills can only be deleted by their creator or an admin",
+    "deleteTitle_one": "Delete {{count}} skill?",
+    "deleteTitle_other": "Delete {{count}} skills?",
+    "deleteDesc_one": "The selected skill will be permanently deleted and removed from every digital employee.",
+    "deleteDesc_other": "The {{count}} selected skills will be permanently deleted and removed from every digital employee.",
+    "deleted_one": "Deleted {{count}} skill",
+    "deleted_other": "Deleted {{count}} skills",
+    "deletePartial": "Deleted {{count}}, {{failed}} failed"
+  },
+  "count_one": "{{count}}",
+  "count_other": "{{count}}",
+  "unsaved": {
+    "title": "{{path}} has unsaved changes",
+    "body": "Your changes will be lost if you don't save them.",
+    "keep": "Keep editing",
+    "discard": "Discard changes",
+    "save": "Save and leave"
+  },
+  "history": {
+    "open": "History",
+    "title": "History · {{name}}",
+    "list": "Versions",
+    "version": "Version {{version}}",
+    "current": "Current",
+    "byLegacy": "Before version history",
+    "byEmployee": "{{name}} (digital employee)",
+    "restoredFrom": "Restored from version {{version}}",
+    "size": "SKILL.md {{size}} · {{files}} supporting files",
+    "isCurrent": "This is the current version.",
+    "compare": "Changes from version {{version}} to the current version {{current}}",
+    "restore": "Restore as new version",
+    "confirm": "Save the content of version {{version}} as version {{next}}? Version {{current}} stays in history.",
+    "restoreConfirm": "Restore",
+    "restored": "Restored version {{from}} as version {{version}}",
+    "same": "Same content as the current version.",
+    "field": "{{field}}:",
+    "kind": {
+      "added": "Added since",
+      "removed": "Deleted since",
+      "changed": "Changed"
+    },
+    "conflict": "Someone else just changed this skill; it is now version {{version}}.",
+    "conflictDraft": "Your change was not saved — copy it out first if you need it, reloading discards it.",
+    "reload": "Reload"
+  },
+  "filter": {
+    "usage": "In use",
+    "used": "Used",
+    "unused": "Unused",
+    "labels": "Labels"
+  },
+  "loadFailedTitle": "Couldn't load skills",
+  "tree": {
+    "actions": "Actions for {{path}}",
+    "edit": "Edit",
+    "rename": "Rename",
+    "delete": "Delete",
+    "renameLabel": "New path for {{path}}",
+    "errEmpty": "The path cannot be empty.",
+    "errInvalid": "The path cannot start or end with / or contain ..",
+    "errExists": "A file with that path already exists."
+  }
+}

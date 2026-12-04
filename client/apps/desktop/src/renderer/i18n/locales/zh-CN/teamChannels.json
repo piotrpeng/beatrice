@@ -1,0 +1,69 @@
+{
+  "platform": {
+    "dingtalk": "钉钉",
+    "weaver": "泛微 E10"
+  },
+  "state": {
+    "connected": "已连接",
+    "connecting": "连接中",
+    "error": "连接出错",
+    "disconnected": "已断开"
+  },
+  "field": {
+    "app_key": "AppKey（Client ID）",
+    "app_secret": "AppSecret（Client Secret）",
+    "robot_token": "机器人 Token",
+    "callback_secret": "回调密钥"
+  },
+  "connectHint": {
+    "dingtalk": "在钉钉开放平台建企业内部应用、开启 Stream 模式机器人，把凭证填进来。",
+    "weaver": "在 E10 后台「机器人设置」建组织级机器人，填它的 Token 和自定义回调里的密钥。"
+  },
+  "callbackUrl": "在 E10 机器人的「自定义回调」里填这个地址：",
+  "connectTitle": "连接{{platform}}",
+  "connect": "连接",
+  "cancel": "取消",
+  "disconnect": "断开",
+  "disconnectTitle": "断开{{platform}}机器人？",
+  "disconnectDesc": "断开后机器人不再接收消息，已有的对话和任务都保留。",
+  "disconnectFailed": "断开失败",
+  "connectFailed": "连接失败",
+  "fieldRequired": "请填写完整",
+  "appInUse": "这个凭证已被另一名数字员工使用",
+  "alreadyConnected": "这名数字员工已经连了这个平台，先断开再连",
+  "credentialsInvalid": "钉钉没认这组 AppKey / AppSecret，请检查后再连接。",
+  "minLength": "至少 {{count}} 个字符",
+  "notConnected": "未连接",
+  "connectedAt": "{{date}} 连接",
+  "weaverGroups": "群聊：{{groups}}",
+  "employeeIntro": "成员可以私聊它、在群里 @ 它，或用 /issue 建任务。每个平台连一个机器人。",
+  "settingsIntro": "要连接新的机器人，到数字员工详情的「能力 → 集成」里操作。",
+  "connectedEmployees": "已连接的数字员工",
+  "noneConnected": "还没有数字员工连接{{platform}}",
+  "dingtalk": {
+    "botConnected": "已连接机器人：",
+    "botIdentityUnavailable": "身份暂不可用",
+    "identityLabel": "已关联的 Staff ID：{{identity}}",
+    "permissionPrefix": "请在钉钉开放平台为此机器人的应用开通",
+    "permissionSuffix": "权限，然后在任一已添加该机器人的钉群中重新 @ 它。",
+    "groupsTitle": "近期钉群",
+    "groupsDescription": "团队空间成员关联钉钉账号并在群内 @ 该机器人后，群会显示在这里。默认展示最近 90 天活跃的群。",
+    "groupsLoading": "正在加载钉群…",
+    "groupsEmpty": "在已添加机器人的群里 @ 它，群就会显示在这里。",
+    "groupsNoRecent": "最近 90 天没有活跃群。",
+    "groupsInactive": "长期未活跃（{{count}}）",
+    "groupsLoadMore": "加载更多",
+    "groupsError": "无法加载钉群。",
+    "groupsRetry": "重试",
+    "groupUntitled": "未命名钉群",
+    "conversationIdLabel": "钉群会话 ID",
+    "groupLastActive": "最近活跃 {{time}}",
+    "groupMentions": "被 @ {{count}} 次",
+    "groupForget": "忘记",
+    "groupForgetTitle": "忘记这个群？",
+    "groupForgetDesc": "该群会从 {{appName}} 的群列表中移除，对话和消息记录不会删除。以后再次 @ 机器人时，群会重新出现。",
+    "groupForgetConfirm": "忘记群",
+    "groupForgetSuccess": "已从群列表移除",
+    "groupForgetFailed": "无法移除该群"
+  }
+}

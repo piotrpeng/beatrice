@@ -1,0 +1,178 @@
+{
+  "handoff": {
+    "leaderDescription": "리더가 각 단계를 배정하고 결과를 받습니다.",
+    "directDescription": "리더가 작업을 시작하고 구성원이 다음 담당자에게 인계합니다.",
+    "mode": "협업 방식",
+    "leader": "팀장이 조율",
+    "direct": "멤버가 직접 인계",
+    "saved": "협업 방식을 저장했습니다"
+  },
+  "page": {
+    "title": "스쿼드",
+    "new": "새 스쿼드",
+    "scope": "범위",
+    "empty": "아직 스쿼드가 없습니다",
+    "rowMenu": "{{name}} 작업",
+    "count_one": "스쿼드 {{count}}개",
+    "count_other": "스쿼드 {{count}}개",
+    "archivedEmpty": "보관된 스쿼드가 없습니다",
+    "mineEmpty": "아직 만든 스쿼드가 없습니다",
+    "noMatch": "일치하는 스쿼드가 없습니다",
+    "loadFailedTitle": "스쿼드 목록을 불러올 수 없습니다",
+    "emptyDescription": "디지털 직원과 멤버를 스쿼드로 묶으면 작업을 스쿼드 전체에 맡길 수 있습니다."
+  },
+  "scope": {
+    "mine": "내 스쿼드",
+    "all": "전체",
+    "archived": "보관됨"
+  },
+  "table": {
+    "name": "스쿼드",
+    "leader": "리더",
+    "members": "멤버",
+    "creator": "만든 사람",
+    "created": "생성일",
+    "memberCount_one": "멤버 {{count}}명",
+    "memberCount_other": "멤버 {{count}}명"
+  },
+  "archive": {
+    "action": "보관",
+    "title": "이 스쿼드를 보관할까요?",
+    "description": "'{{name}}' 스쿼드가 보관됩니다. 이 스쿼드에 배정된 이슈는 리더에게 이관됩니다. 되돌릴 수 없으며, 라우팅을 다시 쓰려면 새 스쿼드를 만들어야 합니다.",
+    "confirm": "보관",
+    "success": "스쿼드를 보관했습니다"
+  },
+  "create": {
+    "title": "스쿼드 만들기",
+    "avatar": "아바타 선택",
+    "name": "이름",
+    "namePlaceholder": "예: 프론트엔드 팀",
+    "descriptionLabel": "설명",
+    "descriptionPlaceholder": "이 스쿼드가 무엇을 담당하는지 설명하세요…",
+    "leader": "리더",
+    "leaderPlaceholder": "리더 디지털 직원 선택",
+    "noEmployees": "사용 가능한 디지털 직원이 없습니다. 먼저 하나 만드세요.",
+    "myEmployees": "내 디지털 직원",
+    "spaceEmployees": "팀 공간 디지털 직원",
+    "submit": "스쿼드 만들기",
+    "created": "스쿼드를 만들었습니다",
+    "members": "멤버(선택)",
+    "membersPlaceholder": "팀 공간 멤버 또는 디지털 직원 선택",
+    "memberFailed": "{{name}}을(를) 스쿼드에 추가하지 못했습니다: {{error}}"
+  },
+  "common": {
+    "cancel": "취소",
+    "save": "저장"
+  },
+  "addMember": {
+    "title": "멤버 추가",
+    "search": "멤버 또는 디지털 직원 검색…",
+    "members": "멤버",
+    "employees": "디지털 직원",
+    "role": "역할(선택)",
+    "rolePlaceholder": "역할(선택), 예: 리뷰어, 프론트엔드 리드",
+    "add": "추가"
+  },
+  "members": {
+    "title": "멤버",
+    "count_other": "이 스쿼드의 멤버 {{count}}명",
+    "add": "멤버 추가",
+    "leader": "리더",
+    "roleEmpty": "역할 추가",
+    "rolePlaceholder": "역할(예: 리뷰어)",
+    "roleLabel": "{{name}}의 역할",
+    "moreIssues": "{{count}}개 더",
+    "lastActive": "마지막 활동 {{time}}",
+    "makeLeader": "리더로 지정",
+    "remove": "스쿼드에서 제거",
+    "createEmployee": "새 디지털 직원",
+    "menu": "{{name}} 작업",
+    "viewEmployee": "디지털 직원 보기",
+    "viewEmployeeOf": "{{name}} 보기",
+    "makeLeaderOf": "{{name}} 리더로 지정",
+    "removeOf": "스쿼드에서 {{name}} 제거"
+  },
+  "memberType": {
+    "employee": "디지털 직원",
+    "member": "멤버"
+  },
+  "status": {
+    "working": "작업 중",
+    "idle": "대기 중",
+    "archived": "보관됨"
+  },
+  "detail": {
+    "notFound": "스쿼드가 없거나 볼 권한이 없습니다.",
+    "rename": "스쿼드 이름 변경",
+    "saved": "저장됨",
+    "archived": "보관됨",
+    "details": "세부 정보",
+    "leader": "리더",
+    "members": "멤버",
+    "creator": "만든 사람",
+    "created": "생성일",
+    "updated": "업데이트",
+    "description": "설명",
+    "descriptionEmpty": "설명 추가",
+    "descriptionPlaceholder": "이 스쿼드는 무엇을 담당하나요?",
+    "changeAvatar": "아바타 변경",
+    "menu": "스쿼드 작업",
+    "archiveSquad": "스쿼드 보관",
+    "notFoundTitle": "스쿼드를 찾을 수 없습니다",
+    "loadFailedTitle": "스쿼드를 불러올 수 없습니다",
+    "backToList": "스쿼드 목록으로 돌아가기",
+    "copyToSpace": "팀 스페이스로 복사…"
+  },
+  "instructions": {
+    "placeholder": "예: 항상 실패하는 테스트를 먼저 작성합니다. 커밋은 작고 독립적으로 유지하세요.",
+    "unsaved": "저장하지 않은 변경 사항",
+    "title": "지침",
+    "edit": "편집",
+    "expand": "모두 보기",
+    "collapse": "접기",
+    "hint": "리더는 작업을 나누고 배정할 때 이 규칙을 따릅니다.",
+    "write": "지침 작성",
+    "none": "아직 지침이 없습니다",
+    "dialogTitle": "지침 편집"
+  },
+  "toasts": {
+    "memberAdded": "멤버를 추가했습니다",
+    "memberRemoved": "멤버를 제거했습니다",
+    "roleUpdated": "역할을 업데이트했습니다",
+    "leaderUpdated": "리더를 업데이트했습니다",
+    "instructionsSaved": "지침을 저장했습니다"
+  },
+  "discard": {
+    "title": "저장하지 않은 변경 사항을 버릴까요?",
+    "description": "지금 닫으면 지침 변경 사항이 저장되지 않습니다.",
+    "confirm": "버리기",
+    "keep": "계속 편집"
+  },
+  "errors": {
+    "generic": "오류가 발생했습니다. 다시 시도하세요.",
+    "team_squad_name_required": "이름은 필수입니다.",
+    "team_squad_leader_required": "리더를 선택하세요.",
+    "team_squad_employee_invalid": "이 디지털 직원은 사용할 수 없습니다(보관되었거나 이 팀 공간에 없음).",
+    "team_squad_employee_forbidden": "접근 권한이 있는 디지털 직원만 추가할 수 있습니다.",
+    "team_squad_manage_forbidden": "스쿼드를 만든 사람이나 팀 공간 소유자/관리자만 관리할 수 있습니다.",
+    "team_squad_archived": "이 스쿼드는 보관되었습니다.",
+    "team_squad_member_exists": "이미 이 스쿼드에 있습니다.",
+    "team_squad_member_invalid": "이 멤버는 이 팀 공간에 없습니다.",
+    "team_squad_remove_leader": "리더는 제거할 수 없습니다. 먼저 다른 사람을 리더로 지정하세요.",
+    "team_squad_not_found": "스쿼드를 찾을 수 없습니다."
+  },
+  "delete": {
+    "action": "삭제",
+    "title": "이 스쿼드를 삭제할까요?",
+    "description": "\"{{name}}\"이(가) 영구 삭제되어 '보관됨'에도 표시되지 않습니다. 보관되지 않은 경우 담당 중인 이슈를 먼저 리더에게 넘깁니다. 되돌릴 수 없습니다.",
+    "confirm": "삭제",
+    "success": "스쿼드를 삭제했습니다"
+  },
+  "work": {
+    "title": "최근 작업",
+    "viewAll": "모두 보기",
+    "collapse": "접기",
+    "empty": "이 스쿼드에 배정된 작업이 아직 없습니다",
+    "create": "새 작업"
+  }
+}

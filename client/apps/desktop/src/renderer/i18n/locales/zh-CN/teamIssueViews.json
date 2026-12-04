@@ -1,0 +1,233 @@
+{
+  "bar": "保存的视图",
+  "all": "全部任务",
+  "personal": "个人",
+  "team": "团队",
+  "shared": "共享",
+  "save": "保存",
+  "saveAs": "另存为新视图",
+  "saveView": "保存视图",
+  "manage": "管理视图",
+  "saveTitle": "保存视图",
+  "name": "视图名称",
+  "namePlaceholder": "例如：紧急缺陷",
+  "shareWithTeam": "共享给团队",
+  "cancel": "取消",
+  "saveSubmit": "保存",
+  "manageTitle": "管理视图",
+  "reorder": "拖拽排序：{{name}}",
+  "pin": "置顶到侧栏",
+  "unpin": "取消置顶",
+  "delete": "删除",
+  "deleteTitle": "删除视图？",
+  "deleteDescription": "「{{name}}」会对所有能看到它的人删除。",
+  "deletePersonalDescription": "「{{name}}」删除后无法恢复。",
+  "empty": "还没有保存的视图。",
+  "close": "关闭",
+  "selectAll": "全选",
+  "selectIssue": "选中 {{id}}",
+  "mode": {
+    "table": "表格",
+    "swimlane": "泳道",
+    "gantt": "甘特"
+  },
+  "column": {
+    "title": "标题",
+    "identifier": "编号",
+    "status": "状态",
+    "priority": "优先级",
+    "assignee": "负责人",
+    "labels": "标签",
+    "project": "项目",
+    "start_date": "开始日期",
+    "due_date": "截止日期",
+    "created_at": "创建时间",
+    "updated_at": "更新时间",
+    "child_progress": "子任务",
+    "creator": "创建者"
+  },
+  "display": {
+    "label": "显示",
+    "swimlane": "泳道分组",
+    "showSubIssues": "显示子任务",
+    "columns": "列",
+    "cardProperties": "卡片属性",
+    "hiddenColumns": "显示的列",
+    "grouping": "分组",
+    "tableGrouping": "分组",
+    "group": {
+      "none": "不分组",
+      "status": "状态",
+      "assignee": "负责人",
+      "project": "项目"
+    },
+    "hierarchy": "层级",
+    "hierarchyHint": "子任务缩进显示在父任务下面",
+    "rowProperties": "行内显示",
+    "shownStatuses": "显示的状态",
+    "collapseEmpty": "折叠空列"
+  },
+  "card": {
+    "priority": "优先级",
+    "description": "描述",
+    "assignee": "负责人",
+    "startDate": "开始日期",
+    "dueDate": "截止日期",
+    "project": "项目",
+    "labels": "标签",
+    "childProgress": "子任务进度",
+    "updatedAgo": "{{time}}更新",
+    "unassigned": "未分配"
+  },
+  "swimlane": {
+    "by": {
+      "assignee": "负责人",
+      "project": "项目",
+      "parent": "父任务"
+    },
+    "none": {
+      "assignee": "无负责人",
+      "project": "无项目",
+      "parent": "无父任务"
+    },
+    "parentUnknown": "父任务不在当前列表里"
+  },
+  "gantt": {
+    "zoom": "缩放",
+    "day": "日",
+    "week": "周",
+    "month": "月",
+    "issue": "任务",
+    "undated": "没有日期"
+  },
+  "filter": {
+    "property": "属性",
+    "propertyValue": "{{name}} 的值",
+    "propertyValuePlaceholder": "输入值，回车生效",
+    "noValue": "无值",
+    "date": "日期",
+    "dateField": {
+      "created": "创建时间",
+      "updated": "更新时间"
+    },
+    "from": "从",
+    "to": "到",
+    "today": "今天",
+    "last3Days": "最近 3 天",
+    "last7Days": "最近 7 天",
+    "clear": "清除",
+    "agentStatus": "数字员工运行状态",
+    "idle": "空闲",
+    "working": "有数字员工在工作",
+    "subscribed": "我订阅的",
+    "clearOne": "清除「{{name}}」筛选",
+    "active": "生效的筛选",
+    "operator": "匹配方式",
+    "op": {
+      "is": "是",
+      "contains": "包含",
+      "before": "早于",
+      "after": "晚于"
+    },
+    "chip": {
+      "contains": "包含 {{value}}",
+      "before": "早于 {{value}}",
+      "after": "晚于 {{value}}"
+    },
+    "label": "筛选",
+    "workingCount_other": "{{count}} 个数字员工在工作",
+    "workingIdle": "数字员工工作中 0",
+    "workingHint": "只看有数字员工在工作的任务",
+    "failed": "运行失败",
+    "failedCount_other": "运行失败 {{count}}",
+    "failedHint": "只看最近一次运行失败的任务",
+    "runsWorking_other": "{{count}} 工作中",
+    "runsFailed_other": "{{count}} 失败",
+    "runsScopeNote": "当前筛选",
+    "runsScopeFiltered": "只算当前筛选出的任务",
+    "runsTitle": "运行状态",
+    "runsWorkingSection": "工作中",
+    "runsFailedSection": "运行失败",
+    "runsOnly": "只看这些",
+    "runsLog": "执行记录",
+    "runsElapsed": "已运行 {{time}}",
+    "issueCount_other": "{{count}} 个任务",
+    "archived": "含已归档"
+  },
+  "batch": {
+    "results": "查看批量结果",
+    "customProperties": "自定义属性",
+    "label": "批量操作",
+    "selected": "已选 {{count}} 条",
+    "clear": "取消选择",
+    "status": "状态",
+    "priority": "优先级",
+    "assignee": "负责人",
+    "delete": "删除",
+    "deleteTitle": "删除 {{count}} 条任务？",
+    "deleteDescription": "永久删除选中的 {{count}} 条任务及其评论、附件关联。进行中的运行会停止，未选中的子任务会成为独立任务。",
+    "deleteRestricted": "选中的任务里有你不能删除的，整批都不会删除",
+    "updated": "已更新 {{count}} 条任务",
+    "deleted": "已删除 {{count}} 条任务",
+    "outcomeSummary": "已更新 {{updated}} 条 · 无变化 {{unchanged}} 条 · 跳过 {{skipped}} 条",
+    "deletePartial": "已删除 {{deleted}} 条 · 跳过 {{skipped}} 条",
+    "clearLabels": "清除全部标签",
+    "selectSkipped": "仅选跳过项",
+    "writeFailed": "这条任务未能完成操作。"
+  },
+  "sort": {
+    "properties": "属性"
+  },
+  "conflict": "视图已被他人修改，请重新打开后再试",
+  "table": {
+    "toggleChildren": "展开 / 收起子任务",
+    "rename": "重命名任务",
+    "addSubIssue": "添加子任务",
+    "resize": "调整「{{column}}」列宽"
+  },
+  "working": {
+    "badge": "工作中",
+    "who": "{{names}} 正在处理"
+  },
+  "group": {
+    "emptyStatus": "该状态暂无任务",
+    "emptyGroup": "该分组暂无任务",
+    "add": "在「{{name}}」里新建任务",
+    "selectAll": "全选「{{name}}」",
+    "menu": "「{{name}}」列操作",
+    "hide": "隐藏此列",
+    "expand": "展开「{{name}}」列（没有任务）",
+    "firstTask": "在这里新建第一条任务",
+    "more_other": "还有 {{count}} 列：{{names}}",
+    "scrollRight": "向右滚动",
+    "scrollLeft": "向左滚动"
+  },
+  "hidden": {
+    "count_other": "已隐藏 {{count}} 条「{{names}}」的任务",
+    "show": "取消隐藏"
+  },
+  "saveViewMenu": "保存当前视图…",
+  "manageMenu": "管理视图…",
+  "paging": {
+    "loading": "加载中…",
+    "loadMoreFailed": "加载更多失败——重试",
+    "noMore": "没有更多了"
+  },
+  "board": {
+    "emptyColumn": "无任务",
+    "orderedBy": "按{{field}}排序",
+    "manualReorderHint": "切换到“手动”排序后，才能调整同一列内的顺序。",
+    "dropHint": "松开后交给 {{name}}",
+    "dropHintRun": "松开后交给 {{name}}，并开始运行"
+  },
+  "workflow": {
+    "dropBlocked": "「{{status}}」不在「{{name}}」工作流中"
+  },
+  "activity": {
+    "headerRuns_other": "{{count}} 次运行进行中",
+    "headerQueued_other": "{{count}} 次运行排队中",
+    "running": "正在工作",
+    "queued": "排队中",
+    "queuedWho": "{{names}} 排队中"
+  }
+}

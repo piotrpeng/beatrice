@@ -1,0 +1,11 @@
+-- 0101: 清掉 right_sidebar_tabs 里残留的终端页签行。
+--
+-- 背景：终端从「按会话的 RSB 页签」改成「按工作区的页签组」。0100 已把当时存量
+-- 的 kind='terminal' 行搬进 workspace_terminal_tabs，但**那之后**用旧版本开过终端
+-- 的用户又会写回这种行（旧版本仍在跑）。这些行现在没有任何渲染方 —— RSB 的
+-- terminal 插件已删除，留着只会落成 PlaceholderBody 变成"敬请期待"的死页签。
+--
+-- 上面的记录（含终端状态）不在这里恢复：0100 已经搬过一轮，此刻剩下的这批是
+-- 旧版本界面点出来的，用户在新版本里重新打开终端即可 —— 终端的 PTY 本来就随
+-- app 退出而死，没有需要抢救的运行中状态。
+DELETE FROM `right_sidebar_tabs` WHERE `kind` = 'terminal';

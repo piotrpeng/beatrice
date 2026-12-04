@@ -1,0 +1,859 @@
+// Modified by the Kwork project.
+import { describe, expect, it, vi, beforeEach } from 'vitest';
+
+beforeEach(() => {
+  process.env.AWB_PRODUCT_MODE = '0';
+});
+
+import type {
+  AgentEvent,
+  Maker,
+  Session,
+  SessionSendResult,
+} from '@cindy/maker-core';
+import type { Scheduler } from '@cindy/maker-scheduler';
+import { SCHEDULER_RUN_ID_VENDOR_OPTION } from '@cindy/maker-scheduler';
+import type {
+  FireContext,
+  Logger,
+  Notifier,
+  Schedule,
+} from '@cindy/maker-scheduler';
+
+const mocks = vi.hoisted(() => ({
+  createMessage: vi.fn(),
+  getSessionRowSnapshot: vi.fn(),
+  ensureDialogueWorkspaceDir: vi.fn(),
+  wireSessionToIpc: vi.fn(),
+  resolveWorkingDir: vi.fn(),
+  backfillSessionMeta: vi.fn(),
+  executePreRunHook: vi.fn(),
+  ownerCurrent: vi.fn(() => true),
+}));
+
+vi.mock('../../device-link/broadcast-tap.js', () => ({
+  captureDataOwnerBroadcastScope: () => ({ ownerScopeKey: 'original-owner' }),
+  isDataOwnerBroadcastScopeCurrent: mocks.ownerCurrent,
+}));
+vi.mock('../pre-run-hook', () => ({ executePreRunHook: mocks.executePreRunHook }));
+
+vi.mock('../../localDb/ipc/messages.js', () => ({
+  createMessage: mocks.createMessage,
+}));
+
+vi.mock('../../localDb/ipc/sessions.js', () => ({
+  getSessionRowSnapshot: mocks.getSessionRowSnapshot,
+  touchUserSendInDb: vi.fn().mockResolvedValue(undefined),
+}));
+
+vi.mock('../../localDb/dialogueWorkspace', () => ({
+  ensureDialogueWorkspaceDir: mocks.ensureDialogueWorkspaceDir,
+}));
+
+vi.mock('../../maker-ipc/register.js', () => ({
+  wireSessionToIpc: mocks.wireSessionToIpc,
+  isSessionInTurn: () => false,
+  noteSilentStopUserSend: vi.fn(),
+  onSilentStopSettled: vi.fn(() => () => {}),
+}));
+
+vi.mock('../workdir-resolver', () => ({
+  resolveWorkingDir: mocks.resolveWorkingDir,
+}));
+
+vi.mock('../runners/_shared', () => ({
+  backfillSessionMeta: mocks.backfillSessionMeta,
+}));
+
+import { MakerScheduleRunner } from '../runner';
+
+type SessionSendOptions = Parameters<Session['send']>[1];
+type SendImpl = (
+  message: Parameters<Session['send']>[0],
+  opts?: SessionSendOptions,
+) => Promise<SessionSendResult>;
+
+interface FakeSessionHarness {
+  session: Session;
+  vendorOptions: Record<string, unknown>;
+  emit(event: AgentEvent): void;
+}
+
+function createSessionHarness(sendImpl: SendImpl): FakeSessionHarness {
+  const listeners: Array<(event: AgentEvent) => void> = [];
+  const vendorOptions: Record<string, unknown> = {};
+  const session = {
+    id: 'scheduler-session',
+    agentKind: 'codex',
+    send: vi.fn<SendImpl>(sendImpl),
+    setVendorOptions: vi.fn(async (patch: Record<string, unknown>) => {
+      Object.assign(vendorOptions, patch);
+    }),
+    onEvent(listener: (event: AgentEvent) => void) {
+      listeners.push(listener);
+      return vi.fn(() => {
+        listeners.splice(0, listeners.length);
+      });
+    },
+    abort: vi.fn(async () => undefined),
+    close: vi.fn(async () => undefined),
+  } as unknown as Session;
+
+  return {
+    session,
+    vendorOptions,
+    emit(event: AgentEvent) {
+      for (const listener of [...listeners]) listener(event);
+    },
+  };
+}
+
+function baseSchedule(overrides: Partial<Schedule> = {}): Schedule {
+  return {
+    id: 'schedule-1',
+    name: 'pr follow-up',
+    prompt: 'check the PR status',
+    jobType: 'prompt',
+    source: 'user',
+    kind: 'cron',
+    cronExpr: '*/10 * * * *',
+    timezone: 'Asia/Shanghai',
+    recurring: true,
+    manual: false,
+    agentKind: 'codex',
+    workingDir: '/repo/project',
+    useWorktree: false,
+    notify: { desktop: true, feishu: false },
+    status: 'active',
+    createdAt: 1_700_000_000_000,
+    updatedAt: 1_700_000_000_000,
+    ...overrides,
+  };
+}
+
+function createFireContext(runId = 'run-1'): FireContext {
+  return {
+    runId,
+    firedAt: 1_700_000_000_100,
+    signal: new AbortController().signal,
+    onSessionBound: vi.fn(async () => undefined),
+  };
+}
+
+function createRunnerHarness(
+  session: Session,
+  opts: {
+    silenced: boolean;
+    abandoned?: boolean;
+    notifyImpl?: Notifier['notify'];
+  },
+) {
+  const notifier: Notifier & { notify: ReturnType<typeof vi.fn> } = {
+    notify: vi.fn(opts.notifyImpl ?? (async () => undefined)),
+  };
+  const logger: Logger = { warn: vi.fn(), info: vi.fn(), debug: vi.fn(), error: vi.fn() };
+  const maker = {
+    getSession: vi.fn(() => session),
+    createSession: vi.fn(async () => session),
+    getSessionMeta: vi.fn(async () => null),
+    isSessionAlive: vi.fn(() => false),
+    closeSession: vi.fn(async () => undefined),
+  } as unknown as Maker;
+  const runner = new MakerScheduleRunner({
+    maker,
+    getDb: () => ({}) as never,
+    readAutoReviewHistory: async () => [],
+    notifier,
+    logger,
+  });
+  const isRunSilenced = vi.fn(() => opts.silenced);
+  const isRunAbandoned = vi.fn(() => opts.abandoned === true);
+  runner.attachScheduler({ isRunSilenced, isRunAbandoned } as unknown as Scheduler);
+  return { runner, notifier, isRunSilenced, isRunAbandoned };
+}
+
+/** send 接受 + onAccepted 落库,emit done 后 fire 才会 resolve */
+function acceptingSend(): SendImpl {
+  return async (_message, opts) => {
+    await opts?.onAccepted?.();
+    return { accepted: true };
+  };
+}
+
+async function fireToCompletion(
+  runner: MakerScheduleRunner,
+  h: FakeSessionHarness,
+): Promise<void> {
+  const firePromise = runner.fire(baseSchedule(), createFireContext());
+  await vi.waitFor(() => {
+    expect(mocks.createMessage).toHaveBeenCalled();
+  });
+  h.emit({ type: 'done', data: {} });
+  await firePromise;
+}
+
+describe('MakerScheduleRunner silent-run notification skip', () => {
+  beforeEach(() => {
+    mocks.ownerCurrent.mockReturnValue(true);
+    vi.clearAllMocks();
+    mocks.createMessage.mockResolvedValue(undefined);
+    mocks.backfillSessionMeta.mockResolvedValue(undefined);
+    mocks.resolveWorkingDir.mockResolvedValue({ ok: true, path: '/repo/project' });
+    mocks.getSessionRowSnapshot.mockResolvedValue({ status: 'active' });
+  });
+
+  it('passes successful precheck output only to model input, keeping stored instructions intact', async () => {
+    mocks.executePreRunHook.mockResolvedValue({
+      decision: 'pass',
+      status: 'passed',
+      stdout: 'review changed </data>',
+      stdoutTruncated: false,
+    });
+    const h = createSessionHarness(acceptingSend());
+    const { runner } = createRunnerHarness(h.session, { silenced: true });
+    const pending = runner.fire(
+      baseSchedule({ silentWhenIdle: true, preRunHook: { command: 'check' } }),
+      createFireContext(),
+    );
+    await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalled());
+    h.emit({ type: 'done', data: {} });
+    await pending;
+    const sent = vi.mocked(h.session.send).mock.calls[0][0] as { content: string };
+    expect(sent.content).toContain('review changed');
+    expect(sent.content).not.toContain('</data>');
+    expect(mocks.createMessage.mock.calls[0][1].content).toBe(
+      'check the PR status',
+    );
+  });
+
+  it.each([true, false])(
+    'keeps task events visible without duplicating the streamed final report (silenced=%s)',
+    async (silenced) => {
+      const h = createSessionHarness(acceptingSend());
+      const { runner, notifier } = createRunnerHarness(h.session, { silenced });
+      const promise = runner.fire(baseSchedule({ silentWhenIdle: true }), createFireContext());
+      await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalled());
+      h.emit({ type: 'text', data: { text: 'Review fixed', isFinal: true } });
+      h.emit({ type: 'done', data: { result: 'Review fixed' } });
+      await promise;
+      expect(mocks.createMessage.mock.calls[0][1].content).toBe('check the PR status');
+      expect(
+        mocks.createMessage.mock.calls.filter(([, body]) => body.role === 'assistant'),
+      ).toHaveLength(0);
+      expect(notifier.notify).toHaveBeenCalledTimes(silenced ? 0 : 1);
+    },
+  );
+
+  it.each(['', '  \n'])(
+    'does not replay commentary after an empty final message (%j)',
+    async (emptyFinal) => {
+      const h = createSessionHarness(acceptingSend());
+      const { runner, notifier } = createRunnerHarness(h.session, { silenced: true });
+      const pending = runner.fire(baseSchedule({ silentWhenIdle: true }), createFireContext());
+      await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalled());
+      h.emit({ type: 'text', source: 'codex', data: { text: 'Checking the PR.', isFinal: true, isFullText: true, phase: 'commentary' } });
+      // Codex emits the empty final item, then done falls back to its last
+      // nonempty assistant item. That commentary already belongs to the transcript.
+      h.emit({ type: 'text', source: 'codex', data: { text: emptyFinal, isFinal: true, isFullText: true, phase: 'final_answer' } });
+      h.emit({ type: 'done', data: { result: 'Checking the PR.' } });
+      await expect(pending).resolves.toMatchObject({ resultText: 'Checking the PR.' });
+      expect(mocks.createMessage.mock.calls.filter(([, body]) => body.role === 'assistant')).toHaveLength(0);
+      expect(notifier.notify).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([false, true])('honors an empty authoritative final after deltas (codex=%s)', async (codex) => {
+    const h = createSessionHarness(acceptingSend());
+    const { runner, notifier } = createRunnerHarness(h.session, { silenced: false });
+    const pending = runner.fire(baseSchedule(), createFireContext());
+    await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalled());
+    const source = codex ? 'codex' as const : undefined;
+    if (codex) {
+      h.emit({ type: 'text', source, data: { text: 'Earlier commentary', isFinal: true, isFullText: true, phase: 'commentary' } });
+    }
+    h.emit({ type: 'text', source, data: { text: 'Retracted partial', phase: 'final_answer' } });
+    h.emit({ type: 'text', source, data: { text: '', isFinal: true, isFullText: true, phase: 'final_answer' } });
+    h.emit({ type: 'done', data: {} });
+    await expect(pending).resolves.toMatchObject({ resultText: undefined });
+    expect(mocks.createMessage.mock.calls.filter(([, body]) => body.role === 'assistant')).toHaveLength(0);
+    expect(JSON.stringify(notifier.notify.mock.calls)).not.toContain('Retracted partial');
+  });
+
+  // #5277: the empty-final rule must be shape independent. An empty
+  // authoritative final only retracts an unsealed streamed partial; a sealed
+  // full-text item already lives in the transcript and is never replayed.
+  const commentary = { text: 'Checking the PR.', isFinal: true, isFullText: true, phase: 'commentary' };
+  const assistantRows = () =>
+    mocks.createMessage.mock.calls.filter(([, body]) => body.role === 'assistant');
+
+  it.each(['', '  '])('does not replay commentary after two empty authoritative finals (#5277 A1, %j)', async (secondEmpty) => {
+    const h = createSessionHarness(acceptingSend());
+    const { runner } = createRunnerHarness(h.session, { silenced: true });
+    const pending = runner.fire(baseSchedule({ silentWhenIdle: true }), createFireContext());
+    await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalled());
+    h.emit({ type: 'text', source: 'codex', data: commentary });
+    h.emit({ type: 'text', source: 'codex', data: { text: '', isFinal: true, isFullText: true, phase: 'final_answer' } });
+    h.emit({ type: 'text', source: 'codex', data: { text: secondEmpty, isFinal: true, isFullText: true, phase: 'final_answer' } });
+    h.emit({ type: 'done', data: { result: 'Checking the PR.' } });
+    await expect(pending).resolves.toMatchObject({ resultText: 'Checking the PR.' });
+    expect(assistantRows()).toHaveLength(0);
+  });
+
+  it.each([
+    ['without phase', { text: '', isFinal: true, isFullText: true }],
+    ['as an empty commentary', { text: '', isFinal: true, isFullText: true, phase: 'commentary' }],
+  ])('does not replay commentary after an empty authoritative final %s (#5277 A2)', async (_label, emptyFinal) => {
+    const h = createSessionHarness(acceptingSend());
+    const { runner } = createRunnerHarness(h.session, { silenced: true });
+    const pending = runner.fire(baseSchedule({ silentWhenIdle: true }), createFireContext());
+    await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalled());
+    h.emit({ type: 'text', source: 'codex', data: commentary });
+    h.emit({ type: 'text', source: 'codex', data: emptyFinal });
+    h.emit({ type: 'done', data: { result: 'Checking the PR.' } });
+    await expect(pending).resolves.toMatchObject({ resultText: 'Checking the PR.' });
+    expect(assistantRows()).toHaveLength(0);
+  });
+
+  it('does not replay commentary when an empty commentary precedes the empty final answer (#5277 real-device shape)', async () => {
+    // Real rollout: 「我先看一下。」→ `<|eos|>` → `:codex-file-citation{}`; the last two
+    // are cleaned to empty text and done falls back to the first item.
+    const h = createSessionHarness(acceptingSend());
+    const { runner } = createRunnerHarness(h.session, { silenced: true });
+    const pending = runner.fire(baseSchedule({ silentWhenIdle: true }), createFireContext());
+    await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalled());
+    h.emit({ type: 'text', source: 'codex', data: commentary });
+    h.emit({ type: 'text', source: 'codex', data: { text: '', isFinal: true, isFullText: true, phase: 'commentary' } });
+    h.emit({ type: 'text', source: 'codex', data: { text: '', isFinal: true, isFullText: true, phase: 'final_answer' } });
+    h.emit({ type: 'done', data: { result: 'Checking the PR.' } });
+    await expect(pending).resolves.toMatchObject({ resultText: 'Checking the PR.' });
+    expect(assistantRows()).toHaveLength(0);
+  });
+
+  it('does not replay a streamed answer that follows an empty final when done carries the canonical text (#5277 B2)', async () => {
+    const h = createSessionHarness(acceptingSend());
+    const { runner } = createRunnerHarness(h.session, { silenced: true });
+    const pending = runner.fire(baseSchedule({ silentWhenIdle: true }), createFireContext());
+    await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalled());
+    h.emit({ type: 'text', source: 'codex', data: commentary });
+    h.emit({ type: 'text', source: 'codex', data: { text: '', isFinal: true, isFullText: true, phase: 'final_answer' } });
+    h.emit({ type: 'text', source: 'codex', data: { text: 'The PR looks ', isFinal: false, phase: 'final_answer' } });
+    h.emit({ type: 'text', source: 'codex', data: { text: 'fine.', isFinal: false, phase: 'final_answer' } });
+    h.emit({ type: 'done', data: { result: 'The PR looks fine.' } });
+    await expect(pending).resolves.toMatchObject({ resultText: 'The PR looks fine.' });
+    expect(assistantRows()).toHaveLength(0);
+  });
+
+  it('keeps a Claude Code fallback tail in the same message after a block final (#5282 review)', async () => {
+    // claude-code emits each text block as isFinal without isFullText, then
+    // handleResult pushes the UI-missed tail as a delta of the same message and
+    // done carries the whole assistant text. The tail must extend the block.
+    const h = createSessionHarness(acceptingSend());
+    const { runner } = createRunnerHarness(h.session, { silenced: true });
+    const pending = runner.fire(baseSchedule({ silentWhenIdle: true }), createFireContext());
+    await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalled());
+    h.emit({ type: 'text', source: 'claude-code', data: { text: 'The PR looks', isFinal: true } });
+    h.emit({ type: 'text', source: 'claude-code', data: { text: ' fine.', isFinal: false } });
+    h.emit({ type: 'done', data: { result: 'The PR looks fine.' } });
+    await expect(pending).resolves.toMatchObject({ resultText: 'The PR looks fine.' });
+    expect(assistantRows()).toHaveLength(0);
+  });
+
+  it('still writes the canonical answer when the stream after an empty final was retracted again (#5277)', async () => {
+    const h = createSessionHarness(acceptingSend());
+    const { runner } = createRunnerHarness(h.session, { silenced: true });
+    const pending = runner.fire(baseSchedule({ silentWhenIdle: true }), createFireContext());
+    await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalled());
+    h.emit({ type: 'text', source: 'codex', data: commentary });
+    h.emit({ type: 'text', source: 'codex', data: { text: '', isFinal: true, isFullText: true, phase: 'final_answer' } });
+    h.emit({ type: 'text', source: 'codex', data: { text: 'Retracted partial', isFinal: false, phase: 'final_answer' } });
+    h.emit({ type: 'text', source: 'codex', data: { text: '', isFinal: true, isFullText: true, phase: 'final_answer' } });
+    h.emit({ type: 'done', data: { result: 'The PR looks fine.' } });
+    await expect(pending).resolves.toMatchObject({ resultText: 'The PR looks fine.' });
+    expect(assistantRows()).toHaveLength(1);
+    expect(assistantRows()[0]![1]).toMatchObject({ content: 'The PR looks fine.' });
+  });
+
+  it.each(
+    [true, false].flatMap((silenced) =>
+      ['result', 'finalText'].map((field) => ({ silenced, field })),
+    ),
+  )(
+    'saves terminal-only $field while preserving notification silence=$silenced',
+    async ({ silenced, field }) => {
+      const h = createSessionHarness(acceptingSend());
+      const { runner, notifier } = createRunnerHarness(h.session, { silenced });
+      const promise = runner.fire(baseSchedule({ silentWhenIdle: true }), createFireContext());
+      await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalled());
+      h.emit({ type: 'done', data: { [field]: 'Final answer' } });
+      await promise;
+      expect(
+        mocks.createMessage.mock.calls.filter(([, body]) => body.role === 'assistant'),
+      ).toHaveLength(1);
+      expect(mocks.createMessage).toHaveBeenCalledWith(
+        h.session.id,
+        expect.objectContaining({
+          clientId: 'schedule-result:run-1',
+          content: 'Final answer',
+        }),
+        expect.anything(),
+      );
+      expect(notifier.notify).toHaveBeenCalledTimes(silenced ? 0 : 1);
+    },
+  );
+
+  it.each(
+    [true, false].flatMap((silenced) =>
+      ['result', 'finalText'].flatMap((field) =>
+        ['partial', 'deltas', 'final'].map((stream) => ({ silenced, field, stream })),
+      ),
+    ),
+  )(
+    'preserves canonical $field after $stream text (silenced=$silenced)',
+    async ({ silenced, field, stream }) => {
+      const h = createSessionHarness(acceptingSend());
+      const { runner, notifier } = createRunnerHarness(h.session, { silenced });
+      const fire = runner.fire(baseSchedule({ silentWhenIdle: true }), createFireContext());
+      await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalled());
+      if (stream === 'partial') h.emit({ type: 'text', data: { text: 'Working on it' } });
+      if (stream === 'deltas') {
+        h.emit({ type: 'text', data: { text: 'Final ' } });
+        h.emit({ type: 'text', data: { text: 'answer' } });
+      }
+      if (stream === 'final') {
+        h.emit({ type: 'text', data: { text: 'Working on it' } });
+        h.emit({ type: 'text', data: { text: 'Final answer', isFinal: true } });
+      }
+      h.emit({ type: 'done', data: { [field]: 'Final answer' } });
+      await expect(fire).resolves.toMatchObject({ resultText: 'Final answer' });
+      const saved = mocks.createMessage.mock.calls.filter(([, body]) => body.role === 'assistant');
+      expect(saved).toHaveLength(stream === 'partial' ? 1 : 0);
+      if (stream === 'partial') expect(saved[0][1].content).toBe('Final answer');
+      expect(notifier.notify).toHaveBeenCalledTimes(silenced ? 0 : 1);
+    },
+  );
+
+  it('surfaces terminal-only persistence failures even when notifications were silent', async () => {
+    const h = createSessionHarness(acceptingSend());
+    const { runner, notifier } = createRunnerHarness(h.session, { silenced: true });
+    mocks.createMessage.mockImplementation(async (_id, body) => {
+      if (body.role === 'assistant') throw new Error('database unavailable');
+    });
+    const promise = runner.fire(baseSchedule({ silentWhenIdle: true }), createFireContext());
+    await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalled());
+    h.emit({ type: 'done', data: { result: 'Final answer' } });
+    await expect(promise).rejects.toThrow('Scheduled result could not be saved');
+    expect(notifier.notify).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ status: 'failed' }),
+    );
+  });
+
+  it('does not broadcast or notify into a new owner after persisting the final report', async () => {
+    const h = createSessionHarness(acceptingSend());
+    const { runner, notifier } = createRunnerHarness(h.session, { silenced: false });
+    mocks.createMessage.mockImplementation(async (_id, body) => {
+      if (body.role === 'assistant') mocks.ownerCurrent.mockReturnValue(false);
+    });
+    const promise = runner.fire(baseSchedule({ silentWhenIdle: true }), createFireContext());
+    await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalled());
+    h.emit({ type: 'done', data: { result: 'Actionable result' } });
+    await promise;
+    const report = mocks.createMessage.mock.calls.find(([, body]) => body.role === 'assistant');
+    expect(report?.[2].broadcastOwnerScope).toEqual({ ownerScopeKey: 'original-owner' });
+    expect(report?.[2].shouldBroadcast()).toBe(false);
+    expect(notifier.notify).not.toHaveBeenCalled();
+  });
+
+  it('reports final-message persistence failure as a failed run before returning the error', async () => {
+    const h = createSessionHarness(acceptingSend());
+    const { runner, notifier } = createRunnerHarness(h.session, { silenced: false });
+    mocks.createMessage.mockImplementation(async (_id, body) => {
+      if (body.role === 'assistant') throw new Error('database unavailable');
+    });
+    const ctx = { ...createFireContext(), onRunnerNotified: vi.fn() };
+    const promise = runner.fire(baseSchedule({ silentWhenIdle: true }), ctx);
+    await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalledTimes(1));
+    h.emit({ type: 'done', data: { result: 'Actionable result' } });
+    await expect(promise).rejects.toThrow('Scheduled result could not be saved');
+    expect(ctx.onRunnerNotified).toHaveBeenLastCalledWith('failure');
+    expect(notifier.notify).toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({
+        status: 'failed',
+        errorMsg: 'Scheduled result could not be saved',
+        resultText: undefined,
+      }),
+    );
+  });
+
+  it('success + silenced → 跳过完成通知', async () => {
+    const h = createSessionHarness(acceptingSend());
+    const { runner, notifier, isRunSilenced } = createRunnerHarness(h.session, { silenced: true });
+
+    await fireToCompletion(runner, h);
+
+    expect(isRunSilenced).toHaveBeenCalledWith('run-1');
+    expect(notifier.notify).not.toHaveBeenCalled();
+  });
+
+  it('success + 未静默 → 照常通知', async () => {
+    const h = createSessionHarness(acceptingSend());
+    const { runner, notifier } = createRunnerHarness(h.session, { silenced: false });
+
+    await fireToCompletion(runner, h);
+
+    expect(notifier.notify).toHaveBeenCalledTimes(1);
+  });
+
+  it('scheduler turn 绑定 host-owned runId,收尾后清理', async () => {
+    const h = createSessionHarness(acceptingSend());
+    const { runner } = createRunnerHarness(h.session, { silenced: false });
+
+    await fireToCompletion(runner, h);
+
+    expect(h.session.setVendorOptions).toHaveBeenNthCalledWith(1, {
+      [SCHEDULER_RUN_ID_VENDOR_OPTION]: 'run-1',
+    });
+    expect(h.session.setVendorOptions).toHaveBeenLastCalledWith({
+      [SCHEDULER_RUN_ID_VENDOR_OPTION]: undefined,
+    });
+    expect(h.vendorOptions[SCHEDULER_RUN_ID_VENDOR_OPTION]).toBeUndefined();
+  });
+
+  it('context 写入失败时只回滚当前 owner generation', async () => {
+    const h = createSessionHarness(acceptingSend());
+    const setVendorOptions = h.session.setVendorOptions as ReturnType<typeof vi.fn>;
+    setVendorOptions.mockImplementation(async (patch: Record<string, unknown>) => {
+      Object.assign(h.vendorOptions, patch);
+      if (patch[SCHEDULER_RUN_ID_VENDOR_OPTION] === 'run-1') {
+        throw new Error('context write failed');
+      }
+    });
+    const { runner } = createRunnerHarness(h.session, { silenced: false });
+
+    await fireToCompletion(runner, h);
+
+    expect(setVendorOptions).toHaveBeenNthCalledWith(1, {
+      [SCHEDULER_RUN_ID_VENDOR_OPTION]: 'run-1',
+    });
+    expect(setVendorOptions).toHaveBeenNthCalledWith(2, {
+      [SCHEDULER_RUN_ID_VENDOR_OPTION]: undefined,
+    });
+    expect(h.vendorOptions[SCHEDULER_RUN_ID_VENDOR_OPTION]).toBeUndefined();
+  });
+
+  it('旧 fire 收尾不能清掉同一 session 上较新的 run context', async () => {
+    let resolveA!: () => void;
+    let resolveB!: () => void;
+    const notifyA = new Promise<void>((resolve) => {
+      resolveA = resolve;
+    });
+    const notifyB = new Promise<void>((resolve) => {
+      resolveB = resolve;
+    });
+    const h = createSessionHarness(acceptingSend());
+    const { runner, notifier } = createRunnerHarness(h.session, {
+      silenced: false,
+      notifyImpl: async (_schedule, run) => (run.id === 'run-a' ? notifyA : notifyB),
+    });
+
+    const fireA = runner.fire(
+      baseSchedule({ id: 'schedule-a' }),
+      createFireContext('run-a'),
+    );
+    await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalledTimes(1));
+    h.emit({ type: 'done', data: {} });
+    await vi.waitFor(() =>
+      expect(notifier.notify).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.objectContaining({ id: 'run-a' }),
+      ),
+    );
+
+    // A's turn is done, but its fire is still finalizing notification work.
+    // B is accepted on the same session before A's finally runs.
+    const fireB = runner.fire(
+      baseSchedule({ id: 'schedule-b' }),
+      createFireContext('run-b'),
+    );
+    await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalledTimes(2));
+    h.emit({ type: 'done', data: {} });
+    await vi.waitFor(() =>
+      expect(notifier.notify).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.objectContaining({ id: 'run-b' }),
+      ),
+    );
+    expect(h.vendorOptions[SCHEDULER_RUN_ID_VENDOR_OPTION]).toBe('run-b');
+
+    resolveA();
+    await fireA;
+    expect(h.vendorOptions[SCHEDULER_RUN_ID_VENDOR_OPTION]).toBe('run-b');
+
+    resolveB();
+    await fireB;
+    expect(h.vendorOptions[SCHEDULER_RUN_ID_VENDOR_OPTION]).toBeUndefined();
+  });
+
+  it('新 fire 的 context 写入仍在 await 时,旧 fire 收尾也不能清掉它', async () => {
+    let resolveNotifyA!: () => void;
+    let releaseBindB!: () => void;
+    const notifyA = new Promise<void>((resolve) => {
+      resolveNotifyA = resolve;
+    });
+    const bindB = new Promise<void>((resolve) => {
+      releaseBindB = resolve;
+    });
+    const h = createSessionHarness(acceptingSend());
+    const setVendorOptions = h.session.setVendorOptions as ReturnType<typeof vi.fn>;
+    setVendorOptions.mockImplementation(async (patch: Record<string, unknown>) => {
+      Object.assign(h.vendorOptions, patch);
+      if (patch[SCHEDULER_RUN_ID_VENDOR_OPTION] === 'run-b') await bindB;
+    });
+    const { runner, notifier } = createRunnerHarness(h.session, {
+      silenced: false,
+      notifyImpl: async (_schedule, run) => (run.id === 'run-a' ? notifyA : undefined),
+    });
+
+    const fireA = runner.fire(
+      baseSchedule({ id: 'schedule-a' }),
+      createFireContext('run-a'),
+    );
+    await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalledTimes(1));
+    h.emit({ type: 'done', data: {} });
+    await vi.waitFor(() =>
+      expect(notifier.notify).toHaveBeenCalledWith(
+        expect.anything(),
+        expect.objectContaining({ id: 'run-a' }),
+      ),
+    );
+
+    const fireB = runner.fire(
+      baseSchedule({ id: 'schedule-b' }),
+      createFireContext('run-b'),
+    );
+    await vi.waitFor(() =>
+      expect(setVendorOptions).toHaveBeenCalledWith({
+        [SCHEDULER_RUN_ID_VENDOR_OPTION]: 'run-b',
+      }),
+    );
+
+    // B already mutated the shared option but its async bind has not settled.
+    // A's late finally must see B's owner generation and leave the value alone.
+    expect(h.vendorOptions[SCHEDULER_RUN_ID_VENDOR_OPTION]).toBe('run-b');
+    resolveNotifyA();
+    await fireA;
+    expect(h.vendorOptions[SCHEDULER_RUN_ID_VENDOR_OPTION]).toBe('run-b');
+
+    releaseBindB();
+    await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalledTimes(2));
+    h.emit({ type: 'done', data: {} });
+    await fireB;
+    expect(h.vendorOptions[SCHEDULER_RUN_ID_VENDOR_OPTION]).toBeUndefined();
+  });
+
+  it('每轮发送权威 firedAt 上下文,静默任务再追加主动上报协议,落库仍保留原始 prompt', async () => {
+    const h = createSessionHarness(acceptingSend());
+    const { runner } = createRunnerHarness(h.session, { silenced: false });
+
+    const firePromise = runner.fire(
+      baseSchedule({ silentWhenIdle: true }),
+      createFireContext(),
+    );
+    await vi.waitFor(() => {
+      expect(mocks.createMessage).toHaveBeenCalled();
+    });
+    h.emit({ type: 'done', data: {} });
+    await firePromise;
+
+    const sent = (h.session.send as ReturnType<typeof vi.fn>).mock.calls[0][0] as {
+      content: string;
+    };
+    expect(sent.content.startsWith('check the PR status')).toBe(true);
+    expect(sent.content).toContain('[Scheduled run context]');
+    expect(sent.content).toContain('firedAtEpochMs: 1700000000100');
+    expect(sent.content).toContain('firedAtUtc: 2023-11-14T22:13:20.100Z');
+    expect(sent.content).toContain('firedAtInScheduleTimezone: 2023-11-15T06:13:20[Asia/Shanghai]');
+    expect(sent.content).toContain('schedule_notify_current_run');
+    expect(sent.content).toContain('Successful runs do not notify by default');
+    expect(sent.content).toContain('with no arguments');
+    expect(sent.content).not.toContain('call_tool');
+    expect(sent.content).not.toContain('run-1');
+    const [, body] = mocks.createMessage.mock.calls[0];
+    expect(body.content).toBe('check the PR status');
+  });
+
+  it('silentWhenIdle=false → 仍注入 firedAt 上下文,但不注入静默协议', async () => {
+    const h = createSessionHarness(acceptingSend());
+    const { runner } = createRunnerHarness(h.session, { silenced: false });
+
+    await fireToCompletion(runner, h);
+
+    const sent = (h.session.send as ReturnType<typeof vi.fn>).mock.calls[0][0] as {
+      content: string;
+    };
+    expect(sent.content.startsWith('check the PR status')).toBe(true);
+    expect(sent.content).toContain('[Scheduled run context]');
+    expect(sent.content).toContain('firedAtEpochMs: 1700000000100');
+    expect(sent.content).not.toContain('[Silent scheduled run]');
+    const [, body] = mocks.createMessage.mock.calls[0];
+    expect(body.content).toBe('check the PR status');
+  });
+
+  it('successive runs retain their own trigger time across Auckland DST and a UTC date boundary', async () => {
+    const h = createSessionHarness(acceptingSend());
+    const { runner } = createRunnerHarness(h.session, { silenced: false });
+    const schedule = baseSchedule({
+      timezone: 'Pacific/Auckland',
+      prompt: 'Find appointments for the next seven days',
+    });
+    const cases: Array<[string, string]> = [
+      ['2026-09-26T12:00:00.000Z', '2026-09-27T00:00:00[Pacific/Auckland]'],
+      ['2026-09-26T13:59:59.123Z', '2026-09-27T01:59:59[Pacific/Auckland]'],
+      ['2026-09-26T14:00:00.456Z', '2026-09-27T03:00:00[Pacific/Auckland]'],
+    ];
+    for (const [index, [utc, local]] of cases.entries()) {
+      const fire = runner.fire(schedule, {
+        ...createFireContext(`run-${index}`),
+        firedAt: Date.parse(utc),
+      });
+      await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalledTimes(index + 1));
+      h.emit({ type: 'done', data: {} });
+      await fire;
+      const sent = (h.session.send as ReturnType<typeof vi.fn>).mock.calls[index][0] as {
+        content: string;
+      };
+      expect(sent.content).toContain(`firedAtEpochMs: ${Date.parse(utc)}`);
+      expect(sent.content).toContain(`firedAtUtc: ${utc}`);
+      expect(sent.content).toContain(`firedAtInScheduleTimezone: ${local}`);
+      expect(sent.content.startsWith(schedule.prompt)).toBe(true);
+      expect(mocks.createMessage.mock.calls[index][1].content).toBe(schedule.prompt);
+    }
+  });
+
+  it('failed + silenced → 仍然通知(fail-safe,异常必须可见)', async () => {
+    const h = createSessionHarness(async (_message, opts) => {
+      await opts?.onAccepted?.();
+      throw new Error('send blew up');
+    });
+    const { runner, notifier } = createRunnerHarness(h.session, { silenced: true });
+
+    await expect(runner.fire(baseSchedule(), createFireContext())).rejects.toThrow();
+
+    expect(notifier.notify).toHaveBeenCalledTimes(1);
+  });
+
+  it('已被卡死守卫强制收口的 run:success 迟到 settle 不重复通知', async () => {
+    // 引擎强制收口时已按任务配置投过失败通知。常见顺序是"引擎先投、runner 几分钟后才
+    // settle",runner 若照常走 finalizeRun,用户会为同一轮收到两条
+    // (review #944 第十四轮 P1)。
+    const h = createSessionHarness(acceptingSend());
+    const { runner, notifier, isRunAbandoned } = createRunnerHarness(h.session, {
+      silenced: false,
+      abandoned: true,
+    });
+
+    await fireToCompletion(runner, h);
+
+    expect(isRunAbandoned).toHaveBeenCalled();
+    expect(notifier.notify).not.toHaveBeenCalled();
+  });
+
+  it('已被卡死守卫强制收口的 run:失败路径也不重复通知', async () => {
+    const h = createSessionHarness(async (_message, opts) => {
+      await opts?.onAccepted?.();
+      throw new Error('send blew up');
+    });
+    const { runner, notifier } = createRunnerHarness(h.session, {
+      silenced: false,
+      abandoned: true,
+    });
+
+    await expect(runner.fire(baseSchedule(), createFireContext())).rejects.toThrow();
+
+    expect(notifier.notify).not.toHaveBeenCalled();
+  });
+
+  it('通知权在投递开始之前就已认领(不是投递完才认领)', async () => {
+    // abandoned 预检只在进入 notify 之前有效。notifier.notify 是 await,期间强制收口完全
+    // 可能把这一轮标成 abandoned,并因为 runnerNotifiedFailure 还是 false 而并发投出第二
+    // 条通知。认领必须早于投递,引擎的 needsForcedFailureNotification 才看得见
+    // (review #944 第十五轮 P1)。
+    const h = createSessionHarness(acceptingSend());
+    const { runner, notifier } = createRunnerHarness(h.session, { silenced: false });
+    const notified: string[] = [];
+    const ctx = createFireContext();
+    (ctx as { onRunnerNotified?: (k: string) => void }).onRunnerNotified = (k) => {
+      notified.push(k);
+    };
+    // 投递卡住:此刻若还没认领,就存在竞态窗口
+    let releaseNotify!: () => void;
+    notifier.notify.mockImplementationOnce(
+      () => new Promise<void>((resolve) => { releaseNotify = resolve; }),
+    );
+
+    const firePromise = runner.fire(baseSchedule(), ctx);
+    await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalled());
+    h.emit({ type: 'done', data: {} });
+
+    // 投递仍挂着,但认领已经发生
+    await vi.waitFor(() => expect(notifier.notify).toHaveBeenCalled());
+    expect(notified).toEqual(['success']);
+
+    releaseNotify();
+    await firePromise;
+    expect(notified).toEqual(['success']);
+  });
+
+  it('守卫 abort 之后才拿到成功结果:压住这条自相矛盾的成功通知', async () => {
+    // 守卫 abort 已经发出、强制释放的宽限还没到点时,runner 可能恰好拿到成功结果。此刻
+    // abandoned 仍是 false,旧实现照常投一条"成功";紧接着引擎看到 stallAbortedAt,把这一轮
+    // 记成 failed 并补投一条"失败" —— 同一轮两条互相矛盾的通知(review #944 第十八轮 P1)。
+    const h = createSessionHarness(acceptingSend());
+    const { runner, notifier } = createRunnerHarness(h.session, { silenced: false });
+    const controller = new AbortController();
+    const ctx = createFireContext();
+    (ctx as { signal: AbortSignal }).signal = controller.signal;
+
+    const firePromise = runner.fire(baseSchedule(), ctx);
+    await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalled());
+    controller.abort(); // 卡死守卫开火
+    h.emit({ type: 'done', data: {} }); // 但这一轮其实跑完了
+    await firePromise;
+
+    expect(notifier.notify).not.toHaveBeenCalled();
+  });
+
+  it('守卫 abort 之后拿到失败结果:失败通知照发(异常必须可见)', async () => {
+    // 压 success 不能顺手把失败也压掉。引擎那边有 needsForcedFailureNotification 兜着
+    // 去重(runner 认领过 'failure' 就不再补投),所以这条照发不会变成双份。
+    // 注:send 自己抛错时若 signal 已 abort,runner 更早就直接 rethrow、压根不到
+    // finalizeRun(第五轮已确立的语义,由引擎补发)。能带着 runError 走到 finalizeRun 的
+    // 是"turn 已受理、之后收到终态 error"这条路,所以这里这么构造。
+    const h = createSessionHarness(acceptingSend());
+    const { runner, notifier } = createRunnerHarness(h.session, { silenced: false });
+    const controller = new AbortController();
+    const ctx = createFireContext();
+    (ctx as { signal: AbortSignal }).signal = controller.signal;
+
+    const firePromise = runner.fire(baseSchedule(), ctx);
+    await vi.waitFor(() => expect(mocks.createMessage).toHaveBeenCalled());
+    controller.abort();
+    h.emit({ type: 'error', data: { message: 'upstream died', isTerminal: true } });
+    await expect(firePromise).rejects.toThrow();
+
+    expect(notifier.notify).toHaveBeenCalledTimes(1);
+  });
+
+  it('未被强制收口时通知照发(去重不能变成永久静默)', async () => {
+    const h = createSessionHarness(acceptingSend());
+    const { runner, notifier } = createRunnerHarness(h.session, {
+      silenced: false,
+      abandoned: false,
+    });
+
+    await fireToCompletion(runner, h);
+
+    expect(notifier.notify).toHaveBeenCalledTimes(1);
+  });
+});

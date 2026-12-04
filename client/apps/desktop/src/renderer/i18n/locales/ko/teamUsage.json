@@ -1,0 +1,169 @@
+{
+  "page": {
+    "title": "사용량",
+    "refresh": "새로고침",
+    "range": "기간",
+    "project": "프로젝트",
+    "allProjects": "모든 프로젝트",
+    "clearProject": "프로젝트 필터 지우기",
+    "timezoneUpdated": "{{tz}} · {{time}} 업데이트"
+  },
+  "tabs": {
+    "usage": "개요",
+    "errors": "오류"
+  },
+  "range": {
+    "days": "{{count}}일"
+  },
+  "kpi": {
+    "cost": "비용 · {{count}}일",
+    "tokens": "Tokens · {{count}}일",
+    "tokensHint": "{{input}} 입력 · {{output}} 출력",
+    "time": "실행 시간 · {{count}}일",
+    "timeHint": "{{runs}}회 실행",
+    "runs": "실행 · {{count}}일",
+    "runsHint": "실패 {{failed}} · 이슈 {{issues}}개",
+    "title": "합계",
+    "unpriced": "가격 미정",
+    "unpricedHint": "사용한 모델에 단가가 설정되어 있지 않아 비용이 0으로 계산됩니다. 대신 Tokens와 실행 시간을 확인하세요."
+  },
+  "trend": {
+    "title": "추세",
+    "grain": "집계 단위",
+    "metric": "지표",
+    "daily": "일별",
+    "weekly": "주별",
+    "cost": "비용",
+    "tokens": "Tokens",
+    "time": "시간",
+    "runs": "실행",
+    "series": {
+      "completed": "성공",
+      "failed": "실패",
+      "cancelled": "중지됨"
+    },
+    "empty": {
+      "cost": "이 기간에 비용 기록이 없습니다",
+      "tokens": "이 기간에 Tokens 기록이 없습니다",
+      "time": "이 기간에 실행 시간 기록이 없습니다",
+      "runs": "이 기간에 실행이 없습니다"
+    }
+  },
+  "leaderboard": {
+    "squads": "스쿼드 사용량",
+    "squad": "스쿼드",
+    "title": "디지털 직원별",
+    "empty": "이 기간에는 실행이 없습니다.",
+    "employee": "디지털 직원",
+    "cost": "비용",
+    "tokens": "Tokens",
+    "time": "실행 시간",
+    "runs": "실행",
+    "restricted": "제한된 디지털 직원",
+    "deleted": "삭제된 디지털 직원",
+    "archived": "보관됨",
+    "failed": "실패",
+    "openEmployee": "AI 직원 상세 열기",
+    "relative": "상대 사용량",
+    "sortLabel": "비교 기준",
+    "showAll": "모두 표시",
+    "showLess": "접기",
+    "countHint": "{{visible}} / {{total}}명의 디지털 직원 표시"
+  },
+  "empty": {
+    "title": "아직 사용량이 없습니다",
+    "projectTitle": "선택한 기간에 이 프로젝트의 실행이 없습니다",
+    "projectBody": "기간을 바꾸거나 '전체 프로젝트'로 돌아가 전체 사용량을 확인하세요."
+  },
+  "errors": {
+    "failed": "실패한 실행 · {{count}}일",
+    "failedHint": "총 {{total}}건의 종료된 실행 중",
+    "rate": "실패율",
+    "affected": "영향받은 디지털 직원 · {{count}}일",
+    "affectedHint": "최다: {{name}} · {{count}}회",
+    "trend": "실패 추세",
+    "byReason": "원인별",
+    "byEmployee": "디지털 직원별",
+    "none": "이 기간에는 실패가 없습니다.",
+    "colReason": "원인",
+    "colFailed": "실패",
+    "colRuns": "실행",
+    "colRunsHint": "이 기간의 종료된 실행 수",
+    "showRuns": "실패한 실행 보기",
+    "runsTitle": "실패한 실행 · {{filter}}",
+    "closeRuns": "실패한 실행 닫기",
+    "runsHidden": "그 밖에 {{parts}}는 표시하지 않았습니다.",
+    "runsEmpty": "이 실패한 실행은 모두 표시할 수 없습니다: {{parts}}.",
+    "noIssue": "작업 밖의 실행",
+    "openRun": "작업 열기",
+    "transcript": "실행 기록",
+    "visibleOf": "볼 수 있음 {{shown}} / 전체 {{total}}",
+    "hidden": {
+      "restricted_employee": "볼 수 없는 비공개 AI 직원의 실행 {{count}}개",
+      "private_chat": "다른 사람의 비공개 대화 속 실행 {{count}}개",
+      "deleted_chat": "삭제된 대화 속 실행 {{count}}개",
+      "limit": "목록 한도(200개)를 넘긴 이전 실행 {{count}}개"
+    },
+    "hiddenJoin": ", ",
+    "issueDeleted": "삭제된 작업",
+    "chat": "대화: {{title}}",
+    "untitledChat": "제목 없는 대화",
+    "openChat": "이 대화 열기",
+    "sortLabel": "정렬 기준",
+    "sortFailed": "실패 수",
+    "sortRate": "실패율",
+    "mix": "실패 구성",
+    "mixCount": "{{count}}건 실패",
+    "smallSample": "실행이 {{count}}회 미만이라 실패율은 참고용입니다"
+  },
+  "duration": {
+    "lessThanMinute": "1분 미만",
+    "minutes": "{{m}}분",
+    "hoursMinutes": "{{h}}시간 {{m}}분",
+    "tick": {
+      "seconds": "{{n}}초",
+      "minutes": "{{n}}분",
+      "hours": "{{n}}시간"
+    }
+  },
+  "status": {
+    "completed": "완료됨",
+    "failed": "실패",
+    "cancelled": "중지됨"
+  },
+  "employee": {
+    "title": "사용량",
+    "cost": "비용",
+    "tokens": "Tokens",
+    "runs": "실행",
+    "time": "실행 시간",
+    "failed": "{{count}}건 실패",
+    "chart": "일별 비용",
+    "successRate": "성공률",
+    "successHint": "성공률은 완료 및 실패한 실행을 기준으로 계산하며, 중지된 실행은 제외됩니다.",
+    "successUnavailable": "이 기간에는 완료 또는 실패한 실행이 없어 성공률을 계산할 수 없습니다.",
+    "avgDuration": "평균 소요 시간"
+  },
+  "reasons": {
+    "cancelled": "중지됨",
+    "unclassified": "미분류",
+    "queued_expired": "대기열에서 만료",
+    "timeout": "시간 초과",
+    "codex_semantic_inactivity": "오랫동안 출력 없음",
+    "resume_invalid": "세션 재개 불가",
+    "idle_watchdog": "응답 없어 중지됨",
+    "runtime_offline": "노드 오프라인",
+    "runtime_recovery": "노드 재시작으로 중단",
+    "environment_prepare_failed": "작업 공간 준비 실패",
+    "agent_error_unknown": "엔진 오류",
+    "agent_error_context_overflow": "컨텍스트 초과",
+    "agent_error_model_not_found_or_unavailable": "모델 사용 불가",
+    "agent_error_process_failure": "엔진 프로세스 비정상 종료",
+    "agent_error_provider_auth_or_access": "모델 서비스 인증 오류",
+    "agent_error_provider_capacity_or_rate_limit": "모델 서비스 요청 제한",
+    "agent_error_provider_network": "모델 서비스 네트워크 오류",
+    "agent_error_provider_quota_limit": "모델 할당량 부족",
+    "agent_error_provider_server_error": "모델 서비스 오류",
+    "quota_window_exhausted": "{{appName}} 5시간 할당량 소진"
+  }
+}

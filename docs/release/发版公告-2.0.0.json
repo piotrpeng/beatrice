@@ -1,0 +1,1145 @@
+{
+  "schemaVersion": 1,
+  "contentByLocale": {
+    "zh-CN": {
+      "intro": "本次更新开放 Team 模式，新增「问 Kwork」、Windows 托盘和个人自动化 Webhook，并修复了会话续接、文件预览和用量显示等问题。需配合 Kwork 2.0.0 服务端使用。",
+      "topics": [
+        {
+          "id": "team-mode",
+          "title": "开放 Team 模式，可在团队空间与同事和数字员工一起推进任务和目标、共享文件、设置自动化",
+          "category": "feature"
+        },
+        {
+          "id": "empty-projects",
+          "title": "在个人模式下，可以直接新建空白项目",
+          "category": "feature"
+        },
+        {
+          "id": "default-project",
+          "title": "可以给没有选项目的新任务设置一个默认项目",
+          "category": "feature"
+        },
+        {
+          "id": "automation-runs",
+          "title": "个人侧栏新增可折叠的自动化分组，方便查看运行记录",
+          "category": "feature"
+        },
+        {
+          "id": "pr-archive",
+          "title": "任务关联的 PR 或 MR 全部合并后，可以在任务顶栏直接归档",
+          "category": "feature"
+        },
+        {
+          "id": "node-browser",
+          "title": "AI 可以在服务器上打开网页、读正文和截图，桌面客户端离线时也能用",
+          "category": "feature"
+        },
+        {
+          "id": "node-office",
+          "title": "可以在服务器工作区把旧版 Office 文件转成新版、提取文字或导出 PDF",
+          "category": "feature"
+        },
+        {
+          "id": "usage-node-leads",
+          "title": "节点组长可以在用量页查看本节点各成员的用量和额度",
+          "category": "feature"
+        },
+        {
+          "id": "user-guide",
+          "title": "可以在浏览器里查阅 Kwork 图文使用指南",
+          "category": "feature"
+        },
+        {
+          "id": "ask-kwork",
+          "title": "从个人或 Team 模式底栏点「问 Kwork」，可以打开浮窗并切换最近的对话",
+          "category": "feature"
+        },
+        {
+          "id": "windows-tray",
+          "title": "鼠标移到 Windows 托盘图标上，就能查看任务、用量和额度，也可以选择显示哪些额度",
+          "category": "feature"
+        },
+        {
+          "id": "solo-webhooks",
+          "title": "GitLab 等外部系统可以通过带签名的 Webhook 触发个人自动化，绑定的客户端上线后开始运行",
+          "category": "feature"
+        },
+        {
+          "id": "manual-pr-links",
+          "title": "对话里的 PR 或 MR 可以加到任务顶栏，方便随时查看状态和详情",
+          "category": "feature"
+        },
+        {
+          "id": "feedback-notifications",
+          "title": "反馈有新回复或状态变化时，左上角菜单会提醒",
+          "category": "feature"
+        },
+        {
+          "id": "idle-task-archive",
+          "title": "可以自动归档闲置的个人任务，打开中的任务和草稿会保留",
+          "category": "feature"
+        },
+        {
+          "id": "pinned-activity-sort",
+          "title": "置顶任务和项目可按最近活动排序，也可以切回手动排序",
+          "category": "feature"
+        },
+        {
+          "id": "queued-attachments",
+          "title": "在聊天末尾能看到排队消息的全文和附件，翻看历史时也能继续编辑",
+          "category": "improvement"
+        },
+        {
+          "id": "batch-resume",
+          "title": "重新打开客户端后，可以一次继续多条中断的会话",
+          "category": "improvement"
+        },
+        {
+          "id": "codex-compact",
+          "title": "在 Codex 会话里输入 /compact 或从菜单选择压缩，重新打开的会话也可以压缩已有历史",
+          "category": "improvement"
+        },
+        {
+          "id": "project-memory",
+          "title": "Kwork 和 SSH 项目的记忆保存在服务器，首次使用时会自动迁移对应的本机记忆",
+          "category": "improvement"
+        },
+        {
+          "id": "model-effort",
+          "title": "模型列表底部可以用滑杆调整推理强度，并看清当前模型支持哪些档位",
+          "category": "improvement"
+        },
+        {
+          "id": "mcp-fullscreen",
+          "title": "支持全屏的 MCP 表单可以从卡片上放大，按 Esc 回到聊天",
+          "category": "improvement"
+        },
+        {
+          "id": "private-window-update",
+          "title": "发布或撤回版本后，在线客户端会及时更新提示",
+          "category": "improvement"
+        },
+        {
+          "id": "computer-yield",
+          "title": "你正在用鼠标或键盘时，AI 会暂缓在前台操作",
+          "category": "improvement"
+        },
+        {
+          "id": "file-video-preview",
+          "title": "远程视频可以直接在预览里另存为，关掉预览就会停止播放",
+          "category": "improvement"
+        },
+        {
+          "id": "usage-speed",
+          "title": "Claude Code 和 Codex 的回复速度从第一段输出开始算，减少等待首段输出对读数的影响",
+          "category": "improvement"
+        },
+        {
+          "id": "async-questions",
+          "title": "Claude Code 和 Codex 提过的问题可以留到下一轮再答，过期的问题可以撤回",
+          "category": "improvement"
+        },
+        {
+          "id": "review-branch-search",
+          "title": "审查文件改动时，可以搜索要对比的 Git 分支",
+          "category": "improvement"
+        },
+        {
+          "id": "search-drafts",
+          "title": "关闭会话搜索后，下次打开仍会保留原来的搜索词，结果也会显示任务标签",
+          "category": "improvement"
+        },
+        {
+          "id": "file-tree-path-copy",
+          "title": "文件树里的文件夹也可以右键复制路径",
+          "category": "improvement"
+        },
+        {
+          "id": "quota-balance-rounding",
+          "title": "会话底栏用整数百分比显示剩余额度",
+          "category": "improvement"
+        },
+        {
+          "id": "memory-stop-reason",
+          "title": "如果命令因为服务器内存不足而停止，输出里会说明原因",
+          "category": "improvement"
+        },
+        {
+          "id": "idle-session-memory",
+          "title": "服务器内存紧张时会先释放空闲会话，下次发消息还能接着聊",
+          "category": "improvement"
+        },
+        {
+          "id": "wallpaper-cards",
+          "title": "开启壁纸后，自动化和技能市场的卡片可以透出背景",
+          "category": "improvement"
+        },
+        {
+          "id": "settings-navigation",
+          "title": "滚动设置菜单时，返回按钮和搜索框会留在顶部",
+          "category": "improvement"
+        },
+        {
+          "id": "default-display-name",
+          "title": "账号沿用默认显示名时，用户名的首字母会大写",
+          "category": "improvement"
+        },
+        {
+          "id": "change-card-speed",
+          "title": "Claude Code 一轮改了多个文件时，改动卡会更快出现",
+          "category": "improvement"
+        },
+        {
+          "id": "codex-savepoints",
+          "title": "Codex 在 Kwork 的 Git 工作区保存回滚记录时，只重读有改动的文件",
+          "category": "improvement"
+        },
+        {
+          "id": "menu-and-toast-motion",
+          "title": "下拉菜单和提示条打开、收起时的过渡更顺畅",
+          "category": "improvement"
+        },
+        {
+          "id": "mcp-draft",
+          "title": "再次打开同一张支持保存状态的 MCP 表单，可以接着填上次的内容",
+          "category": "improvement"
+        },
+        {
+          "id": "running-follow-up",
+          "title": "可以设置任务运行时发出的消息默认排队还是插话",
+          "category": "improvement"
+        },
+        {
+          "id": "browser-page-reading",
+          "title": "浏览器工具可以在同一个标签页连续打开页面、执行操作和读正文",
+          "category": "improvement"
+        },
+        {
+          "id": "usage-heatmap",
+          "title": "调整窗口或切换用量历史范围时，热力图的日期格会保持方形",
+          "category": "improvement"
+        },
+        {
+          "id": "ssh-errors",
+          "title": "SSH 连不上时会说明原因，主机指纹有变化也会提醒检查",
+          "category": "improvement"
+        },
+        {
+          "id": "selection-quote",
+          "title": "选中自己发出的消息或渠道卡片里的文字，可以直接引用到输入框",
+          "category": "improvement"
+        },
+        {
+          "id": "model-id",
+          "title": "模型显示名相同时，可以在选择器里看模型 ID 来区分",
+          "category": "improvement"
+        },
+        {
+          "id": "computer-direct-settings",
+          "title": "电脑操作需要安装或授权时，可以从聊天里的提示直接打开设置",
+          "category": "improvement"
+        },
+        {
+          "id": "daily-quota-window",
+          "title": "设有每日额度的账号会按平台配置显示额度什么时候重置",
+          "category": "improvement"
+        },
+        {
+          "id": "files-nested-video",
+          "title": "工作区可以预览常见 .NET 源码和没有扩展名的视频",
+          "category": "improvement"
+        },
+        {
+          "id": "markdown-and-clipboard",
+          "title": "聊天选区可以只复制正文，长公式和从右向左书写的文字也能正常显示",
+          "category": "improvement"
+        },
+        {
+          "id": "long-conversation",
+          "title": "长会话滚动更顺畅，切回来还停在原来的阅读位置",
+          "category": "improvement"
+        },
+        {
+          "id": "longer-automation-prompt",
+          "title": "编辑较长的个人自动化提示词时，可以先展开再修改",
+          "category": "improvement"
+        },
+        {
+          "id": "scheduler-navigation",
+          "title": "折叠个人自动化分组后，仍能看到有没有未读任务",
+          "category": "improvement"
+        },
+        {
+          "id": "handoff-context",
+          "title": "换引擎继续任务时，会带上之前的目标和约束，并说明有哪些内容没带过来",
+          "category": "improvement"
+        },
+        {
+          "id": "collab-worker-reports",
+          "title": "重启客户端或暂时发不出去时，协同回报可以继续发送，排队中的回报也能整理",
+          "category": "improvement"
+        },
+        {
+          "id": "solo-project-appearance",
+          "title": "可以从侧栏或会话顶栏修改个人项目的名称和图标",
+          "category": "improvement"
+        },
+        {
+          "id": "plan-feedback-layout",
+          "title": "计划审批卡的反馈框和提交按钮放在一起，改完意见就能发送",
+          "category": "improvement"
+        },
+        {
+          "id": "question-selection",
+          "title": "多选提问卡会标出已经选了哪些答案，也支持用键盘选择",
+          "category": "improvement"
+        },
+        {
+          "id": "workspace-file-isolation",
+          "title": "读写或下载工作区文件时，按当前账号的权限处理",
+          "category": "improvement"
+        },
+        {
+          "id": "browser-intranet",
+          "title": "内置和外置浏览器都能正常打开当前网络可访问的内网站点",
+          "category": "fix"
+        },
+        {
+          "id": "send-edited-reply",
+          "title": "编辑并重发一条消息后，新回复会立刻出现在当前对话",
+          "category": "fix"
+        },
+        {
+          "id": "files-link-refresh",
+          "title": "链接目录或它指向的文件有改动时，文件树和已打开的预览会跟着更新",
+          "category": "fix"
+        },
+        {
+          "id": "files-linked-edit",
+          "title": "编辑时如果文件链接换了目标，保存会提示重新打开文件，避免覆盖错文件",
+          "category": "fix"
+        },
+        {
+          "id": "file-audio-seek",
+          "title": "远程音频拖到末尾附近时，仍能播放剩下的片段",
+          "category": "fix"
+        },
+        {
+          "id": "history-codex-fork",
+          "title": "从 Codex 历史消息分叉后，第一条消息可以正常发送",
+          "category": "fix"
+        },
+        {
+          "id": "history-codex-import",
+          "title": "导入旧供应商的 Codex 对话后，可以接着原来的历史继续聊",
+          "category": "fix"
+        },
+        {
+          "id": "history-import-title",
+          "title": "再次导入任务时，会保留你手动改过的标题",
+          "category": "fix"
+        },
+        {
+          "id": "mcp-codex-recovery",
+          "title": "Codex 续聊时能重新找到恢复上线的 MCP 工具，也能加载更新后的配置",
+          "category": "fix"
+        },
+        {
+          "id": "separated-accounts",
+          "title": "切换账号后，会话、项目和团队页面只显示当前账号的数据",
+          "category": "fix"
+        },
+        {
+          "id": "usage-ledger",
+          "title": "侧栏和会话底栏的个人额度显示一致，返回界面后也会补上后台运行消耗的用量",
+          "category": "fix"
+        },
+        {
+          "id": "forked-session-resume",
+          "title": "进程重启后，分叉任务和辅助对话还能接着原来的上下文聊",
+          "category": "fix"
+        },
+        {
+          "id": "live-wallpaper-flicker",
+          "title": "动态壁纸短暂缓冲时，不再闪回静态背景",
+          "category": "fix"
+        },
+        {
+          "id": "corner-notifications",
+          "title": "Windows 主窗口最大化时，角落通知有声音也会正常显示卡片",
+          "category": "fix"
+        },
+        {
+          "id": "profile-avatar-recovery",
+          "title": "服务器上的头像文件丢失后，客户端会尝试用本机保存的头像补回",
+          "category": "fix"
+        },
+        {
+          "id": "claude-side-chat",
+          "title": "从 Claude Code 主任务打开辅助对话时，主任务仍会正确显示后台工作状态",
+          "category": "fix"
+        },
+        {
+          "id": "session-lookup",
+          "title": "发送消息时遇到短暂网络错误，仍会保留原会话和上下文",
+          "category": "fix"
+        },
+        {
+          "id": "change-card-scope",
+          "title": "Claude Code 改动卡只列出当前工作区的文件",
+          "category": "fix"
+        },
+        {
+          "id": "change-card-queue",
+          "title": "连续发多条 Claude Code 消息时，每一轮的文件改动会各自显示",
+          "category": "fix"
+        },
+        {
+          "id": "change-card-large-file",
+          "title": "Claude Code 大幅重写文件后，打开改动对比不再卡住客户端",
+          "category": "fix"
+        },
+        {
+          "id": "goal-model",
+          "title": "个人目标继续运行时，会用你当前选定的模型",
+          "category": "fix"
+        },
+        {
+          "id": "retired-model-fallback",
+          "title": "会话原来的模型下架后，继续发消息会从模型列表里选一个可用的模型",
+          "category": "fix"
+        },
+        {
+          "id": "terminal-shortcuts",
+          "title": "可以用快捷键打开第一个底部终端，也可以关闭当前侧栏终端",
+          "category": "fix"
+        },
+        {
+          "id": "browser-settings-state",
+          "title": "打开设置再回来，内置浏览器仍会保留之前的网页和没提交的表单",
+          "category": "fix"
+        },
+        {
+          "id": "directory-display-name",
+          "title": "修改域账号的显示名时，个人资料会提示去公司 AD 修改",
+          "category": "fix"
+        },
+        {
+          "id": "disabled-account-connections",
+          "title": "账号停用后，已经打开的终端和 SSH 连接也会断开",
+          "category": "fix"
+        },
+        {
+          "id": "early-terminal-close",
+          "title": "远端终端还在连接时就关掉，之后也不会留下一个打开的终端",
+          "category": "fix"
+        },
+        {
+          "id": "remote-markdown-images",
+          "title": "远程会话里的文稿、审查结果、计划卡和右侧面板可以正常显示 Markdown 图片",
+          "category": "fix"
+        },
+        {
+          "id": "goal-quota-resume",
+          "title": "个人目标因额度用完而停下来后，等 Kwork 额度恢复就会继续",
+          "category": "fix"
+        },
+        {
+          "id": "collaboration-context",
+          "title": "让 AI 在对话中开启协同后，主助手还能接着之前的上下文继续处理",
+          "category": "fix"
+        },
+        {
+          "id": "connection-recovery",
+          "title": "Claude Code 和 Codex 短暂断线后，会尝试接着显示原来那一轮的输出",
+          "category": "fix"
+        },
+        {
+          "id": "updater-stall",
+          "title": "更新包持续下载得太慢时，会换一条连接接着下载",
+          "category": "fix"
+        },
+        {
+          "id": "memory-index",
+          "title": "助手按记忆索引里的文件名更新记忆时，会改到原来的条目",
+          "category": "fix"
+        },
+        {
+          "id": "cold-history-actions",
+          "title": "打开空闲会话的原生历史或回退时，会按需恢复会话，无需先发一条消息",
+          "category": "fix"
+        },
+        {
+          "id": "queued-model-settings",
+          "title": "消息排队时换了模型，轮到发送时会使用当前选择的模型和选项",
+          "category": "fix"
+        },
+        {
+          "id": "background-command-status",
+          "title": "回复发完后如果后台命令还在跑，任务会继续显示运行中",
+          "category": "fix"
+        },
+        {
+          "id": "engine-context-overflow",
+          "title": "上下文太长时会提示超过模型限制，避免反复尝试重连",
+          "category": "fix"
+        },
+        {
+          "id": "usage-node-transfer",
+          "title": "迁移执行节点后，个人用量历史会保留，额度提示会跟着切到新节点",
+          "category": "fix"
+        },
+        {
+          "id": "draft-slash",
+          "title": "在草稿中间选斜杠命令时，光标后面的字会保留",
+          "category": "fix"
+        },
+        {
+          "id": "compare-real-diff-lines",
+          "title": "审查文件改动时，以加号或减号开头的内容会完整显示",
+          "category": "fix"
+        },
+        {
+          "id": "scheduler-ssh-form",
+          "title": "个人自动化选择 SSH 项目后，支持的配置可以正常保存和重新打开",
+          "category": "fix"
+        },
+        {
+          "id": "scheduler-replies",
+          "title": "自动化的最终回复会留在对话里，继续运行失败时会说明原因",
+          "category": "fix"
+        },
+        {
+          "id": "schedule-model-selection",
+          "title": "个人自动化选了不可用的模型或执行目标时，保存前就会提示",
+          "category": "fix"
+        },
+        {
+          "id": "subscription-sync-running",
+          "title": "平台同步订阅设置时，正在运行的任务会继续",
+          "category": "fix"
+        },
+        {
+          "id": "terminal-exit-status",
+          "title": "终端正常退出时会显示实际退出状态",
+          "category": "fix"
+        },
+        {
+          "id": "local-system-shutdown",
+          "title": "Windows 注销或正常关机后，客户端不再误报上次意外退出",
+          "category": "fix"
+        },
+        {
+          "id": "native-browser-overlay",
+          "title": "打开聊天预览时，内置浏览器会让到后面，原来的网页仍然保留",
+          "category": "fix"
+        },
+        {
+          "id": "manual-update-display",
+          "title": "手动查到新版本后会立即显示提示，公告加载失败也能重新打开再试",
+          "category": "fix"
+        },
+        {
+          "id": "notifications-dedup",
+          "title": "同一条待回复、失败或新消息只会弹一次桌面通知",
+          "category": "fix"
+        },
+        {
+          "id": "worktree-restore",
+          "title": "Kwork 工作区的工作副本可以从保留的分支恢复，关闭恢复提示后不会反复弹出",
+          "category": "fix"
+        },
+        {
+          "id": "claude-task-isolation",
+          "title": "Claude Code 会话只显示属于当前会话的子代理任务卡",
+          "category": "fix"
+        },
+        {
+          "id": "worktree-remote-context",
+          "title": "查看 Kwork 或 SSH 项目的工作树时，会显示服务器工作区的分支和目录",
+          "category": "fix"
+        },
+        {
+          "id": "ssh-upload-policy",
+          "title": "平台关闭 SSH 上传后，编辑器只可保存已有文件",
+          "category": "fix"
+        },
+        {
+          "id": "auto-review-model-recovery",
+          "title": "自动审批找不到模型时，可以从提示直接打开当前任务的模型选择",
+          "category": "fix"
+        }
+      ]
+    },
+    "en": {
+      "intro": "This release opens Team mode and adds Ask Kwork, the Windows tray panel, and webhooks for Solo automations. It also fixes issues with reconnecting to conversations, previewing files, and displaying usage. Use it with Kwork Server 2.0.0.",
+      "topics": [
+        {
+          "id": "team-mode",
+          "title": "Team mode lets you work with teammates and digital employees on tasks and goals, share files, and set up automations",
+          "category": "feature"
+        },
+        {
+          "id": "empty-projects",
+          "title": "Create an empty project directly in Solo mode",
+          "category": "feature"
+        },
+        {
+          "id": "default-project",
+          "title": "Set a default project for new tasks when you haven’t picked one",
+          "category": "feature"
+        },
+        {
+          "id": "automation-runs",
+          "title": "A collapsible section in the Solo sidebar puts automation runs in one place",
+          "category": "feature"
+        },
+        {
+          "id": "pr-archive",
+          "title": "Archive a task from its header once all linked pull or merge requests have merged",
+          "category": "feature"
+        },
+        {
+          "id": "node-browser",
+          "title": "AI can open webpages, read text, and take screenshots on the server even while the desktop app is offline",
+          "category": "feature"
+        },
+        {
+          "id": "node-office",
+          "title": "Convert older Office files to newer formats, extract text, or export to PDF in the server workspace",
+          "category": "feature"
+        },
+        {
+          "id": "usage-node-leads",
+          "title": "Node leads can see usage and allowances for members on their node",
+          "category": "feature"
+        },
+        {
+          "id": "user-guide",
+          "title": "Open Kwork’s illustrated user guide in a browser",
+          "category": "feature"
+        },
+        {
+          "id": "ask-kwork",
+          "title": "Open Ask Kwork from the Solo or Team bottom bar and switch between recent conversations",
+          "category": "feature"
+        },
+        {
+          "id": "windows-tray",
+          "title": "Hover over the Windows tray icon to see tasks, usage, and allowances, and choose which allowances to show",
+          "category": "feature"
+        },
+        {
+          "id": "solo-webhooks",
+          "title": "External services such as GitLab can send signed webhooks to trigger Solo automations when the linked desktop app comes online",
+          "category": "feature"
+        },
+        {
+          "id": "manual-pr-links",
+          "title": "Add a pull or merge request from a conversation to the task header to see its status and details",
+          "category": "feature"
+        },
+        {
+          "id": "feedback-notifications",
+          "title": "The top-left menu alerts you when feedback gets a reply or changes status",
+          "category": "feature"
+        },
+        {
+          "id": "idle-task-archive",
+          "title": "Automatically archive idle Solo tasks while keeping open tasks and drafts",
+          "category": "feature"
+        },
+        {
+          "id": "pinned-activity-sort",
+          "title": "Sort pinned tasks and projects by recent activity or switch back to manual order",
+          "category": "feature"
+        },
+        {
+          "id": "queued-attachments",
+          "title": "See the full text and attachments of queued messages at the end of a chat, and keep editing while you browse its history",
+          "category": "improvement"
+        },
+        {
+          "id": "batch-resume",
+          "title": "Resume multiple interrupted conversations at once when you reopen the app",
+          "category": "improvement"
+        },
+        {
+          "id": "codex-compact",
+          "title": "Compact Codex context with /compact or the conversation menu, including history in a reopened conversation",
+          "category": "improvement"
+        },
+        {
+          "id": "project-memory",
+          "title": "The corresponding local memories migrate to the server the first time you use project memory in a Kwork or SSH project",
+          "category": "improvement"
+        },
+        {
+          "id": "model-effort",
+          "title": "Use the slider at the bottom of the model list to adjust reasoning effort and see which levels the model supports",
+          "category": "improvement"
+        },
+        {
+          "id": "mcp-fullscreen",
+          "title": "Expand supported MCP forms from the card and press Esc to return to the chat",
+          "category": "improvement"
+        },
+        {
+          "id": "private-window-update",
+          "title": "Online clients refresh their update notices when a version is published or withdrawn",
+          "category": "improvement"
+        },
+        {
+          "id": "computer-yield",
+          "title": "AI pauses foreground input while you’re using the mouse or keyboard",
+          "category": "improvement"
+        },
+        {
+          "id": "file-video-preview",
+          "title": "Save remote videos directly from the preview, and close the preview to stop playback",
+          "category": "improvement"
+        },
+        {
+          "id": "usage-speed",
+          "title": "Claude Code and Codex generation speeds are measured from the first output to reduce the effect of the initial wait",
+          "category": "improvement"
+        },
+        {
+          "id": "async-questions",
+          "title": "Questions asked by Claude Code and Codex can stay open across turns and be withdrawn when they’re no longer relevant",
+          "category": "improvement"
+        },
+        {
+          "id": "review-branch-search",
+          "title": "Search for the Git branch you want to compare when reviewing changes",
+          "category": "improvement"
+        },
+        {
+          "id": "search-drafts",
+          "title": "Conversation search keeps your last query when reopened and shows task tags in the results",
+          "category": "improvement"
+        },
+        {
+          "id": "file-tree-path-copy",
+          "title": "Copy a folder path from its context menu in the file tree",
+          "category": "improvement"
+        },
+        {
+          "id": "quota-balance-rounding",
+          "title": "The conversation footer shows remaining allowance as a whole percentage",
+          "category": "improvement"
+        },
+        {
+          "id": "memory-stop-reason",
+          "title": "Command output explains when a command stops because the server ran out of memory",
+          "category": "improvement"
+        },
+        {
+          "id": "idle-session-memory",
+          "title": "When server memory is low, idle sessions are released sooner and resume when you send another message",
+          "category": "improvement"
+        },
+        {
+          "id": "wallpaper-cards",
+          "title": "Automation and Skill Marketplace cards let the wallpaper show through when it’s enabled",
+          "category": "improvement"
+        },
+        {
+          "id": "settings-navigation",
+          "title": "The back button and search box stay at the top while you scroll through Settings",
+          "category": "improvement"
+        },
+        {
+          "id": "default-display-name",
+          "title": "Your username starts with a capital letter if you’re using the default display name",
+          "category": "improvement"
+        },
+        {
+          "id": "change-card-speed",
+          "title": "Change cards appear sooner when Claude Code edits several files in one turn",
+          "category": "improvement"
+        },
+        {
+          "id": "codex-savepoints",
+          "title": "Codex rereads only changed files when saving a rollback point in a Kwork Git workspace",
+          "category": "improvement"
+        },
+        {
+          "id": "menu-and-toast-motion",
+          "title": "Dropdown menus and notifications open and close more smoothly",
+          "category": "improvement"
+        },
+        {
+          "id": "mcp-draft",
+          "title": "Reopen the same MCP form that supports saving state and pick up where you left off",
+          "category": "improvement"
+        },
+        {
+          "id": "running-follow-up",
+          "title": "Choose whether messages sent during a running task queue or steer it by default",
+          "category": "improvement"
+        },
+        {
+          "id": "browser-page-reading",
+          "title": "The browser tool can open a page, interact with it, and read its text in the same tab",
+          "category": "improvement"
+        },
+        {
+          "id": "usage-heatmap",
+          "title": "Usage heatmap cells stay square as you resize the window or change the date range",
+          "category": "improvement"
+        },
+        {
+          "id": "ssh-errors",
+          "title": "SSH connection failures explain the cause and prompt you to check changed host fingerprints",
+          "category": "improvement"
+        },
+        {
+          "id": "selection-quote",
+          "title": "Quote selected text from your own messages or channel cards into the composer",
+          "category": "improvement"
+        },
+        {
+          "id": "model-id",
+          "title": "The model picker shows model IDs to help distinguish models with the same name",
+          "category": "improvement"
+        },
+        {
+          "id": "computer-direct-settings",
+          "title": "Open the relevant settings directly from the chat prompt when computer use needs installation or permission",
+          "category": "improvement"
+        },
+        {
+          "id": "daily-quota-window",
+          "title": "Accounts with a daily allowance show when it resets according to the platform schedule",
+          "category": "improvement"
+        },
+        {
+          "id": "files-nested-video",
+          "title": "Preview common .NET source files and videos without extensions in the workspace",
+          "category": "improvement"
+        },
+        {
+          "id": "markdown-and-clipboard",
+          "title": "Copy just the text you select in chat and see display equations and right-to-left text rendered correctly",
+          "category": "improvement"
+        },
+        {
+          "id": "long-conversation",
+          "title": "Long conversations scroll more smoothly and reopen at your previous reading position",
+          "category": "improvement"
+        },
+        {
+          "id": "longer-automation-prompt",
+          "title": "Expand long Solo automation prompts before editing them",
+          "category": "improvement"
+        },
+        {
+          "id": "scheduler-navigation",
+          "title": "See unread activity even when a Solo automation group is collapsed",
+          "category": "improvement"
+        },
+        {
+          "id": "handoff-context",
+          "title": "When a task moves to another engine, previous goals and constraints carry over and missing context is identified",
+          "category": "improvement"
+        },
+        {
+          "id": "collab-worker-reports",
+          "title": "Collaboration reports can still go through after a restart or a temporary send failure, and queued reports can be managed",
+          "category": "improvement"
+        },
+        {
+          "id": "solo-project-appearance",
+          "title": "Rename Solo projects or change their icons from the sidebar or task header",
+          "category": "improvement"
+        },
+        {
+          "id": "plan-feedback-layout",
+          "title": "The plan approval card keeps the feedback field and submit button together",
+          "category": "improvement"
+        },
+        {
+          "id": "question-selection",
+          "title": "Multi-select question cards show selected answers and support keyboard selection",
+          "category": "improvement"
+        },
+        {
+          "id": "workspace-file-isolation",
+          "title": "Workspace reads, writes, and downloads use the active account’s permissions",
+          "category": "improvement"
+        },
+        {
+          "id": "browser-intranet",
+          "title": "The built-in and external browsers can open intranet sites reachable from your network",
+          "category": "fix"
+        },
+        {
+          "id": "send-edited-reply",
+          "title": "New replies appear in the current conversation as soon as you edit and resend a message",
+          "category": "fix"
+        },
+        {
+          "id": "files-link-refresh",
+          "title": "The file tree and open previews refresh when a linked folder or its target changes",
+          "category": "fix"
+        },
+        {
+          "id": "files-linked-edit",
+          "title": "If a file link changes target while you edit, Kwork asks you to reopen it before saving to avoid overwriting the wrong file",
+          "category": "fix"
+        },
+        {
+          "id": "file-audio-seek",
+          "title": "Seeking near the end of a remote audio file still plays the remaining audio",
+          "category": "fix"
+        },
+        {
+          "id": "history-codex-fork",
+          "title": "The first message sends correctly after forking from a Codex history message",
+          "category": "fix"
+        },
+        {
+          "id": "history-codex-import",
+          "title": "Continue the original conversation after importing a Codex chat from an older provider",
+          "category": "fix"
+        },
+        {
+          "id": "history-import-title",
+          "title": "Reimporting a task preserves the title you edited",
+          "category": "fix"
+        },
+        {
+          "id": "mcp-codex-recovery",
+          "title": "Codex rediscovers MCP tools that come back online and loads updated settings when a chat resumes",
+          "category": "fix"
+        },
+        {
+          "id": "separated-accounts",
+          "title": "After switching accounts, conversation, project, and team pages only show data for the active account",
+          "category": "fix"
+        },
+        {
+          "id": "usage-ledger",
+          "title": "The sidebar and task footer agree on your personal allowance and include background usage when you return",
+          "category": "fix"
+        },
+        {
+          "id": "forked-session-resume",
+          "title": "Forked tasks and side conversations keep their context after the process restarts",
+          "category": "fix"
+        },
+        {
+          "id": "live-wallpaper-flicker",
+          "title": "Animated wallpapers no longer flash back to a static background during brief buffering",
+          "category": "fix"
+        },
+        {
+          "id": "corner-notifications",
+          "title": "Windows corner notifications show their cards even when the main window is maximized",
+          "category": "fix"
+        },
+        {
+          "id": "profile-avatar-recovery",
+          "title": "If the server’s profile image is missing, Kwork tries to restore it from a local copy",
+          "category": "fix"
+        },
+        {
+          "id": "claude-side-chat",
+          "title": "Opening a side conversation from a Claude Code task keeps the main task’s background activity status accurate",
+          "category": "fix"
+        },
+        {
+          "id": "session-lookup",
+          "title": "A brief network error while sending a message preserves the original conversation and context",
+          "category": "fix"
+        },
+        {
+          "id": "change-card-scope",
+          "title": "Claude Code change cards only list files in the current workspace",
+          "category": "fix"
+        },
+        {
+          "id": "change-card-queue",
+          "title": "When you send multiple Claude Code messages, each turn shows its own file changes",
+          "category": "fix"
+        },
+        {
+          "id": "change-card-large-file",
+          "title": "The app stays responsive when opening a comparison after Claude Code rewrites a large file",
+          "category": "fix"
+        },
+        {
+          "id": "goal-model",
+          "title": "Solo goals resume with your currently selected model",
+          "category": "fix"
+        },
+        {
+          "id": "retired-model-fallback",
+          "title": "If a conversation’s original model is retired, sending a message selects an available model from the list",
+          "category": "fix"
+        },
+        {
+          "id": "terminal-shortcuts",
+          "title": "Use keyboard shortcuts to open the first bottom terminal or close the current sidebar terminal",
+          "category": "fix"
+        },
+        {
+          "id": "browser-settings-state",
+          "title": "The built-in browser keeps its pages and unfinished forms when you return from Settings",
+          "category": "fix"
+        },
+        {
+          "id": "directory-display-name",
+          "title": "Profile settings direct directory users to change their display name in their company’s Active Directory",
+          "category": "fix"
+        },
+        {
+          "id": "disabled-account-connections",
+          "title": "Disabling an account disconnects its open terminals and SSH connections",
+          "category": "fix"
+        },
+        {
+          "id": "early-terminal-close",
+          "title": "Closing a remote terminal while it connects no longer leaves it open afterward",
+          "category": "fix"
+        },
+        {
+          "id": "remote-markdown-images",
+          "title": "Markdown images load in remote drafts, review results, plan cards, and sidebar previews",
+          "category": "fix"
+        },
+        {
+          "id": "goal-quota-resume",
+          "title": "A Solo goal paused for lack of Kwork allowance resumes when the allowance returns",
+          "category": "fix"
+        },
+        {
+          "id": "collaboration-context",
+          "title": "After AI starts collaboration in a conversation, the lead assistant can continue using the earlier context",
+          "category": "fix"
+        },
+        {
+          "id": "connection-recovery",
+          "title": "After a brief connection drop, Claude Code and Codex try to resume the original response",
+          "category": "fix"
+        },
+        {
+          "id": "updater-stall",
+          "title": "If an update download stays too slow, it reconnects and resumes from where it left off",
+          "category": "fix"
+        },
+        {
+          "id": "memory-index",
+          "title": "When Kwork updates a memory using its indexed filename, it edits the existing entry",
+          "category": "fix"
+        },
+        {
+          "id": "cold-history-actions",
+          "title": "Open native history or rewind an idle conversation without sending a message first",
+          "category": "fix"
+        },
+        {
+          "id": "queued-model-settings",
+          "title": "Queued messages use the current model and options when they are sent",
+          "category": "fix"
+        },
+        {
+          "id": "background-command-status",
+          "title": "A task still shows as running if a background command is active after its reply finishes",
+          "category": "fix"
+        },
+        {
+          "id": "engine-context-overflow",
+          "title": "When context exceeds the model’s limit, Kwork explains the problem instead of repeatedly trying to reconnect",
+          "category": "fix"
+        },
+        {
+          "id": "usage-node-transfer",
+          "title": "Moving to another execution node preserves your usage history and shows the new node’s allowance",
+          "category": "fix"
+        },
+        {
+          "id": "draft-slash",
+          "title": "Selecting a slash command in the middle of a draft preserves the text after the cursor",
+          "category": "fix"
+        },
+        {
+          "id": "compare-real-diff-lines",
+          "title": "File review shows the full contents of changed lines that begin with plus or minus signs",
+          "category": "fix"
+        },
+        {
+          "id": "scheduler-ssh-form",
+          "title": "Supported Solo automation settings save and reopen correctly when an SSH project is selected",
+          "category": "fix"
+        },
+        {
+          "id": "scheduler-replies",
+          "title": "Final automation replies stay in the conversation, and failed continuations explain why",
+          "category": "fix"
+        },
+        {
+          "id": "schedule-model-selection",
+          "title": "Solo automations warn you before saving if the selected model or execution target is unavailable",
+          "category": "fix"
+        },
+        {
+          "id": "subscription-sync-running",
+          "title": "Running tasks continue while the platform syncs subscription settings",
+          "category": "fix"
+        },
+        {
+          "id": "terminal-exit-status",
+          "title": "Terminals report the actual exit status when they close normally",
+          "category": "fix"
+        },
+        {
+          "id": "local-system-shutdown",
+          "title": "Kwork no longer reports an unexpected exit after a normal Windows sign-out or shutdown",
+          "category": "fix"
+        },
+        {
+          "id": "native-browser-overlay",
+          "title": "Chat previews appear in front of the built-in browser and leave its page open",
+          "category": "fix"
+        },
+        {
+          "id": "manual-update-display",
+          "title": "Manual update checks show new versions immediately, and you can reopen a notice if it fails to load",
+          "category": "fix"
+        },
+        {
+          "id": "notifications-dedup",
+          "title": "Each pending question, failure, or new message triggers a desktop notification only once",
+          "category": "fix"
+        },
+        {
+          "id": "worktree-restore",
+          "title": "Restore a Kwork worktree from its retained branch and dismiss the reminder without it coming back",
+          "category": "fix"
+        },
+        {
+          "id": "claude-task-isolation",
+          "title": "Claude Code conversations only show subagent task cards for that conversation",
+          "category": "fix"
+        },
+        {
+          "id": "worktree-remote-context",
+          "title": "Worktree details for Kwork and SSH projects show branches and folders from the server workspace",
+          "category": "fix"
+        },
+        {
+          "id": "ssh-upload-policy",
+          "title": "When SSH uploads are disabled, the editor can only save existing files",
+          "category": "fix"
+        },
+        {
+          "id": "auto-review-model-recovery",
+          "title": "If automatic approval can’t find a model, open the current task’s model picker from the prompt",
+          "category": "fix"
+        }
+      ]
+    }
+  }
+}

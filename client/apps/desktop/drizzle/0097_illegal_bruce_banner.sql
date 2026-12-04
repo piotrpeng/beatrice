@@ -1,0 +1,12 @@
+-- 本迁移原本由 drizzle-kit 对比 schema.ts 与快照链自动生成，误将下列四项当成
+-- "缺失" 重新生成：
+--   messages_fts_rows 建表 + 唯一索引 —— 0093_stabilize_messages_fts_rows.sql 已建;
+--   schedules.remote_host_id            —— 0090 的配套脚本已按 PRAGMA table_info 幂等加列;
+--   skill_usage_exposures/sources.origin —— 0091 的配套脚本同样已幂等加列 + 建索引。
+-- 三者在真实数据库里早已存在，只是 0094 生成快照时遗漏了它们（快照链断档，
+-- 非真实 schema 缺失）。照单全收会在任何已经跑过 0090/0091/0093 的数据库上
+-- 报 "duplicate column name" / 唯一索引冲突而让本地数据库整个打不开。
+-- 本迁移唯一需要真实执行的变更只有 media_invocations 表的清理（schema.ts 已
+-- 移除该表声明），配套快照 0097_snapshot.json 已手工补回上述三项的正确记录，
+-- 使 schema.ts 与快照链重新对齐，避免后续 db:generate 再次误判同一处"drift"。
+DROP TABLE IF EXISTS `media_invocations`;

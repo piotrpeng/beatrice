@@ -1,0 +1,23 @@
+# Node 升级执行器的 lab 靶机：SSH + sudo + python3（Ansible 要用），docker 是只记账的假命令。
+# lab 的真节点和生产 Node 02 同机，执行器在 lab 里绝不能碰真 docker。
+# 底包与 lab 的 Python 镜像同一个：自带 python3 和 CA 证书（走 HTTPS 的 Debian 镜像源要用）。
+FROM python:3.11-slim-bookworm
+
+ARG DEBIAN_MIRROR=
+RUN if [ -n "$DEBIAN_MIRROR" ]; then \
+      sed -i "s|http://deb.debian.org/debian-security|${DEBIAN_MIRROR%/}/debian-security|g; s|http://deb.debian.org/debian|${DEBIAN_MIRROR%/}/debian|g" \
+        /etc/apt/sources.list.d/debian.sources; \
+    fi \
+    && apt-get update && apt-get install -y --no-install-recommends openssh-server sudo \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /var/run/sshd \
+    && useradd -m -s /bin/bash deploy \
+    && echo 'deploy ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/deploy \
+    && sed -i -e 's/^#\?PasswordAuthentication.*/PasswordAuthentication no/' -e 's/^#\?PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config \
+    && ssh-keygen -A
+
+COPY lab-upgrader/fake-docker /usr/local/bin/docker
+COPY lab-upgrader/target-entrypoint.sh /entrypoint.sh
+RUN chmod 0755 /usr/local/bin/docker /entrypoint.sh
+EXPOSE 22
+CMD ["/entrypoint.sh"]

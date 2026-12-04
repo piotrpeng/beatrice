@@ -1,0 +1,785 @@
+{
+  "schemaVersion": 1,
+  "contentByLocale": {
+    "zh-CN": {
+      "intro": "本次更新加入 Solo 收件箱、团队项目访客和项目进度洞察，扩展文件浏览和 Mac 工具，并改善数字员工协作与对话恢复。团队功能需要配套的 2.2.0 服务端。",
+      "topics": [
+        {
+          "id": "shared-drive-updates",
+          "category": "feature",
+          "title": "在配置了共享盘更新的网段查看新版安装路径"
+        },
+        {
+          "id": "solo-inbox",
+          "category": "feature",
+          "title": "在 Solo 侧栏按待处理、进行中、稍后处理和已处理整理任务"
+        },
+        {
+          "id": "team-project-guests",
+          "category": "feature",
+          "title": "把指定项目共享给访客，让他们查看项目动态、任务和参与讨论"
+        },
+        {
+          "id": "team-project-insights",
+          "category": "feature",
+          "title": "在项目概览查看进度趋势、预计完成日期及按负责人和标签的任务分布"
+        },
+        {
+          "id": "team-squad-handoff",
+          "category": "feature",
+          "title": "小队可以选择由成员直接把下一步交给队友"
+        },
+        {
+          "id": "team-ssh-project-files",
+          "category": "feature",
+          "title": "在团队项目的文件页浏览和预览已连接的 SSH 机器文件"
+        },
+        {
+          "id": "team-deliverables-gallery",
+          "category": "feature",
+          "title": "在任务产物总览中按类型筛选、预览文件并跳回来源评论"
+        },
+        {
+          "id": "team-desktop-tools",
+          "category": "feature",
+          "title": "数字员工可在发起运行且已授权的在线电脑上执行本机命令，也可按员工关闭"
+        },
+        {
+          "id": "team-merge-request-stats",
+          "category": "feature",
+          "title": "在可核对的 GitLab 合并请求上查看代码增删行数"
+        },
+        {
+          "id": "file-html-preview",
+          "category": "feature",
+          "title": "在文件浏览器直接预览工作区 HTML，也可以切回源码"
+        },
+        {
+          "id": "mcp-card-attachments",
+          "category": "feature",
+          "title": "从支持添加附件的交互卡片把文件放进当前会话的输入框"
+        },
+        {
+          "id": "mac-native-entrypoints",
+          "category": "feature",
+          "title": "从 Mac 菜单栏打开任务面板，设置登录启动和 Dock 图标，并通过终端导入文件夹"
+        },
+        {
+          "id": "mac-screen-capture",
+          "category": "feature",
+          "title": "在 Mac 拼接滚动截图、录制选区为 MOV 或 GIF，也可从任务输入框录制并添加附件"
+        },
+        {
+          "id": "mac-usage-widget",
+          "category": "feature",
+          "title": "在 macOS 14 或更新版本添加桌面用量小组件，查看今日 Token 和剩余额度"
+        },
+        {
+          "id": "mac-agent-island",
+          "category": "feature",
+          "title": "在 Mac 灵动岛查看个人任务运行状态，并选择显示器、角色和提示音"
+        },
+        {
+          "id": "generation-trace",
+          "category": "improvement",
+          "title": "在 Solo 回复的用量详情回看已记录的生成轨迹和模型上报的推理用量"
+        },
+        {
+          "id": "team-quick-actions-solo",
+          "category": "improvement",
+          "title": "可让 Solo 助手查看、预览和执行有权限的团队快捷操作"
+        },
+        {
+          "id": "chat-image-save",
+          "category": "improvement",
+          "title": "直接从聊天图片的右键菜单保存图片"
+        },
+        {
+          "id": "team-project-navigation",
+          "category": "improvement",
+          "title": "从项目标题切换项目，在动态里查看任务状态变化并打开对应任务"
+        },
+        {
+          "id": "team-prerequisites",
+          "category": "improvement",
+          "title": "为任务添加多个前置任务，全部结束后再通知负责人或让数字员工和小队继续"
+        },
+        {
+          "id": "team-templates",
+          "category": "improvement",
+          "title": "用团队模板跨空间复用工作流、快捷操作、标签和共享视图，发布和安装时可选内容"
+        },
+        {
+          "id": "team-ssh-setup",
+          "category": "improvement",
+          "title": "从 Solo 复制已登记的 SSH 主机到数字员工或项目，并在添加项目机器时浏览选择目录"
+        },
+        {
+          "id": "team-project-downloads",
+          "category": "improvement",
+          "title": "直接从团队项目的 Git 或 SSH 资源下载文件和 ZIP 目录"
+        },
+        {
+          "id": "team-project-preview",
+          "category": "improvement",
+          "title": "在团队项目中预览脚本和配置文件，浏览 Git 目录时先展示文件再补充大小"
+        },
+        {
+          "id": "team-employee-instructions",
+          "category": "improvement",
+          "title": "数字员工全局指令上限从 16,000 提高到 32,000 个字符"
+        },
+        {
+          "id": "team-inbox",
+          "category": "improvement",
+          "title": "按页签查看团队通知，可选择紧凑显示、确认批量归档并撤销误操作"
+        },
+        {
+          "id": "team-inbox-preferences",
+          "category": "improvement",
+          "title": "可在派活成功后自动归档通知，或单独关闭小队交接评论提醒"
+        },
+        {
+          "id": "team-squad-usage",
+          "category": "improvement",
+          "title": "用量页按协作链汇总小队用量，并保留员工的独立运行用量"
+        },
+        {
+          "id": "team-issue-actions",
+          "category": "improvement",
+          "title": "收起任务侧栏后仍可改状态、换负责人和使用快捷操作"
+        },
+        {
+          "id": "team-assignee-suggestions",
+          "category": "improvement",
+          "title": "新建任务和指派时更容易找到常用的数字员工和小队"
+        },
+        {
+          "id": "team-task-loading",
+          "category": "improvement",
+          "title": "更早看到任务标题和状态，减少打开通知和长讨论时的等待"
+        },
+        {
+          "id": "team-attachments",
+          "category": "improvement",
+          "title": "将上传的截图直接嵌入任务描述，在产物列表上方预览附件"
+        },
+        {
+          "id": "team-run-details",
+          "category": "improvement",
+          "title": "在运行详情中滚动查看较长的上下文和技能清单"
+        },
+        {
+          "id": "file-browser-directories",
+          "category": "improvement",
+          "title": "按当前目录浏览和筛选工作区文件，并在列表与缩略图布局之间切换"
+        },
+        {
+          "id": "chat-layout",
+          "category": "improvement",
+          "title": "聊天设置支持标准和宽版布局、宽度滑条及实时预览"
+        },
+        {
+          "id": "chat-send-menu",
+          "category": "improvement",
+          "title": "在发送菜单为当前消息或之后的消息选择排队和插话方式"
+        },
+        {
+          "id": "codex-compact-queue",
+          "category": "improvement",
+          "title": "Codex 压缩上下文时可以排队发送下一条消息"
+        },
+        {
+          "id": "codex-rate-limit-countdown",
+          "category": "improvement",
+          "title": "Codex 限流后等待自动重试时显示预计等待时间"
+        },
+        {
+          "id": "subscription-plan-names",
+          "category": "improvement",
+          "title": "用量卡片显示 Claude 和 ChatGPT 的具体订阅套餐"
+        },
+        {
+          "id": "orchestration-followup",
+          "category": "improvement",
+          "title": "从提升为独立任务的追问回到来源，直接打开单个等待中的协作提问"
+        },
+        {
+          "id": "browser-authorized-login",
+          "category": "improvement",
+          "title": "网页工具可以继续执行已授权的登录步骤，需要本人处理时再交接"
+        },
+        {
+          "id": "team-runtime-isolation",
+          "category": "improvement",
+          "title": "数字员工的任务和私聊使用各自的草稿和 Git 工作副本，交付后才共享成果"
+        },
+        {
+          "id": "solo-goal-blocked",
+          "category": "improvement",
+          "title": "个人目标会显示卡住的原因和下一步，并可在普通回复结束后继续"
+        },
+        {
+          "id": "automation-dispatch-details",
+          "category": "improvement",
+          "title": "自动化显示未派发及前置检查详情，并读取最新的继承模型设置"
+        },
+        {
+          "id": "team-terminal-flow",
+          "category": "improvement",
+          "title": "已结束任务只显示明确配置的工作流流转"
+        },
+        {
+          "id": "team-original-images",
+          "category": "improvement",
+          "title": "团队评论的缩略图加载小图，打开、复制和下载时使用原图"
+        },
+        {
+          "id": "team-operation-confirmations",
+          "category": "improvement",
+          "title": "指派任务、退出空间和删除项目时可先查看操作后果"
+        },
+        {
+          "id": "system-image-preview",
+          "category": "improvement",
+          "title": "在 Windows 和 macOS 上用系统预览查看已缓存到本机的图片"
+        },
+        {
+          "id": "mcp-app-view",
+          "category": "improvement",
+          "title": "MCP 应用全屏时可用退出按钮，切换时背景随主题显示"
+        },
+        {
+          "id": "chat-switch-engine",
+          "category": "improvement",
+          "title": "切换引擎续聊时保留可重读的文件和图片引用"
+        },
+        {
+          "id": "browser-hidden-audio",
+          "category": "improvement",
+          "title": "隐藏浏览器页签时暂停声音，重新打开时恢复原来的声音设置"
+        },
+        {
+          "id": "memory-search",
+          "category": "improvement",
+          "title": "完整短语无结果时，可找到包含所有搜索词的记忆"
+        },
+        {
+          "id": "team-squad-active-avatars",
+          "category": "improvement",
+          "title": "工作中和置顶任务显示小队执行头像，优先展示正在执行的成员"
+        },
+        {
+          "id": "team-private-access",
+          "category": "fix",
+          "title": "项目或对话权限收回后，相关工位、待派发运行和附件按新权限复验"
+        },
+        {
+          "id": "team-project-instructions-run",
+          "category": "fix",
+          "title": "修复带项目指令文件的任务有时无法启动数字员工的问题"
+        },
+        {
+          "id": "team-comments",
+          "category": "fix",
+          "title": "避免重试产生重复评论，防止助手覆盖同时编辑中的任务描述"
+        },
+        {
+          "id": "team-annotation-draft",
+          "category": "fix",
+          "title": "保留任务讨论中尚未提交的批注，手动滚动时停止自动定位评论"
+        },
+        {
+          "id": "team-chat-notifications",
+          "category": "fix",
+          "title": "按通知设置为数字员工回复显示角落提醒并播放完成音"
+        },
+        {
+          "id": "team-wakeup-events",
+          "category": "fix",
+          "title": "员工的一次性等待忽略自己触发的事件，继续等待外部事件"
+        },
+        {
+          "id": "team-duplicate-links",
+          "category": "fix",
+          "title": "清理原任务已删除的重复任务链接"
+        },
+        {
+          "id": "team-avatar-alignment",
+          "category": "fix",
+          "title": "修复小队列表和成员相关页面的头像对齐"
+        },
+        {
+          "id": "solo-subscription-resume",
+          "category": "fix",
+          "title": "Solo 可预约在订阅额度重置后续发原消息，因额度暂停的目标也能继续"
+        },
+        {
+          "id": "codex-dispatch-recovery",
+          "category": "fix",
+          "title": "Solo 会在原会话续发确认未派发的 Codex 消息，团队运行派发结果未确认时会提示"
+        },
+        {
+          "id": "codex-compact-model",
+          "category": "fix",
+          "title": "修复切换 Codex 模型后直接压缩上下文失败"
+        },
+        {
+          "id": "codex-parallel-close",
+          "category": "fix",
+          "title": "修复关闭一个 Codex 会话偶尔打断其他运行任务的问题"
+        },
+        {
+          "id": "chat-archive-drafts",
+          "category": "fix",
+          "title": "归档 Solo 任务后保留输入草稿和暂存附件"
+        },
+        {
+          "id": "solo-quick-chat-sidebar",
+          "category": "fix",
+          "title": "在主会话侧栏查看辅助对话打开的网页及发起的后台任务"
+        },
+        {
+          "id": "solo-quick-chat-unread",
+          "category": "fix",
+          "title": "正在查看的快捷对话结束时不显示未读提示"
+        },
+        {
+          "id": "browser-fonts",
+          "category": "fix",
+          "title": "修复工作区无头浏览器截图中的中文方框"
+        },
+        {
+          "id": "markdown-navigation",
+          "category": "fix",
+          "title": "聊天中指向另一份 Markdown 文件的章节链接会打开该文件并跳到对应标题"
+        },
+        {
+          "id": "claude-retry-usage",
+          "category": "fix",
+          "title": "Claude 暂时故障显示重试进度，区分订阅用尽和限流"
+        },
+        {
+          "id": "team-detail-scroll",
+          "category": "fix",
+          "title": "折叠团队详情的分区时保留当前阅读位置"
+        },
+        {
+          "id": "team-accessibility",
+          "category": "fix",
+          "title": "团队界面的键盘焦点更清楚，并遵循系统的减少动态效果设置"
+        },
+        {
+          "id": "chat-media-playback",
+          "category": "fix",
+          "title": "关闭或移除聊天里的音视频播放器时停止播放"
+        },
+        {
+          "id": "account-switch-data",
+          "category": "fix",
+          "title": "切换账号后避免把上一账号的任务标题和今日用量写入当前账号"
+        },
+        {
+          "id": "browser-page-annotations",
+          "category": "fix",
+          "title": "内置浏览器中的嵌入页面自行跳转时保留当前网页批注"
+        },
+        {
+          "id": "editor-lists",
+          "category": "fix",
+          "title": "粘贴以长数字和顿号开头的文字时保留原样，空列表项可退出"
+        }
+      ]
+    },
+    "en": {
+      "intro": "This update adds the Solo inbox, Team project guests, and project progress insights, expands file browsing and Mac tools, and improves digital employee collaboration and conversation recovery. The Team features require the 2.2.0 server.",
+      "topics": [
+        {
+          "id": "shared-drive-updates",
+          "category": "feature",
+          "title": "See where to install updates from a shared drive on configured networks"
+        },
+        {
+          "id": "solo-inbox",
+          "category": "feature",
+          "title": "Organize Solo tasks by status or defer them from the sidebar inbox"
+        },
+        {
+          "id": "team-project-guests",
+          "category": "feature",
+          "title": "Share selected projects with guests so they can view activity, read tasks, and join discussions"
+        },
+        {
+          "id": "team-project-insights",
+          "category": "feature",
+          "title": "See progress trends, estimated completion, and task breakdowns by assignee and label in Project Overview"
+        },
+        {
+          "id": "team-squad-handoff",
+          "category": "feature",
+          "title": "Let squad members hand the next step directly to one another"
+        },
+        {
+          "id": "team-ssh-project-files",
+          "category": "feature",
+          "title": "Browse and preview files on connected SSH machines from the team project’s Files page"
+        },
+        {
+          "id": "team-deliverables-gallery",
+          "category": "feature",
+          "title": "Filter and preview deliverables in the task gallery and jump to the source comment"
+        },
+        {
+          "id": "team-desktop-tools",
+          "category": "feature",
+          "title": "Let digital employees run local commands on the authorized online desktop that started the run, with a per-employee toggle"
+        },
+        {
+          "id": "team-merge-request-stats",
+          "category": "feature",
+          "title": "See verified additions and deletions for GitLab merge requests"
+        },
+        {
+          "id": "file-html-preview",
+          "category": "feature",
+          "title": "Preview workspace HTML directly in the file browser or switch back to source"
+        },
+        {
+          "id": "mcp-card-attachments",
+          "category": "feature",
+          "title": "Add files to the current conversation’s composer from interactive cards that support attachments"
+        },
+        {
+          "id": "mac-native-entrypoints",
+          "category": "feature",
+          "title": "Open the task panel from the Mac menu bar, set launch at login and the Dock icon, and import folders from Terminal"
+        },
+        {
+          "id": "mac-screen-capture",
+          "category": "feature",
+          "title": "On Mac, stitch scrolling screenshots, record an area as MOV or GIF, or attach a recording made from the task composer"
+        },
+        {
+          "id": "mac-usage-widget",
+          "category": "feature",
+          "title": "Add a desktop widget on macOS 14 or later to see today’s token use and remaining quota"
+        },
+        {
+          "id": "mac-agent-island",
+          "category": "feature",
+          "title": "See Solo task status in the Mac Agent Island and choose its display, character, and sounds"
+        },
+        {
+          "id": "generation-trace",
+          "category": "improvement",
+          "title": "Review recorded generation traces and reported reasoning usage in Solo reply usage details"
+        },
+        {
+          "id": "team-quick-actions-solo",
+          "category": "improvement",
+          "title": "Ask the Solo assistant to list, preview, or run permitted team quick actions"
+        },
+        {
+          "id": "chat-image-save",
+          "category": "improvement",
+          "title": "Save images directly from the conversation image context menu"
+        },
+        {
+          "id": "team-project-navigation",
+          "category": "improvement",
+          "title": "Switch projects from the project title and open tasks directly from status changes in Activity"
+        },
+        {
+          "id": "team-prerequisites",
+          "category": "improvement",
+          "title": "Add multiple prerequisites and notify the assignee or resume the digital employee or squad once all finish"
+        },
+        {
+          "id": "team-templates",
+          "category": "improvement",
+          "title": "Reuse workflows, quick actions, labels, and shared views across spaces, with selectable content when publishing and installing templates"
+        },
+        {
+          "id": "team-ssh-setup",
+          "category": "improvement",
+          "title": "Copy saved Solo SSH hosts to a digital employee or project and browse for a directory when adding a project host"
+        },
+        {
+          "id": "team-project-downloads",
+          "category": "improvement",
+          "title": "Download files and folder ZIPs directly from Git or SSH project resources"
+        },
+        {
+          "id": "team-project-preview",
+          "category": "improvement",
+          "title": "Preview scripts and configuration files in Team projects and browse Git folders while file sizes load"
+        },
+        {
+          "id": "team-employee-instructions",
+          "category": "improvement",
+          "title": "Raise the global instruction limit for digital employees from 16,000 to 32,000 characters"
+        },
+        {
+          "id": "team-inbox",
+          "category": "improvement",
+          "title": "Use separate Team inbox tabs, compact rows, bulk archive confirmation, and undo"
+        },
+        {
+          "id": "team-inbox-preferences",
+          "category": "improvement",
+          "title": "Optionally archive notifications after successful assignment and control squad handoff alerts separately"
+        },
+        {
+          "id": "team-squad-usage",
+          "category": "improvement",
+          "title": "See usage by squad collaboration chain while independent runs still count toward the employee"
+        },
+        {
+          "id": "team-issue-actions",
+          "category": "improvement",
+          "title": "Change status or assignee and run quick actions with the task sidebar closed"
+        },
+        {
+          "id": "team-assignee-suggestions",
+          "category": "improvement",
+          "title": "Find frequently selected employees and squads when creating or assigning tasks"
+        },
+        {
+          "id": "team-task-loading",
+          "category": "improvement",
+          "title": "See task titles and statuses sooner and spend less time opening notifications and long discussions"
+        },
+        {
+          "id": "team-attachments",
+          "category": "improvement",
+          "title": "Embed uploaded screenshots in task descriptions and open attachment previews over the deliverables list"
+        },
+        {
+          "id": "team-run-details",
+          "category": "improvement",
+          "title": "Scroll through long context and skill lists in run details"
+        },
+        {
+          "id": "file-browser-directories",
+          "category": "improvement",
+          "title": "Browse and filter the current folder and switch between list and thumbnail layouts"
+        },
+        {
+          "id": "chat-layout",
+          "category": "improvement",
+          "title": "Choose a standard or wide chat layout, adjust its width, and see a live preview"
+        },
+        {
+          "id": "chat-send-menu",
+          "category": "improvement",
+          "title": "Choose whether to queue or interrupt from the Send menu, for one message or by default"
+        },
+        {
+          "id": "codex-compact-queue",
+          "category": "improvement",
+          "title": "Queue messages while Codex is compacting context"
+        },
+        {
+          "id": "codex-rate-limit-countdown",
+          "category": "improvement",
+          "title": "See the expected wait before an automatic Codex retry after rate limiting"
+        },
+        {
+          "id": "subscription-plan-names",
+          "category": "improvement",
+          "title": "See specific Claude and ChatGPT subscription plans on usage cards"
+        },
+        {
+          "id": "orchestration-followup",
+          "category": "improvement",
+          "title": "Return to the source of a promoted follow-up and open a single waiting worker question directly"
+        },
+        {
+          "id": "browser-authorized-login",
+          "category": "improvement",
+          "title": "Browser tools continue authorized sign-in steps and hand back when you need to act"
+        },
+        {
+          "id": "team-runtime-isolation",
+          "category": "improvement",
+          "title": "Digital employee tasks and private chats keep separate drafts and Git working copies, with results shared on delivery"
+        },
+        {
+          "id": "solo-goal-blocked",
+          "category": "improvement",
+          "title": "See why a Solo goal is blocked and what to do next, and resume it after a normal reply finishes"
+        },
+        {
+          "id": "automation-dispatch-details",
+          "category": "improvement",
+          "title": "See why an automation did not dispatch and use the latest inherited model settings"
+        },
+        {
+          "id": "team-terminal-flow",
+          "category": "improvement",
+          "title": "Show only explicitly configured workflow transitions for finished tasks"
+        },
+        {
+          "id": "team-original-images",
+          "category": "improvement",
+          "title": "Load smaller thumbnails in Team comments while opening, copying, and downloading the originals"
+        },
+        {
+          "id": "team-operation-confirmations",
+          "category": "improvement",
+          "title": "See what happens before assigning a task, leaving a space, or deleting a project"
+        },
+        {
+          "id": "system-image-preview",
+          "category": "improvement",
+          "title": "Use system preview on Windows and macOS for images cached on the device"
+        },
+        {
+          "id": "mcp-app-view",
+          "category": "improvement",
+          "title": "Exit full-screen MCP apps from the toolbar and see theme-matched backgrounds when switching"
+        },
+        {
+          "id": "chat-switch-engine",
+          "category": "improvement",
+          "title": "Carry readable file and image references when continuing a conversation with a different engine"
+        },
+        {
+          "id": "browser-hidden-audio",
+          "category": "improvement",
+          "title": "Mute hidden browser tabs and restore their previous audio setting when reopened"
+        },
+        {
+          "id": "memory-search",
+          "category": "improvement",
+          "title": "Find memories containing all search terms when an exact phrase returns no results"
+        },
+        {
+          "id": "team-squad-active-avatars",
+          "category": "improvement",
+          "title": "See squad avatars in Working and Pinned tasks, with actively running members shown first"
+        },
+        {
+          "id": "team-private-access",
+          "category": "fix",
+          "title": "Recheck access to workstations, queued runs, and attachments after project or conversation access is revoked"
+        },
+        {
+          "id": "team-project-instructions-run",
+          "category": "fix",
+          "title": "Fix digital employees failing to start in some projects with instruction files"
+        },
+        {
+          "id": "team-comments",
+          "category": "fix",
+          "title": "Avoid duplicate comments on retry and prevent assistants from overwriting concurrent task description edits"
+        },
+        {
+          "id": "team-annotation-draft",
+          "category": "fix",
+          "title": "Keep unsent discussion annotations and stop automatic comment positioning when you scroll manually"
+        },
+        {
+          "id": "team-chat-notifications",
+          "category": "fix",
+          "title": "Show corner alerts and play completion sounds for digital employee replies according to your notification settings"
+        },
+        {
+          "id": "team-wakeup-events",
+          "category": "fix",
+          "title": "Keep one-time employee wakeups waiting for external events after self-generated events"
+        },
+        {
+          "id": "team-duplicate-links",
+          "category": "fix",
+          "title": "Clear stale duplicate-task links when the original task is deleted"
+        },
+        {
+          "id": "team-avatar-alignment",
+          "category": "fix",
+          "title": "Fix avatar alignment in squad lists and team member views"
+        },
+        {
+          "id": "solo-subscription-resume",
+          "category": "fix",
+          "title": "Schedule the original Solo message to resume when subscription quota resets and continue goals paused by the quota limit"
+        },
+        {
+          "id": "codex-dispatch-recovery",
+          "category": "fix",
+          "title": "Resend confirmed-unsent Codex messages in the original Solo conversation and flag Team runs with unconfirmed results"
+        },
+        {
+          "id": "codex-compact-model",
+          "category": "fix",
+          "title": "Fix context compaction failing immediately after a Codex model switch"
+        },
+        {
+          "id": "codex-parallel-close",
+          "category": "fix",
+          "title": "Fix closing one Codex conversation occasionally interrupting other running tasks"
+        },
+        {
+          "id": "chat-archive-drafts",
+          "category": "fix",
+          "title": "Keep composer drafts and pending attachments when archiving Solo tasks"
+        },
+        {
+          "id": "solo-quick-chat-sidebar",
+          "category": "fix",
+          "title": "Find pages and background tasks opened from quick chat in the main conversation sidebar"
+        },
+        {
+          "id": "solo-quick-chat-unread",
+          "category": "fix",
+          "title": "Keep quick chat from showing an unread badge when the conversation you’re viewing finishes"
+        },
+        {
+          "id": "browser-fonts",
+          "category": "fix",
+          "title": "Fix missing Chinese characters in workspace headless browser screenshots"
+        },
+        {
+          "id": "markdown-navigation",
+          "category": "fix",
+          "title": "Open the right heading in a Markdown file linked from chat"
+        },
+        {
+          "id": "claude-retry-usage",
+          "category": "fix",
+          "title": "Show retry progress for temporary Claude failures and distinguish exhausted quota from rate limits"
+        },
+        {
+          "id": "team-detail-scroll",
+          "category": "fix",
+          "title": "Keep your place when collapsing sections in Team details"
+        },
+        {
+          "id": "team-accessibility",
+          "category": "fix",
+          "title": "See keyboard focus more clearly and respect reduced-motion settings in Team views"
+        },
+        {
+          "id": "chat-media-playback",
+          "category": "fix",
+          "title": "Stop chat audio or video when its player is closed or removed"
+        },
+        {
+          "id": "account-switch-data",
+          "category": "fix",
+          "title": "Keep task titles and today’s usage with the right account when switching accounts"
+        },
+        {
+          "id": "browser-page-annotations",
+          "category": "fix",
+          "title": "Keep page annotations when an embedded frame navigates on its own"
+        },
+        {
+          "id": "editor-lists",
+          "category": "fix",
+          "title": "Keep pasted text that starts with a long number and a list separator, and exit empty list items"
+        }
+      ]
+    }
+  }
+}

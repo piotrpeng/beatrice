@@ -1,0 +1,35 @@
+diff --git a/dist/VitePlugin.js b/dist/VitePlugin.js
+--- a/dist/VitePlugin.js
++++ b/dist/VitePlugin.js
+@@ -81,6 +81,10 @@ class VitePlugin extends plugin_base_1.PluginBase {
+                     (0, plugin_base_1.namedHookWithTaskFn)(async (task) => {
+                         this.isProd = true;
+                         await fs_extra_1.default.remove(this.baseDir);
++                        if (this.config.prebuiltDir) {
++                            await fs_extra_1.default.copy(this.config.prebuiltDir, this.baseDir);
++                            return;
++                        }
+                         return task?.newListr([
+                             {
+                                 title: 'Building main and preload targets...',
+@@ -96,7 +100,7 @@ class VitePlugin extends plugin_base_1.PluginBase {
+                                     return results;
+                                 },
+                             },
+-                        ], { concurrent: true });
++                        ], { concurrent: this.config.concurrent ?? true });
+                     }, 'Building production Vite bundles'),
+                 ],
+                 postStart: async (_config, child) => {
+diff --git a/dist/Config.d.ts b/dist/Config.d.ts
+--- a/dist/Config.d.ts
++++ b/dist/Config.d.ts
+@@ -41,5 +41,7 @@ export interface VitePluginConfig {
+      * @defaultValue `true`
+      */
+     concurrent?: boolean | number;
++    /** A verified directory of production Vite output to stage during packaging. */
++    prebuiltDir?: string;
+ }
+ //# sourceMappingURL=Config.d.ts.map
+\ No newline at end of file

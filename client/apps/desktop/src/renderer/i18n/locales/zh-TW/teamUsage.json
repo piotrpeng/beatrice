@@ -1,0 +1,169 @@
+{
+  "page": {
+    "title": "用量",
+    "refresh": "刷新",
+    "range": "時間範圍",
+    "project": "項目",
+    "allProjects": "全部項目",
+    "clearProject": "清除專案篩選，看全部專案",
+    "timezoneUpdated": "{{tz}} · 更新於 {{time}}"
+  },
+  "tabs": {
+    "usage": "概覽",
+    "errors": "錯誤"
+  },
+  "range": {
+    "days": "{{count}} 天"
+  },
+  "kpi": {
+    "cost": "費用 · {{count}} 天",
+    "tokens": "Tokens · {{count}} 天",
+    "tokensHint": "輸入 {{input}} · 輸出 {{output}}",
+    "time": "運行時長 · {{count}} 天",
+    "timeHint": "{{runs}} 次運行",
+    "runs": "運行 · {{count}} 天",
+    "runsHint": "失敗 {{failed}} · 涉及 {{issues}} 個任務",
+    "title": "總計",
+    "unpriced": "未計價",
+    "unpricedHint": "用到的模型沒有設定單價，費用按 0 計；用量看 Tokens 和運行時長。"
+  },
+  "trend": {
+    "title": "趨勢",
+    "grain": "粒度",
+    "metric": "指標",
+    "daily": "按天",
+    "weekly": "按週",
+    "cost": "費用",
+    "tokens": "Token",
+    "time": "時長",
+    "runs": "運行",
+    "series": {
+      "completed": "成功",
+      "failed": "失敗",
+      "cancelled": "已停止"
+    },
+    "empty": {
+      "cost": "所選時間內沒有費用記錄",
+      "tokens": "所選時間內沒有 Tokens 記錄",
+      "time": "所選時間內沒有執行時長記錄",
+      "runs": "所選時間內沒有執行"
+    }
+  },
+  "leaderboard": {
+    "squads": "小隊用量",
+    "squad": "小隊",
+    "title": "按數字員工",
+    "empty": "這段時間沒有運行。",
+    "employee": "數字員工",
+    "cost": "費用",
+    "tokens": "Token",
+    "time": "運行時長",
+    "runs": "運行",
+    "restricted": "受限的數字員工",
+    "deleted": "已刪除的數字員工",
+    "archived": "已歸檔",
+    "failed": "失敗",
+    "openEmployee": "打開數位員工詳情",
+    "relative": "相對用量",
+    "sortLabel": "對比指標",
+    "showAll": "顯示全部",
+    "showLess": "收起",
+    "countHint": "顯示 {{visible}} / {{total}} 位數字員工"
+  },
+  "empty": {
+    "title": "還沒有用量",
+    "projectTitle": "這個專案在所選時間內沒有執行",
+    "projectBody": "換個時間範圍，或回到「全部專案」看整個團隊空間的用量。"
+  },
+  "errors": {
+    "failed": "失敗運行 · {{count}} 天",
+    "failedHint": "共 {{total}} 次已結束的運行",
+    "rate": "失敗率",
+    "affected": "受影響的數字員工 · {{count}} 天",
+    "affectedHint": "最多：{{name}} · {{count}} 次",
+    "trend": "失敗趨勢",
+    "byReason": "按原因",
+    "byEmployee": "按數字員工",
+    "none": "這段時間沒有失敗。",
+    "colReason": "原因",
+    "colFailed": "失敗",
+    "colRuns": "運行",
+    "colRunsHint": "這段時間已結束的運行數",
+    "showRuns": "列出這些失敗的執行",
+    "runsTitle": "失敗的執行 · {{filter}}",
+    "closeRuns": "收起失敗的執行",
+    "runsHidden": "另有 {{parts}}，沒有列出。",
+    "runsEmpty": "這些失敗的執行都列不出來：{{parts}}。",
+    "noIssue": "不在任務上的執行",
+    "openRun": "打開任務",
+    "transcript": "執行記錄",
+    "visibleOf": "可查看 {{shown}} / 共 {{total}}",
+    "hidden": {
+      "restricted_employee": "{{count}} 次屬於你看不到的私有數位員工",
+      "private_chat": "{{count}} 次在別人的私有對話裡",
+      "deleted_chat": "{{count}} 次在已刪除的對話裡",
+      "limit": "{{count}} 次較早的超出了列表上限（最多 200 筆）"
+    },
+    "hiddenJoin": "、",
+    "issueDeleted": "任務已刪除",
+    "chat": "對話：{{title}}",
+    "untitledChat": "未命名對話",
+    "openChat": "開啟這段對話",
+    "sortLabel": "按數字員工排序依據",
+    "sortFailed": "失敗數",
+    "sortRate": "失敗率",
+    "mix": "失敗構成",
+    "mixCount": "{{count}} 次失敗",
+    "smallSample": "執行不足 {{count}} 次，失敗率僅供參考"
+  },
+  "duration": {
+    "lessThanMinute": "<1 分鐘",
+    "minutes": "{{m}} 分鐘",
+    "hoursMinutes": "{{h}} 小時 {{m}} 分鐘",
+    "tick": {
+      "seconds": "{{n}} 秒",
+      "minutes": "{{n}} 分鐘",
+      "hours": "{{n}} 小時"
+    }
+  },
+  "status": {
+    "completed": "已完成",
+    "failed": "失敗",
+    "cancelled": "已停止"
+  },
+  "employee": {
+    "title": "用量",
+    "cost": "費用",
+    "tokens": "Token",
+    "runs": "運行",
+    "time": "運行時長",
+    "failed": "失敗 {{count}}",
+    "chart": "每日費用",
+    "successRate": "成功率",
+    "successHint": "成功率按成功和失敗的運行計算，不包含已停止的運行。",
+    "successUnavailable": "這段時間沒有成功或失敗的運行，算不出成功率。",
+    "avgDuration": "平均耗時"
+  },
+  "reasons": {
+    "cancelled": "已停止",
+    "unclassified": "未分類",
+    "queued_expired": "排隊超時",
+    "timeout": "超時",
+    "codex_semantic_inactivity": "長時間無輸出",
+    "resume_invalid": "會話續接失效",
+    "idle_watchdog": "無回應被停下",
+    "runtime_offline": "節點離線",
+    "runtime_recovery": "節點重啟中斷",
+    "environment_prepare_failed": "工位準備失敗",
+    "agent_error_unknown": "引擎出錯",
+    "agent_error_context_overflow": "上下文超長",
+    "agent_error_model_not_found_or_unavailable": "模型不可用",
+    "agent_error_process_failure": "引擎進程崩潰",
+    "agent_error_provider_auth_or_access": "模型服務認證失敗",
+    "agent_error_provider_capacity_or_rate_limit": "模型服務限流",
+    "agent_error_provider_network": "模型服務網絡錯誤",
+    "agent_error_provider_quota_limit": "模型額度不足",
+    "agent_error_provider_server_error": "模型服務出錯",
+    "quota_window_exhausted": "{{appName}} 5 小時額度用完"
+  }
+}

@@ -1,0 +1,1150 @@
+/**
+ * scheduleFormLogic — Schedule 表单纯函数层测试。
+ *
+ * Cover 的关键设计点:
+ *   1. buildScheduleInput heartbeat 分支 model/effort **恒带 key**(空值为
+ *      undefined):update patch 走 schedulePatchToRow 的 hasKey 判定,
+ *      key 在 + undefined → 写 NULL,是"跟随会话"清掉显式模型的唯一通道。
+ *   2. heartbeat 分支既有约定回归:不带 workingDir、useWorktree=false、
+ *      targetSessionId 透传。
+ *   3. 非 heartbeat 分支不变:空 model **不带** key(锁住"不动 create 路径"
+ *      的决策);codex 恒带 fastMode。
+ *   4. RunMode 三态:deriveRunMode 映射、applyRunMode 转换与幂等、
+ *      hasRealBinding 边界('' / '__pending__' / 空白串)。
+ *   5. agentKind 映射('cc'→'claude-code')。
+ *
+ * @vitest-environment node
+ */
+// Modified by the Kwork project.
+
+import { beforeEach, describe, expect, it } from 'vitest';
+import type { Schedule, ScheduleTemplate } from '@cindy/maker-scheduler';
+import type { ProviderView } from '@cindy/model-providers';
+
+import {
+  PENDING_SESSION_ID,
+  scheduleToUserCreateInput,
+  buildHookCommandForScriptFile,
+  applyRunMode,
+  buildScheduleInput,
+  buildScriptConfig,
+  canSubmitSessionBinding,
+  captureBinding,
+  deriveRunMode,
+  hasRealBinding,
+  isExplicitScheduleModelUnavailable,
+  missingRequiredTemplateParamLabel,
+  isFollowingSessionSelection,
+  needsBoundSessionGenerationRouteResolution,
+  resolveScheduleGenerationProviderId,
+  resolveScheduleModelEfforts,
+  resolveScheduleModelFallback,
+  resolveTemplateAgentFields,
+  sessionAgentKindToScheduleAgentKind,
+  shouldFollowBoundSessionGenerationRoute,
+  usesBoundSessionGenerationModel,
+  usesBoundSessionModel,
+} from '../scheduleFormLogic';
+import type { ScheduleFormState } from '../scheduleFormLogic';
+import { formToProjectConfig } from '../projectAutomationConfig';
+import {
+  cronExprToIntervalMs,
+  intervalMsToCronExpr,
+  resolveScheduleTimingPresentation,
+  resolveIntervalMinutesPresetValue,
+  switchScheduleTimingMode,
+  SUPPORTED_INTERVAL_MINUTES,
+} from '../cronCodexPreset';
+
+beforeEach(() => {
+  process.env.AWB_PRODUCT_MODE = '0';
+});
+
+const tapsvcProvider: ProviderView = {
+  id: 'tapsvc',
+  name: 'Tap Service',
+  source: 'user',
+  connected: true,
+  agents: ['codex'],
+  auth: { method: 'apiKey' },
+  routing: { codex: { upstream: 'https://custom.example/v1', authStrategy: 'api-key-header' } },
+  models: {
+    codex: [{
+      id: 'gpt-5.5',
+      name: 'GPT-5.5',
+      contextWindow: 200_000,
+      efforts: ['high'],
+      defaultEffort: 'high',
+    }],
+  },
+};
+
+// An automation with both a script and a plugin (set by an Agent) opens on the
+// plugin; saving an unrelated edit must keep the script, while choosing the plugin instead of a
+// script must still drop it. Existing cases do not cover the plugin source.
+// Issue 8886 / unit: both desktop save paths must retain, edit and clear the cutoff.
+it('serializes deadline edits through normal and project automation forms', () => {
+  const expireAt = new Date(2027, 3, 5, 10, 30, 15).getTime();
+  const form = makeForm({ deadline: '2027-04-05T10:30', sourceExpireAt: expireAt });
+  expect(buildScheduleInput(form).expireAt).toBe(expireAt);
+  expect(formToProjectConfig(form, 'expiry').expireAt).toBe(expireAt);
+  expect(buildScheduleInput({ ...form, deadline: '' }).expireAt).toBeNull();
+  expect(formToProjectConfig({ ...form, deadline: '' }, 'expiry').expireAt).toBeUndefined();
+  expect(buildScheduleInput({ ...form, deadline: '2027-04-06T11:45' }).expireAt)
+    .toBe(new Date(2027, 3, 6, 11, 45).getTime());
+});
+
+
+describe('resolveScheduleGenerationProviderId', () => {
+  it('materializes the effective custom provider when the stored provider id is empty', () => {
+    expect(resolveScheduleGenerationProviderId({
+      providers: [tapsvcProvider],
+      providerId: '',
+      model: 'gpt-5.5',
+      agentKind: 'codex',
+    })).toBe('tapsvc');
+  });
+
+  it('returns null when the current agent cannot use the configured provider', () => {
+    expect(resolveScheduleGenerationProviderId({
+      providers: [tapsvcProvider],
+      providerId: '',
+      model: 'claude-sonnet-4-6',
+      agentKind: 'claude-code',
+    })).toBeNull();
+  });
+
+  it('preserves an explicit provider id while that provider is disconnected', () => {
+    expect(resolveScheduleGenerationProviderId({
+      providers: [{ ...tapsvcProvider, connected: false }],
+      providerId: 'tapsvc',
+      model: 'gpt-5.5',
+      agentKind: 'codex',
+    })).toBe('tapsvc');
+  });
+});
+
+describe('resolveScheduleModelEfforts', () => {
+  const fallbackProvider: ProviderView = {
+    ...tapsvcProvider,
+    id: 'openai',
+    name: 'OpenAI',
+    source: 'builtin',
+    models: {
+      codex: [{
+        ...tapsvcProvider.models.codex![0],
+        efforts: ['medium'],
+        defaultEffort: 'medium',
+      }],
+    },
+  };
+
+  it('preserves effort when a pinned provider is disconnected instead of validating against a fallback', () => {
+    expect(resolveScheduleModelEfforts({
+      providers: [{ ...tapsvcProvider, connected: false }, fallbackProvider],
+      providerId: 'tapsvc',
+      model: 'gpt-5.5',
+      agentKind: 'codex',
+      fallbackEfforts: ['low'],
+    })).toBeUndefined();
+  });
+
+  it('uses the effective fallback source only when providerId is empty', () => {
+    expect(resolveScheduleModelEfforts({
+      providers: [{ ...tapsvcProvider, connected: false }, fallbackProvider],
+      providerId: '',
+      model: 'gpt-5.5',
+      agentKind: 'codex',
+      fallbackEfforts: ['low'],
+    })).toEqual(['medium']);
+  });
+
+  it('validates effort against a connected pinned provider', () => {
+    expect(resolveScheduleModelEfforts({
+      providers: [tapsvcProvider, fallbackProvider],
+      providerId: 'tapsvc',
+      model: 'gpt-5.5',
+      agentKind: 'codex',
+    })).toEqual(['high']);
+  });
+});
+
+describe('shouldFollowBoundSessionGenerationRoute', () => {
+  it('only follows a true bound session with empty provider and model', () => {
+    expect(shouldFollowBoundSessionGenerationRoute({
+      persistentSession: false,
+      targetSessionId: 'session-1',
+      providerId: '',
+      model: '',
+      effort: '',
+    })).toBe(true);
+  });
+
+  it('keeps the task route for persistent schedules after a session id is written back', () => {
+    expect(shouldFollowBoundSessionGenerationRoute({
+      persistentSession: true,
+      targetSessionId: 'session-1',
+      providerId: 'tapsvc',
+      model: 'gpt-5.5',
+      effort: '',
+    })).toBe(false);
+
+    expect(shouldFollowBoundSessionGenerationRoute({
+      persistentSession: false,
+      targetSessionId: 'session-1',
+      providerId: '',
+      model: '',
+      effort: 'high',
+    })).toBe(true);
+  });
+});
+
+describe('usesBoundSessionGenerationModel', () => {
+  it('inherits the bound session model even when provider or effort is overridden', () => {
+    expect(usesBoundSessionGenerationModel({
+      persistentSession: false,
+      targetSessionId: 'session-1',
+      model: '',
+    })).toBe(true);
+  });
+
+  it('does not treat persistent or explicit-model schedules as bound-model routes', () => {
+    expect(usesBoundSessionGenerationModel({
+      persistentSession: true,
+      targetSessionId: 'session-1',
+      model: '',
+    })).toBe(false);
+    expect(usesBoundSessionGenerationModel({
+      persistentSession: false,
+      targetSessionId: 'session-1',
+      model: 'gpt-5.5',
+    })).toBe(false);
+  });
+});
+
+describe('needsBoundSessionGenerationRouteResolution', () => {
+  it('asks main to fill either missing model or provider for bound schedules', () => {
+    expect(needsBoundSessionGenerationRouteResolution({
+      persistentSession: false,
+      targetSessionId: 'session-1',
+      model: '',
+      providerId: 'openai',
+    })).toBe(true);
+    expect(needsBoundSessionGenerationRouteResolution({
+      persistentSession: false,
+      targetSessionId: 'session-1',
+      model: 'gpt-5.5',
+      providerId: '',
+    })).toBe(true);
+  });
+
+  it('does not resolve a complete route or a persistent schedule through the session', () => {
+    expect(needsBoundSessionGenerationRouteResolution({
+      persistentSession: false,
+      targetSessionId: 'session-1',
+      model: 'gpt-5.5',
+      providerId: 'openai',
+    })).toBe(false);
+    expect(needsBoundSessionGenerationRouteResolution({
+      persistentSession: true,
+      targetSessionId: 'session-1',
+      model: '',
+      providerId: '',
+    })).toBe(false);
+  });
+});
+
+describe('isFollowingSessionSelection', () => {
+  const base = {
+    followSession: true,
+    model: '',
+    providerId: '',
+    effort: '',
+  };
+
+  it('requires model, provider and effort to all remain inherited', () => {
+    expect(isFollowingSessionSelection(base)).toBe(true);
+    expect(isFollowingSessionSelection({ ...base, model: 'gpt-5.5' })).toBe(false);
+    expect(isFollowingSessionSelection({ ...base, providerId: 'openai' })).toBe(false);
+    expect(isFollowingSessionSelection({ ...base, effort: 'high' })).toBe(false);
+  });
+
+  it('does not treat an unbound empty selection as follow-session', () => {
+    expect(isFollowingSessionSelection({ ...base, followSession: false })).toBe(false);
+  });
+});
+
+describe('usesBoundSessionModel', () => {
+  it('keeps provider/effort-only overrides on the bound session model route', () => {
+    expect(usesBoundSessionModel({ followSession: true, model: '' })).toBe(true);
+    expect(usesBoundSessionModel({ followSession: true, model: 'gpt-5.5' })).toBe(false);
+    expect(usesBoundSessionModel({ followSession: false, model: '' })).toBe(false);
+  });
+});
+
+describe('isExplicitScheduleModelUnavailable', () => {
+  it('does not reject an explicit model before capabilities are ready', () => {
+    expect(isExplicitScheduleModelUnavailable('retained-model', undefined)).toBe(false);
+  });
+
+  it('rejects an explicit model missing from a completed capabilities snapshot', () => {
+    expect(
+      isExplicitScheduleModelUnavailable('removed-model', [{ id: 'available-model' }]),
+    ).toBe(true);
+  });
+
+  it('allows blank follow-session semantics and available explicit models', () => {
+    expect(isExplicitScheduleModelUnavailable('', [])).toBe(false);
+    expect(isExplicitScheduleModelUnavailable('available-model', [{ id: 'available-model' }])).toBe(false);
+  });
+});
+
+describe('resolveScheduleModelFallback', () => {
+  it('keeps a model that is still in the catalog', () => {
+    expect(
+      resolveScheduleModelFallback({
+        model: 'claude-sonnet-4-6',
+        availableModels: [{ id: 'claude-sonnet-4-6' }, { id: 'claude-opus-5' }],
+        catalogDefaultModelId: 'claude-opus-5',
+      }),
+    ).toBe('claude-sonnet-4-6');
+  });
+
+  it('does not touch the value while the catalog snapshot is not ready yet', () => {
+    expect(
+      resolveScheduleModelFallback({
+        model: 'deepseek-v4-flash-0731',
+        availableModels: undefined,
+        catalogDefaultModelId: 'gpt-5.5',
+      }),
+    ).toBe('deepseek-v4-flash-0731');
+  });
+
+  // 复现 2026-09 报的 bug:上次用过 / 上次对话选过的模型已从目录下架,三级回退
+  // (getScheduleDefaultModel)仍会把它当默认值填进表单,新建自动化点"创建"直接
+  // 撞上"模型已不可用"的提交拦截。修复前该断言会失败(返回原样的下架 id)。
+  it('swaps a decommissioned explicit model for the catalog default', () => {
+    expect(
+      resolveScheduleModelFallback({
+        model: 'deepseek-v4-flash-0731',
+        availableModels: [{ id: 'gpt-5.5' }, { id: 'gpt-5.6-sol' }],
+        catalogDefaultModelId: 'gpt-5.5',
+      }),
+    ).toBe('gpt-5.5');
+  });
+
+  it('leaves the decommissioned model in place when the catalog default is unavailable too', () => {
+    expect(
+      resolveScheduleModelFallback({
+        model: 'deepseek-v4-flash-0731',
+        availableModels: [{ id: 'gpt-5.5' }],
+        catalogDefaultModelId: null,
+      }),
+    ).toBe('deepseek-v4-flash-0731');
+    expect(
+      resolveScheduleModelFallback({
+        model: 'deepseek-v4-flash-0731',
+        availableModels: [{ id: 'gpt-5.5' }],
+        catalogDefaultModelId: 'also-not-in-catalog',
+      }),
+    ).toBe('deepseek-v4-flash-0731');
+  });
+});
+
+describe('canSubmitSessionBinding', () => {
+  it('allows non-bound modes without resolving a session reference', () => {
+    expect(canSubmitSessionBinding('agent', 'fresh', undefined)).toBe(true);
+    expect(canSubmitSessionBinding('agent', 'persistent', undefined)).toBe(true);
+  });
+
+  it('only allows a bound session after it resolves as available and not archived', () => {
+    expect(canSubmitSessionBinding('agent', 'bound', undefined)).toBe(false);
+    expect(canSubmitSessionBinding('agent', 'bound', { sessionId: 'session-1', state: 'missing' })).toBe(false);
+    expect(canSubmitSessionBinding('agent', 'bound', { sessionId: 'session-1', state: 'deleted' })).toBe(false);
+    expect(canSubmitSessionBinding('agent', 'bound', { sessionId: 'session-1', state: 'available' })).toBe(true);
+    expect(canSubmitSessionBinding('agent', 'bound', {
+      sessionId: 'session-1',
+      state: 'available',
+      status: 'active',
+    })).toBe(true);
+    expect(canSubmitSessionBinding('agent', 'bound', {
+      sessionId: 'session-1',
+      state: 'available',
+      status: 'archived',
+    })).toBe(false);
+  });
+
+  it('allows script edits while the host handles unavailable lifecycle owners', () => {
+    expect(canSubmitSessionBinding('script', 'bound', undefined)).toBe(true);
+    expect(
+      canSubmitSessionBinding('script', 'bound', { sessionId: 'session-1', state: 'deleted' }),
+    ).toBe(true);
+    expect(canSubmitSessionBinding('script', 'bound', {
+      sessionId: 'session-1',
+      state: 'available',
+      status: 'archived',
+    })).toBe(true);
+  });
+});
+
+function makeForm(overrides: Partial<ScheduleFormState> = {}): ScheduleFormState {
+  return {
+    name: 'follow-up',
+    prompt: 'check the PR',
+    cronExpr: '*/10 * * * *',
+    intervalMs: undefined,
+    timezone: 'Asia/Shanghai',
+    recurring: true,
+    manual: false,
+    agentKind: 'claude-code',
+    model: '',
+    providerId: '',
+    effort: '',
+    fastMode: false,
+    workingDir: '/repo/project',
+    useWorktree: true,
+    targetSessionId: '',
+    persistentSession: false,
+    silentWhenIdle: false,
+    preRunHookEnabled: false,
+    preRunHookCommand: '',
+    preRunHookTimeoutSec: '',
+    notifyDesktop: true,
+    notifyFeishu: false,
+    ...overrides,
+  };
+}
+
+const hasKey = (obj: object, key: string): boolean =>
+  Object.prototype.hasOwnProperty.call(obj, key);
+
+describe('schedule session identity', () => {
+  /**
+   * ssh:// 项目也跑在 Kwork Server 上(scratch 工作区),身份取那台 host。
+   * 不带身份的话建出来的会话 remote_host_id 为空,会被整个客户端当本地会话处理。
+   */
+  it('derives the host id from an ssh:// project workdir', () => {
+    const input = buildScheduleInput(
+      makeForm({ workingDir: 'ssh://web-1/srv/app' }),
+    );
+    expect(input.remoteHostId).toBe('web-1');
+  });
+
+  it('keeps awb workspaces on the awb identity and local projects with none', () => {
+    expect(
+      buildScheduleInput(makeForm({ workingDir: 'awb://demo' }))
+        .remoteHostId,
+    ).toBe('awb');
+    expect(
+      buildScheduleInput(makeForm({ workingDir: '/home/dev/app' }))
+        .remoteHostId,
+    ).toBeUndefined();
+  });
+
+  /**
+   * 工作副本对 Server 工作区从未生效过(引擎跳过,Server 侧副本也接不上本机回收
+   * 登记表)。开关已不渲染,存量任务编辑保存时这里负责把残留值清成 false;本机项目
+   * 不受影响。`ssh://host/dir` 项目也跑在 Server 上,只判 `awb://` 会把它漏掉。
+   */
+  it.each(['awb://demo', 'ssh://web-1/srv/app'])(
+    'clears useWorktree for Server workspaces (%s)',
+    (workingDir) => {
+      expect(
+        buildScheduleInput(
+          makeForm({ workingDir, useWorktree: true }),
+        ).useWorktree,
+      ).toBe(false);
+    },
+  );
+
+  it('keeps useWorktree for local projects', () => {
+    expect(
+      buildScheduleInput(
+        makeForm({ workingDir: '/home/dev/app', useWorktree: true }),
+      ).useWorktree,
+    ).toBe(true);
+  });
+
+  /**
+   * 回归:编辑已有任务时 useScheduleForm.makeFormFromSchedule 把存量
+   * remoteHostId 原样回填进 form。若用户随后只改选了另一台主机/工作区(常见交互:
+   * ProjectChip onChange / ScheduleChips 只更新 workingDir),buildScheduleInput
+   * 必须按新的 workingDir 重新推导身份,不能沿用回填进来的旧值 —— 否则保存出去
+   * 的 remoteHostId 与新 workingDir 不匹配,任务此后每次触发都带错误身份下发。
+   */
+  it('re-derives the remoteHostId when an edited ssh:// task switches host', () => {
+    const edited = makeForm({
+      workingDir: 'ssh://web-2/srv/other',
+      remoteHostId: 'web-1', // 回填自 makeFormFromSchedule 的旧值(原任务在 web-1 上)
+    });
+    expect(buildScheduleInput(edited).remoteHostId).toBe('web-2');
+  });
+
+  it('re-derives the remoteHostId when an edited ssh:// task switches to an awb workspace', () => {
+    const edited = makeForm({
+      workingDir: 'awb://ws2',
+      remoteHostId: 'web-1',
+    });
+    expect(buildScheduleInput(edited).remoteHostId).toBe('awb');
+  });
+
+  it('forces the awb identity when an edited ssh:// task switches to 对话(dialogue)', () => {
+    // 该分支只在产品模式(要求远端工作区)下生效;文件顶部 beforeEach 把
+    // AWB_PRODUCT_MODE 重置为 '0',这里显式打开,与下方 preRunHook/script 用例
+    // 同样的做法(见 buildScriptConfig 用例)。
+    process.env.AWB_PRODUCT_MODE = '1';
+    const edited = makeForm({
+      workingDir: '',
+      remoteHostId: 'web-1',
+    });
+    expect(buildScheduleInput(edited).remoteHostId).toBe('awb');
+  });
+
+  it('still trusts the stored remoteHostId for legacy scheme-less ssh rows', () => {
+    const legacy = makeForm({
+      workingDir: '/srv/legacy-no-scheme',
+      remoteHostId: 'web-1',
+    });
+    expect(buildScheduleInput(legacy).remoteHostId).toBe('web-1');
+  });
+});
+
+describe('schedule timing mode conversion', () => {
+  it('preserves the authoritative interval when cronExpr is stale', () => {
+    const input = buildScheduleInput(makeForm({
+      cronExpr: '*/5 * * * *',
+      intervalMs: 10 * 60_000,
+      name: 'renamed only',
+    }));
+
+    expect(input.cronExpr).toBe('*/5 * * * *');
+    expect(input.intervalMs).toBe(10 * 60_000);
+  });
+
+  it('keeps pure cron schedules in cron mode even for interval-shaped expressions', () => {
+    const input = buildScheduleInput(makeForm({
+      cronExpr: '*/10 * * * *',
+      intervalMs: undefined,
+    }));
+
+    expect(hasKey(input, 'intervalMs')).toBe(true);
+    expect(input.intervalMs).toBeUndefined();
+  });
+
+  it('converts only the minute/hour presets supported by the timing-mode switch', () => {
+    expect(SUPPORTED_INTERVAL_MINUTES).toEqual([1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30]);
+    expect(cronExprToIntervalMs('*/10 * * * *')).toBe(10 * 60_000);
+    expect(intervalMsToCronExpr(10 * 60_000)).toBe('*/10 * * * *');
+    expect(intervalMsToCronExpr(2 * 60 * 60_000)).toBe('0 */2 * * *');
+    expect(cronExprToIntervalMs('*/28 * * * *')).toBeUndefined();
+    expect(cronExprToIntervalMs('*/59 * * * *')).toBeUndefined();
+    expect(intervalMsToCronExpr(28 * 60_000)).toBeUndefined();
+    expect(intervalMsToCronExpr(59 * 60_000)).toBeUndefined();
+    expect(intervalMsToCronExpr(90_000)).toBeUndefined();
+  });
+
+  it('uses an exact presentation instead of fabricating a five-minute preset', () => {
+    expect(resolveScheduleTimingPresentation('*/5 * * * *', 90_000)).toEqual({
+      kind: 'intervalExact',
+    });
+    expect(resolveScheduleTimingPresentation('*/5 * * * *', 10 * 60_000)).toEqual({
+      kind: 'intervalPreset',
+      displayCronExpr: '*/10 * * * *',
+    });
+  });
+
+  it('switches between cron and relative interval without reusing a stale cron value', () => {
+    expect(switchScheduleTimingMode('*/5 * * * *', 10 * 60_000, 'cron')).toEqual({
+      cronExpr: '*/10 * * * *',
+      intervalMs: undefined,
+    });
+    expect(switchScheduleTimingMode('*/2 * * * *', undefined, 'interval')).toEqual({
+      cronExpr: '*/2 * * * *',
+      intervalMs: 2 * 60_000,
+    });
+  });
+
+  it('preserves legacy unsupported minute Crons when switching to interval mode', () => {
+    expect(switchScheduleTimingMode('*/28 * * * *', undefined, 'interval')).toEqual({
+      cronExpr: '*/28 * * * *',
+      intervalMs: 28 * 60_000,
+    });
+    expect(switchScheduleTimingMode('*/59 * * * *', undefined, 'interval')).toEqual({
+      cronExpr: '*/59 * * * *',
+      intervalMs: 59 * 60_000,
+    });
+  });
+
+  it('falls back to a supported minute preset after an exact legacy interval', () => {
+    expect(resolveIntervalMinutesPresetValue({ mode: 'intervalMinutes', intervalMinutes: 28 })).toBe(5);
+    expect(resolveIntervalMinutesPresetValue({ mode: 'intervalMinutes', intervalMinutes: 20 })).toBe(20);
+    expect(resolveIntervalMinutesPresetValue({ mode: 'interval', intervalMinutes: 20 })).toBe(5);
+  });
+
+  it.each([7, 28, 59])('switches legacy %i-minute intervals using the authoritative value', (minutes) => {
+    const result = switchScheduleTimingMode('*/5 * * * *', minutes * 60_000, 'cron');
+    expect(result).toEqual({ cronExpr: `*/${minutes} * * * *`, intervalMs: undefined });
+    expect(switchScheduleTimingMode(result.cronExpr, undefined, 'interval')).toEqual({
+      cronExpr: result.cronExpr, intervalMs: minutes * 60_000,
+    });
+    // Conversion compatibility must not reintroduce these values into new presets.
+    expect(intervalMsToCronExpr(minutes * 60_000)).toBeUndefined();
+    expect(resolveScheduleTimingPresentation('*/5 * * * *', minutes * 60_000)).toEqual({
+      kind: 'intervalExact',
+    });
+  });
+});
+
+function makeTemplate(overrides: Partial<ScheduleTemplate> = {}): ScheduleTemplate {
+  return {
+    id: 'template-1',
+    name: 'template',
+    description: 'template',
+    category: 'code-quality',
+    source: 'builtin',
+    ...overrides,
+  };
+}
+
+describe('buildScheduleInput — heartbeat 分支', () => {
+  it('model/effort 空值时恒带 key 且值为 undefined(跟随会话 → patch 清列)', () => {
+    const input = buildScheduleInput(makeForm({ targetSessionId: 'sess-1' }));
+    expect(hasKey(input, 'model')).toBe(true);
+    expect(input.model).toBeUndefined();
+    expect(hasKey(input, 'effort')).toBe(true);
+    expect(input.effort).toBeUndefined();
+  });
+
+  it('显式 model/effort 时带 trim 后的值', () => {
+    const input = buildScheduleInput(
+      makeForm({ targetSessionId: 'sess-1', model: ' claude-opus-4-8 ', effort: 'high' }),
+    );
+    expect(input.model).toBe('claude-opus-4-8');
+    expect(input.effort).toBe('high');
+  });
+
+  it('providerId 空值时恒带 key 且值为 undefined(跟随会话来源 → patch 清列)', () => {
+    const input = buildScheduleInput(makeForm({ targetSessionId: 'sess-1' }));
+    expect(hasKey(input, 'providerId')).toBe(true);
+    expect(input.providerId).toBeUndefined();
+  });
+
+  it('显式 providerId 时带 trim 后的值(钉到非原生来源)', () => {
+    const input = buildScheduleInput(
+      makeForm({ targetSessionId: 'sess-1', providerId: ' anthropic ' }),
+    );
+    expect(input.providerId).toBe('anthropic');
+  });
+
+  it('不带 workingDir、useWorktree 强制 false、targetSessionId 透传', () => {
+    const input = buildScheduleInput(
+      makeForm({ targetSessionId: 'sess-1', useWorktree: true, workingDir: '/repo' }),
+    );
+    expect(hasKey(input, 'workingDir')).toBe(false);
+    expect(input.useWorktree).toBe(false);
+    expect(input.targetSessionId).toBe('sess-1');
+  });
+});
+
+describe('buildScheduleInput — 非 heartbeat 分支(行为锁定,不动 create 路径)', () => {
+  it('空 model/effort 不带 key', () => {
+    const input = buildScheduleInput(makeForm());
+    expect(hasKey(input, 'model')).toBe(false);
+    expect(hasKey(input, 'effort')).toBe(false);
+  });
+
+  it('空 providerId 恒带 key 且值为 undefined（编辑回原生默认来源 → patch 清列）', () => {
+    const unpinned = buildScheduleInput(makeForm());
+    expect(hasKey(unpinned, 'providerId')).toBe(true);
+    expect(unpinned.providerId).toBeUndefined();
+
+    const pinned = buildScheduleInput(makeForm({ providerId: 'anthropic' }));
+    expect(pinned.providerId).toBe('anthropic');
+  });
+
+  it('project 带 workingDir;codex 恒带 fastMode', () => {
+    const input = buildScheduleInput(
+      makeForm({ agentKind: 'codex', fastMode: false }),
+    );
+    expect(input.workingDir).toBe('/repo/project');
+    expect(hasKey(input, 'fastMode')).toBe(true);
+    expect(input.fastMode).toBe(false);
+  });
+
+  it('claude-code 不序列化 fastMode(runner 忽略此字段)', () => {
+    const input = buildScheduleInput(makeForm({ agentKind: 'claude-code', fastMode: true }));
+    expect(hasKey(input, 'fastMode')).toBe(false);
+  });
+
+  it('targetSessionId 空 → undefined(落库 null,解绑通道)', () => {
+    const input = buildScheduleInput(makeForm());
+    expect(input.targetSessionId).toBeUndefined();
+  });
+
+  it('透传静默运行开关', () => {
+    expect(buildScheduleInput(makeForm()).silentWhenIdle).toBe(false);
+    expect(buildScheduleInput(makeForm({ silentWhenIdle: true })).silentWhenIdle).toBe(true);
+  });
+});
+
+describe('deriveRunMode', () => {
+  it.each([
+    [false, '', 'fresh'],
+    [true, '', 'persistent'],
+    [true, 'sess-1', 'persistent'],
+    [false, PENDING_SESSION_ID, 'bound'],
+    [false, 'sess-1', 'bound'],
+  ] as const)('persistentSession=%s targetSessionId=%j → %s', (persistent, tgt, expected) => {
+    expect(deriveRunMode({ persistentSession: persistent, targetSessionId: tgt })).toBe(expected);
+  });
+});
+
+describe('applyRunMode', () => {
+  it('fresh:双清', () => {
+    const next = applyRunMode(
+      makeForm({ persistentSession: true, targetSessionId: 'sess-1' }),
+      'fresh',
+    );
+    expect(next.persistentSession).toBe(false);
+    expect(next.targetSessionId).toBe('');
+  });
+
+  it('从 fresh 切 bound:置 __pending__ 占位', () => {
+    const next = applyRunMode(makeForm(), 'bound');
+    expect(next.persistentSession).toBe(false);
+    expect(next.targetSessionId).toBe(PENDING_SESSION_ID);
+  });
+
+  it('bound(已有真实绑定)切 bound:保留 id 且返回原引用(幂等)', () => {
+    const form = makeForm({ targetSessionId: 'sess-1' });
+    expect(applyRunMode(form, 'bound')).toBe(form);
+  });
+
+  it('bound(真实绑定)切 persistent:保留绑定(非破坏性),persistentSession=true', () => {
+    const next = applyRunMode(makeForm({ targetSessionId: 'sess-1' }), 'persistent');
+    expect(next.persistentSession).toBe(true);
+    expect(next.targetSessionId).toBe('sess-1');
+  });
+
+  it('已在 persistent(含 runner 回写的绑定)再切 persistent:返回原引用', () => {
+    const form = makeForm({ persistentSession: true, targetSessionId: 'sess-1' });
+    expect(applyRunMode(form, 'persistent')).toBe(form);
+  });
+
+  it('fresh 清空后凭 remembered 快照切回 bound:还原上次绑定(切换不丢绑定 bug 修复)', () => {
+    const bound = makeForm({ targetSessionId: 'sess-1' });
+    const snapshot = captureBinding(bound);
+    const cleared = applyRunMode(bound, 'fresh');
+    expect(cleared.targetSessionId).toBe('');
+    const restored = applyRunMode(cleared, 'bound', snapshot);
+    expect(restored.targetSessionId).toBe('sess-1');
+    expect(restored.persistentSession).toBe(false);
+  });
+
+  it('fresh 切回 persistent 时同样还原 remembered 快照', () => {
+    const bound = makeForm({ persistentSession: true, targetSessionId: 'sess-1' });
+    const snapshot = captureBinding(bound);
+    const cleared = applyRunMode(bound, 'fresh');
+    const restored = applyRunMode(cleared, 'persistent', snapshot);
+    expect(restored.persistentSession).toBe(true);
+    expect(restored.targetSessionId).toBe('sess-1');
+  });
+
+  it('还原快照时 model/effort/fastMode/agentKind 整组恢复(防"跟随会话"被回填模型污染,PR #103 review)', () => {
+    // 跟随会话任务(model 空)→ 切 fresh → 空 model 回填 effect 把 model 填成显式默认值
+    const bound = makeForm({ targetSessionId: 'sess-1', model: '', effort: '', agentKind: 'claude-code' });
+    const snapshot = captureBinding(bound);
+    const cleared = applyRunMode(bound, 'fresh');
+    const backfilled = { ...cleared, model: 'claude-sonnet-4-6', effort: 'high' as const };
+    // 切回 bound:model 必须还原为 ''(跟随会话),否则保存会把默认模型 patch 给任务
+    const restored = applyRunMode(backfilled, 'bound', snapshot);
+    expect(restored.targetSessionId).toBe('sess-1');
+    expect(restored.model).toBe('');
+    expect(restored.effort).toBe('');
+  });
+
+  it('显式选过模型的绑定,快照还原后模型保留显式值', () => {
+    const bound = makeForm({ targetSessionId: 'sess-1', model: 'claude-opus-4-8', effort: 'max' });
+    const snapshot = captureBinding(bound);
+    const cleared = applyRunMode(bound, 'fresh');
+    const restored = applyRunMode(cleared, 'bound', snapshot);
+    expect(restored.model).toBe('claude-opus-4-8');
+    expect(restored.effort).toBe('max');
+  });
+
+  it('providerId 随快照整组还原(RunMode 切换不丢显式来源)', () => {
+    const bound = makeForm({ targetSessionId: 'sess-1', model: 'claude-opus-4-8', providerId: 'anthropic' });
+    const snapshot = captureBinding(bound);
+    expect(snapshot?.providerId).toBe('anthropic');
+    const cleared = applyRunMode(bound, 'fresh');
+    const restored = applyRunMode(cleared, 'bound', snapshot);
+    expect(restored.providerId).toBe('anthropic');
+  });
+
+  it('无 remembered 时 bound 仍置 __pending__ 占位', () => {
+    const next = applyRunMode(makeForm(), 'bound', null);
+    expect(next.targetSessionId).toBe(PENDING_SESSION_ID);
+  });
+
+  it('captureBinding:无真实绑定返回 null,占位不算绑定', () => {
+    expect(captureBinding(makeForm())).toBeNull();
+    expect(captureBinding(makeForm({ targetSessionId: PENDING_SESSION_ID }))).toBeNull();
+    expect(captureBinding(makeForm({ targetSessionId: 'sess-1' }))?.targetSessionId).toBe('sess-1');
+  });
+});
+
+describe('hasRealBinding / agentKind 映射', () => {
+  it.each([
+    ['', false],
+    ['   ', false],
+    [PENDING_SESSION_ID, false],
+    ['sess-1', true],
+  ] as const)('hasRealBinding(%j) = %s', (tgt, expected) => {
+    expect(hasRealBinding({ targetSessionId: tgt })).toBe(expected);
+  });
+
+  it('sessionAgentKindToScheduleAgentKind 映射', () => {
+    expect(sessionAgentKindToScheduleAgentKind('cc')).toBe('claude-code');
+    expect(sessionAgentKindToScheduleAgentKind('codex')).toBe('codex');
+  });
+});
+
+describe('resolveTemplateAgentFields', () => {
+  const defaults = {
+    getDefaultModel: (agentKind: ScheduleFormState['agentKind']) =>
+      agentKind === 'codex' ? 'gpt-5.5' : 'claude-sonnet-4-6',
+    getAgentPrefs: (agentKind: ScheduleFormState['agentKind']) =>
+      agentKind === 'codex'
+        ? { providerId: 'openai', effort: 'high' as const, fastMode: true }
+        : { providerId: 'anthropic', effort: 'medium' as const, fastMode: false },
+  };
+
+  it('模板跨 agent 且未显式给 model 时,重建目标 agent 的 model/provider/effort/fast 组合', () => {
+    const fields = resolveTemplateAgentFields(
+      makeForm({
+        agentKind: 'codex',
+        model: 'gpt-5.5',
+        providerId: 'openai',
+        effort: 'high',
+        fastMode: true,
+      }),
+      makeTemplate({ agentKind: 'claude-code' }),
+      defaults,
+    );
+
+    expect(fields).toEqual({
+      agentKind: 'claude-code',
+      model: 'claude-sonnet-4-6',
+      providerId: 'anthropic',
+      effort: 'medium',
+      fastMode: false,
+    });
+  });
+
+  it('模板显式给 model/provider/effort/fast 时优先使用模板值', () => {
+    const fields = resolveTemplateAgentFields(
+      makeForm({ agentKind: 'codex', model: 'gpt-5.5', providerId: 'openai', effort: 'high', fastMode: true }),
+      makeTemplate({
+        agentKind: 'claude-code',
+        model: 'claude-opus-4-8',
+        providerId: '',
+        effort: 'xhigh',
+        fastMode: false,
+      }),
+      defaults,
+    );
+
+    expect(fields).toEqual({
+      agentKind: 'claude-code',
+      model: 'claude-opus-4-8',
+      providerId: '',
+      effort: 'xhigh',
+      fastMode: false,
+    });
+  });
+
+  it('模板不切 agent 且未给模型字段时保留当前表单选择', () => {
+    const current = makeForm({
+      agentKind: 'codex',
+      model: 'gpt-5.4',
+      providerId: 'gateway',
+      effort: 'medium',
+      fastMode: false,
+    });
+
+    expect(resolveTemplateAgentFields(current, makeTemplate({ agentKind: 'codex' }), defaults)).toEqual({
+      agentKind: 'codex',
+      model: 'gpt-5.4',
+      providerId: 'gateway',
+      effort: 'medium',
+      fastMode: false,
+    });
+  });
+});
+
+describe('buildHookCommandForScriptFile(脚本文件 → 调用命令)', () => {
+  it('js/mjs → node;项目内转相对路径(正斜杠)', () => {
+    expect(
+      buildHookCommandForScriptFile('C:\\repo\\scripts\\check.mjs', {
+        workingDir: 'C:\\repo',
+        platform: 'win32',
+      }),
+    ).toBe('node scripts/check.mjs');
+    expect(
+      buildHookCommandForScriptFile('/repo/scripts/check.js', {
+        workingDir: '/repo',
+        platform: 'darwin',
+      }),
+    ).toBe('node scripts/check.js');
+  });
+
+  it('py → 平台分派 python/python3', () => {
+    expect(
+      buildHookCommandForScriptFile('C:\\x\\check.py', { platform: 'win32' }),
+    ).toBe('python "C:/x/check.py"');
+    expect(
+      buildHookCommandForScriptFile('/x/check.py', { platform: 'darwin' }),
+    ).toBe("python3 '/x/check.py'");
+  });
+
+  it('sh → bash;ps1 → 平台分派 powershell/pwsh', () => {
+    expect(buildHookCommandForScriptFile('/x/gate.sh', { platform: 'darwin' })).toBe(
+      "bash '/x/gate.sh'",
+    );
+    expect(
+      buildHookCommandForScriptFile('C:\\x\\gate.ps1', { platform: 'win32' }),
+    ).toBe('powershell -ExecutionPolicy Bypass -File "C:/x/gate.ps1"');
+    // macOS/Linux 没有 powershell,只有 PowerShell Core(pwsh)
+    expect(
+      buildHookCommandForScriptFile('/x/gate.ps1', { platform: 'darwin' }),
+    ).toBe("pwsh -ExecutionPolicy Bypass -File '/x/gate.ps1'");
+  });
+
+  it('直接执行分支(bat/exe/无扩展名):Windows 回写反斜杠(cmd 命令位置正斜杠不可靠)', () => {
+    expect(buildHookCommandForScriptFile('C:\\x\\gate.bat', { platform: 'win32' })).toBe(
+      `"C:${'\\'}x${'\\'}gate.bat"`,
+    );
+    // 项目内相对路径同样回写反斜杠(它是命令本身,不是解释器参数)
+    expect(
+      buildHookCommandForScriptFile('C:\\repo\\tools\\gate.exe', {
+        workingDir: 'C:\\repo',
+        platform: 'win32',
+      }),
+    ).toBe(`tools${'\\'}gate.exe`);
+    // POSIX 直接执行保持正斜杠
+    expect(buildHookCommandForScriptFile('/x/gate', { platform: 'darwin' })).toBe("'/x/gate'");
+  });
+
+  it('相对路径含 shell 元字符(无空格)也必须加引号(shell:true 下 & ( ) 会被解释)', () => {
+    expect(
+      buildHookCommandForScriptFile('/repo/scripts/check(weekday).mjs', {
+        workingDir: '/repo',
+        platform: 'darwin',
+      }),
+    ).toBe("node 'scripts/check(weekday).mjs'");
+    expect(
+      buildHookCommandForScriptFile('C:\\repo\\scripts\\check&skip.mjs', {
+        workingDir: 'C:\\repo',
+        platform: 'win32',
+      }),
+    ).toBe('node "scripts/check&skip.mjs"');
+    // 直接执行分支同理(Windows 回写反斜杠后再判引号)
+    expect(
+      buildHookCommandForScriptFile('C:\\repo\\tools\\gate(x).exe', {
+        workingDir: 'C:\\repo',
+        platform: 'win32',
+      }),
+    ).toBe(`"tools${'\\'}gate(x).exe"`);
+  });
+
+  it('项目外绝对路径加引号;相对路径含空格也加引号', () => {
+    expect(
+      buildHookCommandForScriptFile('D:\\other\\check.mjs', {
+        workingDir: 'C:\\repo',
+        platform: 'win32',
+      }),
+    ).toBe('node "D:/other/check.mjs"');
+    expect(
+      buildHookCommandForScriptFile('C:\\repo\\my scripts\\check.mjs', {
+        workingDir: 'C:\\repo',
+        platform: 'win32',
+      }),
+    ).toBe('node "my scripts/check.mjs"');
+  });
+
+  it('Windows 大小写不敏感匹配工作目录;POSIX 敏感', () => {
+    expect(
+      buildHookCommandForScriptFile('c:\\Repo\\check.mjs', {
+        workingDir: 'C:\\repo',
+        platform: 'win32',
+      }),
+    ).toBe('node check.mjs');
+    expect(
+      buildHookCommandForScriptFile('/Repo/check.mjs', {
+        workingDir: '/repo',
+        platform: 'darwin',
+      }),
+    ).toBe("node '/Repo/check.mjs'");
+  });
+});
+
+describe('buildScriptConfig — AWB 强制清空协议能力', () => {
+  const scriptForm = (): ScheduleFormState =>
+    makeForm({
+      executionMode: 'script',
+      scriptCommand: 'python job.py',
+      scriptCapabilities: ['jira.read', 'sessions.dispatch'],
+    });
+
+  it('非产品模式保留勾选的能力', () => {
+    process.env.AWB_PRODUCT_MODE = '0';
+    expect(buildScriptConfig(scriptForm())?.capabilities).toEqual([
+      'jira.read',
+      'sessions.dispatch',
+    ]);
+  });
+
+  it('产品模式强制 capabilities=[]（无 Cindy Ghost / JSONL 协议）', () => {
+    process.env.AWB_PRODUCT_MODE = '1';
+    expect(buildScriptConfig(scriptForm())?.capabilities).toEqual([]);
+  });
+});
+
+describe('buildScheduleInput — preRunHook 超时归一化', () => {
+  const hookForm = (timeoutSec: string): ScheduleFormState =>
+    makeForm({
+      preRunHookEnabled: true,
+      preRunHookCommand: 'node scripts/check.mjs',
+      preRunHookTimeoutSec: timeoutSec,
+    });
+
+  it('显式 10s 原样落 10_000(默认超时已移除,不再有"等于默认就不落库"的过滤)', () => {
+    const input = buildScheduleInput(hookForm('10'));
+    expect(input.preRunHook?.command).toBe('node scripts/check.mjs');
+    expect(input.preRunHook?.timeoutMs).toBe(10_000);
+  });
+
+  it('其它显式超时照常落显式值', () => {
+    expect(buildScheduleInput(hookForm('60')).preRunHook?.timeoutMs).toBe(60_000);
+  });
+
+  it('空 / 非法超时 → undefined(不限时)', () => {
+    expect(buildScheduleInput(hookForm('')).preRunHook?.timeoutMs).toBeUndefined();
+    expect(buildScheduleInput(hookForm('abc')).preRunHook?.timeoutMs).toBeUndefined();
+  });
+
+  it('未启用时 preRunHook 恒带 key 且值 undefined(关闭落库的唯一通道)', () => {
+    const input = buildScheduleInput(makeForm({ preRunHookEnabled: false }));
+    expect(Object.prototype.hasOwnProperty.call(input, 'preRunHook')).toBe(true);
+    expect(input.preRunHook).toBeUndefined();
+  });
+});
+
+describe('formToProjectConfig — preRunHook 序列化(项目自动化)', () => {
+  it('保留与 cronExpr 不一致的权威 intervalMs', async () => {
+    const { formToProjectConfig } = await import('../projectAutomationConfig');
+    const config = formToProjectConfig(
+      makeForm({ cronExpr: '*/5 * * * *', intervalMs: 10 * 60_000 }),
+      'auto-interval',
+    );
+
+    expect(config.cronExpr).toBe('*/5 * * * *');
+    expect(config.intervalMs).toBe(10 * 60_000);
+  });
+
+  it('启用 hook 时写进 project config;未启用省略字段', async () => {
+    const { formToProjectConfig } = await import('../projectAutomationConfig');
+    const on = formToProjectConfig(
+      makeForm({
+        preRunHookEnabled: true,
+        preRunHookCommand: 'node scripts/check.mjs',
+        preRunHookTimeoutSec: '60',
+      }),
+      'auto-x',
+    );
+    expect(on.preRunHook).toEqual({ command: 'node scripts/check.mjs', timeoutMs: 60_000 });
+    const off = formToProjectConfig(makeForm({ preRunHookEnabled: false }), 'auto-x');
+    expect(off.preRunHook).toBeUndefined();
+  });
+
+  it('scheduleToProjectConfig 带回已配置的 hook(DB → schedules.json 不丢)', async () => {
+    const { scheduleToProjectConfig } = await import('../projectAutomationConfig');
+    const schedule = {
+      id: 's1',
+      name: 'n',
+      prompt: 'p',
+      cronExpr: '0 9 * * *',
+      timezone: 'Asia/Shanghai',
+      recurring: true,
+      manual: false,
+      agentKind: 'claude-code',
+      useWorktree: false,
+      persistentSession: false,
+      silentWhenIdle: false,
+      preRunHook: { command: 'node scripts/check.mjs', timeoutMs: 30_000 },
+      notify: { desktop: true, feishu: false },
+    } as never;
+    const config = scheduleToProjectConfig(schedule, 'auto-x');
+    expect(config.preRunHook).toEqual({ command: 'node scripts/check.mjs', timeoutMs: 30_000 });
+  });
+});
+
+describe('missingRequiredTemplateParamLabel', () => {
+  const radar = {
+    parameters: [
+      { key: 'topic', label: '关注主题', type: 'string', required: true },
+    ],
+  } as ScheduleTemplate;
+  const competitors = {
+    parameters: [
+      { key: 'competitors', label: '竞品名单', type: 'string', required: true },
+    ],
+  } as ScheduleTemplate;
+
+  it('returns the visible label when a required parameter is empty', () => {
+    expect(missingRequiredTemplateParamLabel(radar, {})).toBe('关注主题');
+    expect(missingRequiredTemplateParamLabel(competitors, { competitors: '   ' })).toBeNull();
+  });
+
+  it('accepts a filled value or a non-empty default', () => {
+    expect(missingRequiredTemplateParamLabel(radar, { topic: 'AI Agent' })).toBeNull();
+    expect(missingRequiredTemplateParamLabel({
+      parameters: [
+        { key: 'topic', label: '关注主题', type: 'string', required: true, default: 'AI' },
+      ],
+    } as ScheduleTemplate, {})).toBeNull();
+    expect(missingRequiredTemplateParamLabel({
+      parameters: [
+        { key: 'suite', label: 'Suite', type: 'string', required: true, default: 'full' },
+      ],
+    } as ScheduleTemplate, { suite: '' })).toBeNull();
+  });
+});
+
+describe('script lifecycle serialization', () => {
+  it('preserves owner and installed gate while keeping script cwd', () => {
+    const input = buildScheduleInput(makeForm({ executionMode: 'script',
+      targetSessionId: 'owner', workingDir: '/watcher', scriptCommand: 'node run.mjs',
+      preRunHookEnabled: true, preRunHookCommand: 'node /watcher/gate.mjs',
+    }));
+    expect(input.targetSessionId).toBe('owner');
+    expect(input.workingDir).toBe('/watcher');
+    expect(input.preRunHook?.command).toBe('node /watcher/gate.mjs');
+    expect(buildScheduleInput(makeForm({ executionMode: 'script', targetSessionId: '__pending__' })).targetSessionId).toBeUndefined();
+  });
+});
+
+describe('scheduleToUserCreateInput', () => {
+  it.each([undefined, 'pi'] as const)('copies the full model choice into an unbound task (override: %s)', (modelAgentKind) => {
+    const original = { id: 'project-job', name: 'Job', source: 'project', projectConfigId: 'project',
+      agentKind: 'codex', modelAgentKind, model: 'shared-model', providerId: 'selected', effort: 'high',
+      fastMode: true, targetSessionId: 'old-target', persistentSession: true,
+    } as Schedule;
+    const input = scheduleToUserCreateInput(original, { name: 'Copy' });
+    expect(input).toMatchObject({ name: 'Copy', agentKind: modelAgentKind ?? 'codex', modelAgentKind,
+      model: 'shared-model', providerId: 'selected', effort: 'high', fastMode: true, persistentSession: true });
+    expect(input).not.toHaveProperty('targetSessionId');
+    expect(input).not.toHaveProperty('projectConfigId');
+    expect(original.agentKind).toBe('codex');
+  });
+});

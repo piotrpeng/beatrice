@@ -1,0 +1,172 @@
+{
+  "switcher": {
+    "pinSpace": "Pin {{name}}",
+    "unpinSpace": "Unpin {{name}}",
+    "label": "Switch mode",
+    "solo": "Solo",
+    "team": "Team",
+    "spaces": "Team spaces",
+    "createSpace": "New team space",
+    "unreadInSpace": "{{name}}: {{count}} unread"
+  },
+  "nav": {
+    "ariaLabel": "Team navigation",
+    "inbox": "Inbox",
+    "myIssues": "My issues",
+    "chat": "Chat",
+    "goals": "Goals",
+    "issues": "Issues",
+    "projects": "Projects",
+    "autopilots": "Autopilots",
+    "employees": "Digital employees",
+    "squads": "Squads",
+    "skills": "Skills",
+    "usage": "Usage",
+    "settings": "Settings",
+    "unpin": "Unpin",
+    "unread": "Unread",
+    "showMorePins": "Show {{count}} more…",
+    "showFewerPins": "Show less",
+    "groups": {
+      "work": "Work",
+      "aiTeam": "AI team",
+      "pinned": "Pinned"
+    }
+  },
+  "settings": {
+    "general": "Space info",
+    "members": "Members",
+    "templates": "Templates",
+    "labels": "Labels",
+    "properties": "Properties",
+    "workflows": "Statuses & workflows",
+    "quick-actions": "Quick actions",
+    "wakeups": "Wakeups",
+    "notifications": "Notifications",
+    "code": "Code",
+    "mcp": "MCP servers",
+    "groups": {
+      "workspace": "Team space",
+      "issues": "Issues & workflows",
+      "personal": "Personal",
+      "connections": "Connections"
+    },
+    "resizeAside": "Drag to resize the side panel; double-click to reset",
+    "preferences": "Preferences",
+    "search": "Search settings",
+    "searchClear": "Clear search",
+    "searchEmpty": "No matching settings",
+    "searchResults": "{{count}} results",
+    "adminOnly": "Only owners and admins can change this",
+    "readOnly": {
+      "title": "View only",
+      "description": "Only owners and admins can change these settings.",
+      "contact": "Only owners and admins can change these settings. Ask {{names}}.",
+      "separator": ", "
+    },
+    "scope": {
+      "account": "Account",
+      "device": "This device",
+      "space": "Space \"{{name}}\""
+    },
+    "saveState": {
+      "saving": "Saving…",
+      "saved": "Saved",
+      "error": "Save failed"
+    },
+    "run": {
+      "title": "Run"
+    },
+    "channels": "Chat channels"
+  },
+  "search": {
+    "trigger": "Search",
+    "placeholder": "Search, or type what to do…",
+    "empty": "No results",
+    "failed": "Search failed. Please try again later",
+    "groups": {
+      "views": "Views",
+      "new": "New",
+      "pages": "Pages",
+      "commands": "Commands",
+      "members": "Members",
+      "spaces": "Team spaces",
+      "projects": "Projects",
+      "issues": "Issues",
+      "cancelled": "Cancelled",
+      "recent": "Recent",
+      "employees": "Digital employees",
+      "squads": "Squads",
+      "autopilots": "Autopilots"
+    },
+    "builtinViews": {
+      "all_issues": "All issues",
+      "my_work": "My work",
+      "working": "Working",
+      "subscribed": "Subscribed",
+      "snoozed": "Snoozed"
+    },
+    "commands": {
+      "newIssue": "New issue",
+      "newProject": "New project",
+      "copyIdentifier": "Copy identifier ({{identifier}})",
+      "foldAllComments": "Fold All Comments",
+      "unfoldAllComments": "Unfold All Comments",
+      "light": "Switch to light theme",
+      "dark": "Switch to dark theme",
+      "system": "Use system theme",
+      "currentTheme": "Current theme",
+      "copyLink": "Copy issue link",
+      "chat": "Chat with a digital employee",
+      "askEmployee": "Chat privately about this issue"
+    },
+    "copied": "Copied {{identifier}}",
+    "linkCopied": "Issue link copied. Paste it into a comment or description to get an issue card.",
+    "typeToFindIssue": "Type to find issues",
+    "typeToFindPeople": "Type to find members and digital employees",
+    "types": {
+      "issue": "Issue",
+      "project": "Project",
+      "employee": "Digital employee",
+      "autopilot": "Autopilot"
+    },
+    "footer": {
+      "navigate": "Navigate",
+      "select": "Select",
+      "openInWindow": "Open in new window",
+      "commands": "Commands",
+      "issues": "Issues",
+      "people": "People & employees"
+    }
+  },
+  "list": {
+    "filter": "Filter",
+    "filterCount_one": "{{count}} filter",
+    "filterCount_other": "{{count}} filters",
+    "clearFilters": "Clear filters",
+    "display": "Display",
+    "sortBy": "Sort by",
+    "direction": "Sort direction",
+    "asc": "Ascending",
+    "desc": "Descending",
+    "columns": "Columns",
+    "selected_one": "{{count}} selected",
+    "selected_other": "{{count}} selected",
+    "clearSelection": "Clear selection",
+    "selectAll": "Select all",
+    "select": "Select {{name}}",
+    "resultCount": "{{shown}} / {{total}}",
+    "resultTitle": "Results / total",
+    "view": "View",
+    "viewTable": "Table",
+    "viewCards": "Cards",
+    "clearSearch": "Clear search",
+    "clearFiltersAndSearch": "Clear filters and search"
+  },
+  "state": {
+    "loading": "Loading",
+    "loadFailed": "Failed to load",
+    "retry": "Retry",
+    "error": "Couldn't load this item"
+  }
+}

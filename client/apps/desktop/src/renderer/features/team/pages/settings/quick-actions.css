@@ -1,0 +1,47 @@
+.team-quick-action-card {
+  container-type: inline-size;
+  container-name: team-quick-actions;
+}
+
+.team-quick-action-head {
+  display: none;
+}
+
+.team-quick-action-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 0.75rem;
+  row-gap: 0.375rem;
+}
+
+.team-quick-action-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.team-quick-action-menu {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+@container team-quick-actions (min-width: 48rem) {
+  .team-quick-action-head,
+  .team-quick-action-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 26% 6rem 6rem 6rem 2.5rem;
+    column-gap: 0.75rem;
+  }
+
+  .team-quick-action-details {
+    display: contents;
+  }
+
+  .team-quick-action-menu {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}

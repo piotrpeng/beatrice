@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+
+script=$0
+while [ -L "$script" ]; do
+  target=$(/usr/bin/readlink "$script")
+  case "$target" in
+    /*) script=$target ;;
+    *) script=$(dirname "$script")/$target ;;
+  esac
+done
+app=$(cd "$(dirname "$script")/../../.." && pwd -P)
+
+case "$#" in
+  0) exec /usr/bin/open -a "$app" ;;
+  1)
+    case "$1" in
+      /*) folder=$1 ;;
+      *) folder=$PWD/$1 ;;
+    esac
+    folder=$(cd "$folder" && pwd -P)
+    exec /usr/bin/open -a "$app" -- "$folder"
+    ;;
+  *) printf '%s\n' 'Usage: kwork [folder]' >&2; exit 2 ;;
+esac

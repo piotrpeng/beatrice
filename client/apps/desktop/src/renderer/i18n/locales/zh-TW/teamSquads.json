@@ -1,0 +1,178 @@
+{
+  "handoff": {
+    "leaderDescription": "隊長逐步派工並收回結果。",
+    "directDescription": "隊長派出第一步，成員可以把下一步交給隊友。",
+    "mode": "協作方式",
+    "leader": "由隊長派工",
+    "direct": "成員直接交接",
+    "saved": "已儲存協作方式"
+  },
+  "page": {
+    "title": "小隊",
+    "new": "新建小隊",
+    "scope": "範圍",
+    "empty": "還沒有小隊",
+    "rowMenu": "{{name}} 的操作",
+    "count_one": "共 {{count}} 個",
+    "count_other": "共 {{count}} 個",
+    "archivedEmpty": "沒有已歸檔的小隊",
+    "mineEmpty": "你還沒有創建小隊",
+    "noMatch": "沒有符合的小隊",
+    "loadFailedTitle": "無法載入小隊列表",
+    "emptyDescription": "把數位員工和成員編成小隊，任務就能整隊派出。"
+  },
+  "scope": {
+    "mine": "我的",
+    "all": "全部",
+    "archived": "已歸檔"
+  },
+  "table": {
+    "name": "小隊",
+    "leader": "隊長",
+    "members": "成員",
+    "creator": "創建者",
+    "created": "創建時間",
+    "memberCount_one": "{{count}} 人",
+    "memberCount_other": "{{count}} 人"
+  },
+  "archive": {
+    "action": "歸檔",
+    "title": "歸檔這個小隊？",
+    "description": "“{{name}}” 將被歸檔，該小隊當前承接的任務會轉交給隊長。此操作無法撤銷，如需恢復路由請新建小隊。",
+    "confirm": "歸檔",
+    "success": "已歸檔小隊"
+  },
+  "create": {
+    "title": "創建小隊",
+    "avatar": "選擇頭像",
+    "name": "名稱",
+    "namePlaceholder": "例如：前端團隊",
+    "descriptionLabel": "描述",
+    "descriptionPlaceholder": "描述這個小隊負責什麼…",
+    "leader": "隊長",
+    "leaderPlaceholder": "選擇一個隊長數字員工",
+    "noEmployees": "沒有可用的數字員工。請先創建一個數字員工。",
+    "myEmployees": "我的數字員工",
+    "spaceEmployees": "團隊空間數字員工",
+    "submit": "創建小隊",
+    "created": "小隊已創建",
+    "members": "成員（可選）",
+    "membersPlaceholder": "選擇團隊空間成員或數字員工",
+    "memberFailed": "沒能把 {{name}} 加進小隊：{{error}}"
+  },
+  "common": {
+    "cancel": "取消",
+    "save": "保存"
+  },
+  "addMember": {
+    "title": "添加成員",
+    "search": "搜索成員或數字員工…",
+    "members": "成員",
+    "employees": "數字員工",
+    "role": "角色（可選）",
+    "rolePlaceholder": "角色（可選），例如：審查者、前端負責人",
+    "add": "添加"
+  },
+  "members": {
+    "title": "成員",
+    "count_other": "該小隊有 {{count}} 名成員",
+    "add": "添加成員",
+    "leader": "隊長",
+    "roleEmpty": "添加角色",
+    "rolePlaceholder": "角色（例如：審查者）",
+    "roleLabel": "{{name}} 的角色",
+    "moreIssues": "還有 {{count}} 個",
+    "lastActive": "最近活躍 {{time}}",
+    "makeLeader": "設為隊長",
+    "remove": "移出小隊",
+    "createEmployee": "新建數字員工",
+    "menu": "{{name}} 的操作",
+    "viewEmployee": "查看數字員工",
+    "viewEmployeeOf": "查看 {{name}}",
+    "makeLeaderOf": "把 {{name}} 設為隊長",
+    "removeOf": "把 {{name}} 移出小隊"
+  },
+  "memberType": {
+    "employee": "數字員工",
+    "member": "成員"
+  },
+  "status": {
+    "working": "工作中",
+    "idle": "空閒",
+    "archived": "已歸檔"
+  },
+  "detail": {
+    "notFound": "小隊不存在，或你沒有權限查看。",
+    "rename": "重命名小隊",
+    "saved": "已保存",
+    "archived": "已歸檔",
+    "details": "詳情",
+    "leader": "隊長",
+    "members": "成員",
+    "creator": "創建者",
+    "created": "創建時間",
+    "updated": "更新時間",
+    "description": "描述",
+    "descriptionEmpty": "添加描述",
+    "descriptionPlaceholder": "這個小隊負責什麼？",
+    "changeAvatar": "更換頭像",
+    "menu": "小隊操作",
+    "archiveSquad": "歸檔小隊",
+    "notFoundTitle": "找不到該小隊",
+    "loadFailedTitle": "無法載入該小隊",
+    "backToList": "返回小隊列表",
+    "copyToSpace": "複製到團隊空間…"
+  },
+  "instructions": {
+    "placeholder": "例如：始终先編寫失敗测試。提交應保持小而獨立。",
+    "unsaved": "有未保存的修改",
+    "title": "指引",
+    "edit": "編輯",
+    "expand": "展開全部",
+    "collapse": "收起",
+    "hint": "隊長拆任務、分派時會照這裡的規則來。",
+    "write": "寫指引",
+    "none": "暫無指引",
+    "dialogTitle": "編輯指引"
+  },
+  "toasts": {
+    "memberAdded": "已添加成員",
+    "memberRemoved": "已移除成員",
+    "roleUpdated": "角色已更新",
+    "leaderUpdated": "隊長已更新",
+    "instructionsSaved": "指引已保存"
+  },
+  "discard": {
+    "title": "放棄未保存的修改？",
+    "description": "關掉後，這次對指引的修改不會保存。",
+    "confirm": "放棄",
+    "keep": "继續編輯"
+  },
+  "errors": {
+    "generic": "出錯了，請重試。",
+    "team_squad_name_required": "名稱不能為空。",
+    "team_squad_leader_required": "請選擇隊長。",
+    "team_squad_employee_invalid": "這個數字員工不可用（已歸檔或不在本團隊空間）。",
+    "team_squad_employee_forbidden": "只能選擇你有權調用的數字員工。",
+    "team_squad_manage_forbidden": "只有小隊創建者或團隊空間所有者 / 管理員可以管理它。",
+    "team_squad_archived": "這個小隊已歸檔。",
+    "team_squad_member_exists": "已经在小隊裡了。",
+    "team_squad_member_invalid": "這個成員不在本團隊空間。",
+    "team_squad_remove_leader": "不能移除隊長，請先把別人設為隊長。",
+    "team_squad_not_found": "小隊不存在。"
+  },
+  "delete": {
+    "action": "刪除",
+    "title": "刪除這個小隊？",
+    "description": "「{{name}}」將被永久刪除，「已歸檔」中也不再顯示。尚未歸檔的會先把承接的任務轉交給隊長。此操作無法復原。",
+    "confirm": "刪除",
+    "success": "已刪除小隊"
+  },
+  "work": {
+    "title": "最近工作",
+    "viewAll": "查看全部",
+    "collapse": "收起",
+    "empty": "還沒有派給這個小隊的任務",
+    "create": "新建任務"
+  }
+}

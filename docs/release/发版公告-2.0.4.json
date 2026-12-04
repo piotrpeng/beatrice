@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "contentByLocale": {
+    "zh-CN": {
+      "intro": "本次更新修复旧数据升级。确认旧库单独属于当前账号时，首次升级直接承接完整旧库，已升级的账号则补迁缺少的数据。迁移完成后才开放主界面。",
+      "topics": [
+        {
+          "id": "upgrade-database",
+          "category": "fix",
+          "title": "保留已核实归属的原标题、置顶、附件、历史和设置，并保留升级后写入的数据"
+        },
+        {
+          "id": "upgrade-progress",
+          "category": "fix",
+          "title": "后台迁移期间显示进度，完成后展示对账结果，恢复的自动化和队列不会自动执行"
+        }
+      ]
+    },
+    "en": {
+      "intro": "This update restores legacy data during upgrades. Once the old profile is confirmed to belong to this account alone, a first upgrade adopts the full database and a previously upgraded account receives missing data. The main window opens after migration completes.",
+      "topics": [
+        {
+          "id": "upgrade-database",
+          "category": "fix",
+          "title": "Keep verified titles, pins, attachments, history and settings while preserving changes saved since the upgrade"
+        },
+        {
+          "id": "upgrade-progress",
+          "category": "fix",
+          "title": "See progress and a reconciliation summary, with recovered automations and queued inputs held before execution"
+        }
+      ]
+    }
+  }
+}

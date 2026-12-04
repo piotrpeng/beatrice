@@ -1,0 +1,170 @@
+{
+  "switcher": {
+    "pinSpace": "{{name}} 고정",
+    "unpinSpace": "{{name}} 고정 해제",
+    "label": "모드 전환",
+    "solo": "개인",
+    "team": "팀",
+    "spaces": "팀 스페이스",
+    "createSpace": "새 팀 스페이스",
+    "unreadInSpace": "{{name}}: 읽지 않음 {{count}}"
+  },
+  "nav": {
+    "ariaLabel": "팀 내비게이션",
+    "inbox": "받은편지함",
+    "myIssues": "내 이슈",
+    "chat": "대화",
+    "goals": "목표",
+    "issues": "이슈",
+    "projects": "프로젝트",
+    "autopilots": "자동화",
+    "employees": "디지털 직원",
+    "squads": "스쿼드",
+    "skills": "Skills",
+    "usage": "사용량",
+    "settings": "설정",
+    "unpin": "고정 해제",
+    "unread": "읽지 않음",
+    "showMorePins": "{{count}}개 더 보기…",
+    "showFewerPins": "간략히 보기",
+    "groups": {
+      "work": "작업",
+      "aiTeam": "AI 팀",
+      "pinned": "고정됨"
+    }
+  },
+  "settings": {
+    "general": "스페이스 정보",
+    "members": "멤버",
+    "templates": "팀 템플릿",
+    "labels": "레이블",
+    "properties": "속성",
+    "workflows": "상태 및 워크플로",
+    "quick-actions": "빠른 작업",
+    "wakeups": "웨이크업",
+    "notifications": "알림",
+    "code": "코드",
+    "mcp": "MCP 서버",
+    "groups": {
+      "workspace": "팀 스페이스",
+      "issues": "이슈 및 워크플로",
+      "personal": "개인",
+      "connections": "연결"
+    },
+    "resizeAside": "드래그해 사이드 패널 너비 조절, 더블클릭으로 초기화",
+    "preferences": "환경설정",
+    "search": "설정 검색",
+    "searchClear": "검색 지우기",
+    "searchEmpty": "일치하는 설정이 없습니다",
+    "searchResults": "결과 {{count}}개",
+    "adminOnly": "소유자와 관리자만 변경할 수 있습니다",
+    "readOnly": {
+      "title": "보기 전용",
+      "description": "소유자와 관리자만 이 설정을 변경할 수 있습니다.",
+      "contact": "소유자와 관리자만 이 설정을 변경할 수 있습니다. 변경이 필요하면 {{names}}에게 문의하세요.",
+      "separator": ", "
+    },
+    "scope": {
+      "account": "계정",
+      "device": "이 기기에만",
+      "space": "스페이스 \"{{name}}\""
+    },
+    "saveState": {
+      "saving": "저장 중…",
+      "saved": "저장됨",
+      "error": "저장 실패"
+    },
+    "run": {
+      "title": "실행"
+    },
+    "channels": "메시지 채널"
+  },
+  "search": {
+    "trigger": "검색",
+    "placeholder": "검색하거나 할 일을 입력하세요…",
+    "empty": "결과 없음",
+    "failed": "검색에 실패했습니다. 잠시 후 다시 시도해 주세요",
+    "groups": {
+      "views": "보기",
+      "new": "새로 만들기",
+      "pages": "페이지",
+      "commands": "명령",
+      "members": "멤버",
+      "spaces": "팀 스페이스",
+      "projects": "프로젝트",
+      "issues": "이슈",
+      "cancelled": "취소됨",
+      "recent": "최근",
+      "employees": "디지털 직원",
+      "squads": "스쿼드",
+      "autopilots": "자동화"
+    },
+    "builtinViews": {
+      "all_issues": "전체 태스크",
+      "my_work": "내 작업",
+      "working": "실행 중",
+      "subscribed": "구독 중",
+      "snoozed": "미뤄둔 항목"
+    },
+    "commands": {
+      "newIssue": "새 이슈",
+      "newProject": "새 프로젝트",
+      "copyIdentifier": "식별자 복사 ({{identifier}})",
+      "foldAllComments": "모든 댓글 접기",
+      "unfoldAllComments": "모든 댓글 펼치기",
+      "light": "라이트 테마로 전환",
+      "dark": "다크 테마로 전환",
+      "system": "시스템 테마 사용",
+      "currentTheme": "현재 테마",
+      "copyLink": "이슈 링크 복사",
+      "chat": "디지털 직원과 대화",
+      "askEmployee": "이 작업에 대해 비공개 채팅"
+    },
+    "copied": "{{identifier}} 복사됨",
+    "linkCopied": "이슈 링크를 복사했습니다. 댓글이나 설명에 붙여넣으면 이슈 카드가 됩니다.",
+    "typeToFindIssue": "키워드를 입력해 이슈 찾기",
+    "typeToFindPeople": "키워드를 입력해 멤버와 디지털 직원 찾기",
+    "types": {
+      "issue": "이슈",
+      "project": "프로젝트",
+      "employee": "디지털 직원",
+      "autopilot": "자동화"
+    },
+    "footer": {
+      "navigate": "선택",
+      "select": "실행",
+      "openInWindow": "새 창에서 열기",
+      "commands": "명령",
+      "issues": "이슈",
+      "people": "멤버와 디지털 직원"
+    }
+  },
+  "list": {
+    "filter": "필터",
+    "filterCount_other": "필터 {{count}}개",
+    "clearFilters": "필터 지우기",
+    "display": "표시",
+    "sortBy": "정렬",
+    "direction": "정렬 방향",
+    "asc": "오름차순",
+    "desc": "내림차순",
+    "columns": "열",
+    "selected_other": "{{count}}개 선택됨",
+    "clearSelection": "선택 해제",
+    "selectAll": "모두 선택",
+    "select": "{{name}} 선택",
+    "resultCount": "{{shown}} / {{total}}",
+    "resultTitle": "현재 결과 / 전체",
+    "view": "보기",
+    "viewTable": "표",
+    "viewCards": "카드",
+    "clearSearch": "검색 지우기",
+    "clearFiltersAndSearch": "필터와 검색 지우기"
+  },
+  "state": {
+    "loading": "불러오는 중",
+    "loadFailed": "불러오지 못했습니다",
+    "retry": "다시 시도",
+    "error": "불러오지 못했습니다"
+  }
+}

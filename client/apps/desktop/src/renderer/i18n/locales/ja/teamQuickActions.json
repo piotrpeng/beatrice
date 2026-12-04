@@ -1,0 +1,100 @@
+{
+  "page": {
+    "title": "クイックアクション",
+    "search": "クイックアクションを検索",
+    "new": "新しいクイックアクション",
+    "noResults": "一致するクイックアクションがありません。",
+    "emptyTitle": "クイックアクションはまだありません"
+  },
+  "table": {
+    "name": "名前",
+    "target": "実行者",
+    "visibility": "公開範囲",
+    "usage": "使用状況",
+    "updated": "更新日時",
+    "archived": "アーカイブ済み",
+    "targetMissing": "実行者を利用できません",
+    "targetPrivate": "チームに非公開",
+    "neverUsed": "未使用",
+    "usedCount": "{{count}} 回使用",
+    "actions": "{{name}} の操作",
+    "edit": "編集",
+    "archive": "アーカイブ",
+    "restore": "復元",
+    "delete": "削除"
+  },
+  "visibility": {
+    "private": "自分のみ",
+    "public": "チーム"
+  },
+  "executor": {
+    "employee": "デジタル社員",
+    "squad": "スクワッド",
+    "none": "対象なし"
+  },
+  "dialog": {
+    "createTitle": "新しいクイックアクション",
+    "editTitle": "クイックアクションを編集",
+    "name": "名前",
+    "namePlaceholder": "例: コードレビュー",
+    "descriptionLabel": "説明（任意）",
+    "descriptionPlaceholder": "このアクションの用途",
+    "visibility": "公開範囲",
+    "visibilityMemberHint": "チームのアクションを作成できるのは owner と admin のみです。",
+    "executor": "実行者",
+    "executorPublicHint": "チームのアクションには、全メンバーが呼び出せるデジタル社員を選択してください（スクワッドの場合はリーダー）。",
+    "target": "対象",
+    "targetPlaceholder": "選択…",
+    "noTargets": "選択できる対象がありません",
+    "prompt": "プロンプト",
+    "promptHint": "変数と @メンションは使用できません。",
+    "promptPlaceholder": "このタスクの変更をレビューし、バグやテストの不足がないか確認して、見つかった問題をここに返信してください。",
+    "templateToken": "{{token}} を削除してください。テンプレート変数は使用できません。",
+    "create": "作成"
+  },
+  "common": {
+    "cancel": "キャンセル",
+    "save": "保存"
+  },
+  "toast": {
+    "created": "クイックアクションを作成しました",
+    "saved": "クイックアクションを保存しました",
+    "deleted": "クイックアクションを削除しました"
+  },
+  "delete": {
+    "title": "「{{name}}」を削除しますか？",
+    "description": "保存したアクションを削除します。すでに投稿されたコメントと実行履歴は残ります。後でまた使う可能性がある場合はアーカイブしてください。",
+    "confirm": "削除"
+  },
+  "section": {
+    "title": "クイックアクション",
+    "more": "他 {{count}} 件",
+    "targetFallback": "実行者",
+    "runsAs": "{{name}} が処理",
+    "blockedTitle": "このクイックアクションは実行できません",
+    "blockedBody": "「{{name}}」は、あなたが呼び出せないデジタル社員が処理します。管理者にそのデジタル社員をチームに共有してもらうか、共有されているデジタル社員に紐づけ直してください。",
+    "blockedOk": "了解"
+  },
+  "run": {
+    "queued": "{{name}} が処理を開始しました",
+    "coalesced": "{{name}} の保留中の実行に追加しました",
+    "steered": "{{name}} の現在の実行に割り込みました",
+    "deferred": "{{name}} が後で処理します",
+    "blocked": "{{name}} を起動できませんでした",
+    "posted": "コメントを投稿しました"
+  },
+  "card": {
+    "used": "クイックアクションを使用しました",
+    "usedFor": "クイックアクションで {{name}} に依頼"
+  },
+  "errors": {
+    "generic": "エラーが発生しました。もう一度お試しください。",
+    "team_admin_required": "チームのクイックアクションを管理できるのは owner と admin のみです。",
+    "team_quick_action_limit": "1 つのチームスペースに有効なクイックアクションは最大 30 個です。先に 1 つアーカイブしてください。",
+    "team_quick_action_archived": "このクイックアクションはアーカイブされています。",
+    "team_quick_action_not_found": "このクイックアクションは存在しません。",
+    "team_quick_action_forbidden": "プライベートのクイックアクションは作成者のみ削除できます。",
+    "target_unavailable": "このクイックアクションのデジタル社員またはスクワッドは利用できなくなりました。",
+    "invocation_not_allowed": "このクイックアクションのデジタル社員を呼び出す権限がありません。"
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "bar": "保存したビュー",
+  "all": "すべてのイシュー",
+  "personal": "個人",
+  "team": "チーム",
+  "shared": "共有",
+  "save": "保存",
+  "saveAs": "新しいビューとして保存",
+  "saveView": "ビューを保存",
+  "manage": "ビューを管理",
+  "saveTitle": "ビューを保存",
+  "name": "ビュー名",
+  "namePlaceholder": "例：緊急の不具合",
+  "shareWithTeam": "チームと共有",
+  "cancel": "キャンセル",
+  "saveSubmit": "保存",
+  "manageTitle": "ビューを管理",
+  "reorder": "ドラッグで並べ替え：{{name}}",
+  "pin": "サイドバーに固定",
+  "unpin": "固定を解除",
+  "delete": "削除",
+  "deleteTitle": "ビューを削除しますか？",
+  "deleteDescription": "「{{name}}」は、閲覧できるすべてのユーザーから削除されます。",
+  "deletePersonalDescription": "「{{name}}」を削除します。元に戻せません。",
+  "empty": "保存したビューはまだありません。",
+  "close": "閉じる",
+  "selectAll": "すべて選択",
+  "selectIssue": "{{id}}を選択",
+  "mode": {
+    "table": "テーブル",
+    "swimlane": "スイムレーン",
+    "gantt": "ガント"
+  },
+  "column": {
+    "title": "タイトル",
+    "identifier": "ID",
+    "status": "ステータス",
+    "priority": "優先度",
+    "assignee": "担当者",
+    "labels": "ラベル",
+    "project": "プロジェクト",
+    "start_date": "開始日",
+    "due_date": "期限日",
+    "created_at": "作成日時",
+    "updated_at": "更新日時",
+    "child_progress": "サブイシュー",
+    "creator": "作成者"
+  },
+  "display": {
+    "label": "表示",
+    "swimlane": "スイムレーンの基準",
+    "showSubIssues": "サブイシューを表示",
+    "columns": "列",
+    "cardProperties": "カードのプロパティ",
+    "hiddenColumns": "表示する列",
+    "grouping": "グループ",
+    "tableGrouping": "グループ",
+    "group": {
+      "none": "なし",
+      "status": "ステータス",
+      "assignee": "担当者",
+      "project": "プロジェクト"
+    },
+    "hierarchy": "階層",
+    "hierarchyHint": "サブタスクを親タスクの下にインデント表示",
+    "rowProperties": "行に表示",
+    "shownStatuses": "表示するステータス",
+    "collapseEmpty": "空の列を折りたたむ"
+  },
+  "card": {
+    "priority": "優先度",
+    "description": "説明",
+    "assignee": "担当者",
+    "startDate": "開始日",
+    "dueDate": "期限日",
+    "project": "プロジェクト",
+    "labels": "ラベル",
+    "childProgress": "サブイシューの進捗",
+    "updatedAgo": "{{time}}に更新",
+    "unassigned": "未割り当て"
+  },
+  "swimlane": {
+    "by": {
+      "assignee": "担当者",
+      "project": "プロジェクト",
+      "parent": "親イシュー"
+    },
+    "none": {
+      "assignee": "担当者なし",
+      "project": "プロジェクトなし",
+      "parent": "親イシューなし"
+    },
+    "parentUnknown": "親イシューはこのリストにありません"
+  },
+  "gantt": {
+    "zoom": "ズーム",
+    "day": "日",
+    "week": "週",
+    "month": "月",
+    "issue": "イシュー",
+    "undated": "日付なし"
+  },
+  "filter": {
+    "property": "プロパティ",
+    "propertyValue": "{{name}}の値",
+    "propertyValuePlaceholder": "値を入力して Enter",
+    "noValue": "値なし",
+    "date": "日付",
+    "dateField": {
+      "created": "作成日時",
+      "updated": "更新日時"
+    },
+    "from": "開始",
+    "to": "終了",
+    "today": "今日",
+    "last3Days": "直近 3 日",
+    "last7Days": "直近 7 日",
+    "clear": "クリア",
+    "agentStatus": "デジタル社員の実行状態",
+    "idle": "待機中",
+    "working": "作業中のエージェント",
+    "subscribed": "自分が購読中",
+    "clearOne": "「{{name}}」フィルターをクリア",
+    "active": "有効なフィルター",
+    "operator": "一致条件",
+    "op": {
+      "is": "等しい",
+      "contains": "含む",
+      "before": "より前",
+      "after": "より後"
+    },
+    "chip": {
+      "contains": "{{value}} を含む",
+      "before": "{{value}} より前",
+      "after": "{{value}} より後"
+    },
+    "label": "フィルター",
+    "workingCount_one": "{{count}}人のエージェントが作業中",
+    "workingCount_other": "{{count}}人のエージェントが作業中",
+    "workingIdle": "作業中のエージェント 0",
+    "workingHint": "エージェントが作業中のイシューのみ",
+    "failed": "実行失敗",
+    "failedCount_one": "{{count}}件の実行が失敗",
+    "failedCount_other": "{{count}}件の実行が失敗",
+    "failedHint": "最新の実行が失敗したイシューのみ",
+    "runsWorking_one": "{{count}}件が作業中",
+    "runsWorking_other": "{{count}}件が作業中",
+    "runsFailed_one": "{{count}}件失敗",
+    "runsFailed_other": "{{count}}件失敗",
+    "runsScopeNote": "現在のフィルター",
+    "runsScopeFiltered": "現在のフィルター内のイシューのみを集計",
+    "runsTitle": "実行ステータス",
+    "runsWorkingSection": "作業中",
+    "runsFailedSection": "実行失敗",
+    "runsOnly": "これのみ表示",
+    "runsLog": "実行ログ",
+    "runsElapsed": "{{time}}実行中",
+    "issueCount_other": "Issue {{count}} 件",
+    "archived": "アーカイブ済みを含む"
+  },
+  "batch": {
+    "results": "一括操作の結果",
+    "customProperties": "カスタムプロパティ",
+    "label": "一括操作",
+    "selected": "{{count}}件選択中",
+    "clear": "選択を解除",
+    "status": "ステータス",
+    "priority": "優先度",
+    "assignee": "担当者",
+    "delete": "削除",
+    "deleteTitle": "{{count}}件のイシューを削除しますか？",
+    "deleteDescription": "選択した{{count}}件のイシューを、コメントや添付ファイルへのリンクとともに完全に削除します。実行中の処理は中止され、選択していないサブイシューは独立したイシューになります。",
+    "deleteRestricted": "選択したイシューに削除できないものがあるため、すべて削除されません",
+    "updated": "{{count}}件のイシューを更新しました",
+    "deleted": "{{count}}件のイシューを削除しました",
+    "outcomeSummary": "更新 {{updated}} 件・変更なし {{unchanged}} 件・スキップ {{skipped}} 件",
+    "deletePartial": "削除 {{deleted}} 件・スキップ {{skipped}} 件",
+    "clearLabels": "ラベルをすべて削除",
+    "selectSkipped": "スキップした課題だけを選択",
+    "writeFailed": "この課題の操作を完了できませんでした。"
+  },
+  "sort": {
+    "properties": "プロパティ"
+  },
+  "conflict": "このビューは他の人が編集しました。開き直してから再試行してください",
+  "table": {
+    "toggleChildren": "サブタスクを開閉",
+    "rename": "Issue名を変更",
+    "addSubIssue": "サブタスクを追加",
+    "resize": "「{{column}}」列の幅を変更"
+  },
+  "working": {
+    "badge": "作業中",
+    "who": "{{names}}が対応中"
+  },
+  "group": {
+    "emptyStatus": "このステータスのタスクはありません",
+    "emptyGroup": "このグループのタスクはありません",
+    "add": "「{{name}}」に新規イシューを作成",
+    "selectAll": "「{{name}}」をすべて選択",
+    "menu": "「{{name}}」列の操作",
+    "hide": "列を非表示",
+    "expand": "「{{name}}」を展開（イシューなし）",
+    "firstTask": "ここに最初のイシューを作成",
+    "more_one": "ほか{{count}}列：{{names}}",
+    "more_other": "ほか{{count}}列：{{names}}",
+    "scrollRight": "右にスクロール",
+    "scrollLeft": "左にスクロール"
+  },
+  "hidden": {
+    "count_one": "「{{names}}」の{{count}}件のイシューを非表示中",
+    "count_other": "「{{names}}」の{{count}}件のイシューを非表示中",
+    "show": "非表示を解除"
+  },
+  "saveViewMenu": "現在のビューを保存…",
+  "manageMenu": "ビューを管理…",
+  "paging": {
+    "loading": "読み込み中…",
+    "loadMoreFailed": "続きの読み込みに失敗しました — 再試行",
+    "noMore": "これ以上ありません"
+  },
+  "board": {
+    "emptyColumn": "Issue なし",
+    "orderedBy": "{{field}} 順に並べたボード",
+    "manualReorderHint": "列内の順序を変更するには、並び順を「手動」に切り替えてください。",
+    "dropHint": "ドロップすると {{name}} に引き継ぎ",
+    "dropHintRun": "ドロップすると {{name}} に引き継いで実行を開始"
+  },
+  "workflow": {
+    "dropBlocked": "「{{status}}」はワークフロー「{{name}}」に含まれていません"
+  },
+  "activity": {
+    "headerRuns_other": "進行中の実行 {{count}} 件",
+    "headerQueued_other": "待機中の実行 {{count}} 件",
+    "running": "作業中",
+    "queued": "待機中",
+    "queuedWho": "{{names}} が待機中"
+  }
+}

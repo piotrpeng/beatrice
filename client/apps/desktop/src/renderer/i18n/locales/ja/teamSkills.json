@@ -1,0 +1,285 @@
+{
+  "title": "Skill",
+  "new": "新しい Skill",
+  "search": "Skill を検索",
+  "noMatch": "一致する Skill がありません",
+  "empty": {
+    "title": "Skill はまだありません",
+    "description": "Skill は、デジタル社員が繰り返し使える作業の型です。新規作成するか、このパソコンや URL から取り込めます。"
+  },
+  "table": {
+    "name": "名前",
+    "usedBy": "デジタル社員",
+    "source": "取得元",
+    "createdBy": "作成者",
+    "updated": "更新日時",
+    "select": "{{name}} を選択",
+    "selectAll": "すべて選択",
+    "created": "作成日時",
+    "rowMenu": "{{name}} の操作"
+  },
+  "origin": {
+    "manual": "{{appName}} で作成",
+    "github": "GitHub",
+    "skills_sh": "Skills.sh",
+    "clawhub": "ClawHub",
+    "runtime_local": "ワークスペースからコピー",
+    "solo": "Solo からコピー"
+  },
+  "provider": {
+    "claude": "Claude Code",
+    "codex": "Codex",
+    "agents": "共有（.agents）"
+  },
+  "fields": {
+    "name": "名前",
+    "description": "説明",
+    "content": "SKILL.md",
+    "nameTooLong": "名前は {{max}} 文字までです。"
+  },
+  "common": {
+    "cancel": "キャンセル"
+  },
+  "create": {
+    "methodHelp": {
+      "manual": "SKILL.md のテンプレートで始めます。",
+      "local": "フォルダーまたはスキルパッケージを選びます。",
+      "url": "対応するスキルリンクから取得します。",
+      "machine": "このコンピューターにインストール済みのスキルをコピーします。",
+      "solo": "個人スペースのスキルをコピーします。",
+      "employee": "所有する社員のスキルをコピーします。"
+    },
+    "title": "新しい Skill",
+    "back": "戻る",
+    "manual": {
+      "title": "手動で作成",
+      "contentPlaceholder": "この Skill を使う場面、開始前の確認事項、手順、成果物の提出方法…",
+      "submit": "作成",
+      "created": "Skill を作成しました",
+      "template": "## 使う場面\n\nこの Skill を適用する場面。\n\n## 開始前の確認\n\n- \n\n## 手順\n\n1. \n\n## 成果物\n\n成果をどの形式で提出するか。\n\n## 停止して確認する場面\n\nエージェントが作業を止めて人に確認すべき状況。\n",
+      "contentRequired": "SKILL.md は空にできません"
+    },
+    "local": {
+      "submitMany": "{{count}} 個インポート",
+      "title": "このコンピューターからインポート",
+      "chooseFolder": "フォルダーを選択…",
+      "choose": ".zip / .skill を選択…",
+      "uploading": "アップロード中…",
+      "none": "ファイルが選択されていません",
+      "submit": "インポート"
+    },
+    "url": {
+      "title": "URL からインポート",
+      "label": "URL",
+      "supported": "対応: github.com、skills.sh、clawhub.ai。",
+      "submit": "インポート",
+      "importing": "インポート中…"
+    },
+    "machine": {
+      "title": "このコンピューターからコピー",
+      "scanning": "スキャン中…",
+      "empty": "このコンピューターにスキルが見つかりません。",
+      "submit": "コピー"
+    },
+    "solo": {
+      "title": "Solo からコピー",
+      "scanning": "読み込み中…",
+      "empty": "Solo にはまだスキルがありません。",
+      "submit": "コピー"
+    },
+    "employee": {
+      "title": "デジタル社員からコピー",
+      "employee": "デジタル社員",
+      "pick": "デジタル社員を選択",
+      "noneOwned": "コピーできるのは所有するデジタル社員のみです。",
+      "empty": "このワークスペースに Skill が見つかりません。",
+      "submit": "コピー"
+    },
+    "close": "閉じる"
+  },
+  "import": {
+    "created": "{{name}} をインポートしました",
+    "updated": "{{name}} を上書きしました",
+    "skipped": "スキップしました: 同じ名前の Skill が既に存在します",
+    "conflict": "このチームスペースには「{{name}}」という名前の Skill が既にあります。",
+    "overwrite": "上書きする",
+    "rename": "新しい名前で保存",
+    "skip": "スキップ",
+    "overwriteHint": "インポートによる上書きは作成者本人のみ可能です。"
+  },
+  "copy": {
+    "selectAll": "すべて選択（{{count}} 件）",
+    "submitMany": "{{count}} 件をコピー",
+    "summary": "{{count}} 件のスキルをコピーしました",
+    "skipped": "{{count}} 件スキップ",
+    "failed": "{{count}} 件失敗",
+    "sep": "、",
+    "conflict": "このチームスペースには同名のスキルがあります：{{names}}。",
+    "overwriteAll": "すべて上書き",
+    "renameAll": "すべて新しい名前で保存",
+    "skipAll": "すべてスキップ",
+    "overwriteHint": "あなたが作成していないスキルが含まれています。インポートによる上書きは作成者のみ可能です。"
+  },
+  "detail": {
+    "files": "ファイル",
+    "newFile": "新しいファイル",
+    "save": "保存",
+    "saved": "保存しました",
+    "delete": "削除",
+    "deleteFile": "ファイルを削除",
+    "deleteFileTitle": "{{path}} を削除しますか？",
+    "deleteFileDesc": "ファイルはこの Skill から削除されます。デジタル社員には次回の実行から反映されます。",
+    "deleteTitle": "Skill「{{name}}」を削除しますか？",
+    "deleteDesc": "この操作は取り消せません。{{count}} 名のデジタル社員からも削除されます。",
+    "deleted": "Skill を削除しました",
+    "refresh": "取得元から更新",
+    "refreshTitle": "取得元から更新しますか？",
+    "refreshDesc": "最新バージョンをダウンロードし、名前、説明、SKILL.md、すべてのファイルを置き換えます。ローカルの変更は上書きされます。割り当て済みのデジタル社員はそのままです。",
+    "refreshed": "取得元から更新しました",
+    "source": "取得元",
+    "employees": "デジタル社員（{{count}}）",
+    "attach": "割り当て",
+    "noEmployees": "まだどのデジタル社員にも割り当てていません。",
+    "enabledFor": "{{name}} に対して有効にする",
+    "detach": "{{name}} から割り当てを解除",
+    "preview": "プレビュー",
+    "raw": "プレーンテキスト",
+    "viewMode": "表示",
+    "mainFile": "メインファイル",
+    "supportFiles_one": "サポートファイル {{count}}",
+    "supportFiles_other": "サポートファイル {{count}}",
+    "fileCount_one": "{{count}} ファイル",
+    "fileCount_other": "{{count}} ファイル",
+    "unsaved": "未保存の変更があります",
+    "emptyPreview": "まだ内容がありません。「プレーンテキスト」に切り替えて書き始めてください。",
+    "attachTo": "デジタル社員に割り当て",
+    "addDescription": "説明を追加",
+    "placeholder": {
+      "skill": "この Skill を使う場面、開始前の確認、手順、成果物、停止して確認する場面…",
+      "doc": "この参考資料の内容…",
+      "script": "スクリプトの内容",
+      "file": "ファイルの内容"
+    },
+    "properties": "プロパティ",
+    "creator": "作成者",
+    "createdOn": "作成日",
+    "version": "バージョン",
+    "updatedShort": "{{when}} 更新"
+  },
+  "employeeTab": {
+    "add": "Skill を追加",
+    "addTitle": "{{name}} に Skill を割り当て",
+    "addSubmit": "追加（{{count}}）",
+    "createdAttached": "チームスペースに追加し、{{name}} に割り当てました",
+    "noneLeft": "このチームスペースの Skill はすべて割り当て済みです。追加するには左下の「新しい Skill」を使ってください。",
+    "search": "skill を検索…",
+    "noMatch": "一致する skill はありません。",
+    "empty": "Skill はまだありません。",
+    "enabled": "{{name}} を有効にしました",
+    "remove": "{{name}} の割り当てを解除",
+    "localEnabled": "{{name}} を有効にする",
+    "title": "Skills",
+    "fromSpace": "チームスペース",
+    "selfInstalled": "自分でインストール"
+  },
+  "errors": {
+    "generic": "問題が発生しました。もう一度お試しください。",
+    "team_skill_name_taken": "このチームスペースには同じ名前の Skill が既にあります。",
+    "team_skill_manage_forbidden": "Skill の作成者、またはチームスペースの owner/admin のみ変更できます。",
+    "team_skill_overwrite_forbidden": "インポートによる上書きは Skill の作成者本人のみ可能です。",
+    "team_skill_local_forbidden": "デジタル社員の所有者のみ、そのワークスペースから Skill をコピーできます。",
+    "team_skill_archive_invalid": "有効な Skill パッケージではありません。.zip または .skill の中に SKILL.md が必要です。",
+    "team_skill_too_large": "Skill が大きすぎます（1 ファイル 1 MiB、合計 8 MiB、最大 512 ファイル）。",
+    "team_skill_import_unsupported": "github.com、skills.sh、clawhub.ai のリンクのみ対応しています。",
+    "team_skill_import_unavailable": "コントロールプレーンがこの Skill をダウンロードできませんでした（インターネットに接続できない可能性があります）。ダウンロードしてから .zip でインポートしてください。",
+    "team_skill_import_not_found": "そのリンクには何も見つかりませんでした。",
+    "team_skill_import_invalid": "そのリンクは単一の Skill を指していません。",
+    "team_skill_not_refreshable": "GitHub、Skills.sh、ClawHub からインポートした Skill のみ取得元から更新できます。",
+    "team_skill_file_reserved": "SKILL.md は予約済みです。代わりに SKILL.md を編集してください。",
+    "team_skill_file_path_invalid": "ファイルパスが無効です。",
+    "team_employee_manage_forbidden": "デジタル社員の所有者、またはチームスペースの owner/admin のみ Skill を変更できます。",
+    "team_node_error": "デジタル社員の実行ノードが応答しませんでした。",
+    "skill_version_conflict": "他のユーザーがこの Skill を変更しました。再読み込みしてもう一度お試しください。",
+    "team_skill_version_not_found": "このバージョンは存在しません。",
+    "team_skill_file_exists": "同じパスのファイルが既にあります。",
+    "team_skill_file_not_found": "このファイルはもう存在しません。"
+  },
+  "labels": {
+    "title": "ラベル",
+    "add": "ラベルを追加",
+    "create": "ラベル「{{name}}」を作成",
+    "remove": "ラベル {{name}} を削除",
+    "none": "ラベルはまだありません"
+  },
+  "batch": {
+    "update": "取得元から更新",
+    "updateNone": "選択した Skill はいずれも GitHub、Skills.sh、ClawHub からインポートされたものではないか、管理権限がありません",
+    "updateTitle": "{{count}} 個の Skill を取得元から更新",
+    "updateDesc": "SKILL.md とすべてのファイルを再ダウンロードして置き換えます。デジタル社員への割り当てはそのままです。",
+    "updateSkipped": "{{count}} 個は更新できず（手動作成、ワークスペースからのコピー、権限なし）、スキップされます。",
+    "updated": "{{count}} 個の Skill を更新しました",
+    "partial": "{{count}} 個を更新、{{failed}} 個が失敗",
+    "attached": "{{name}} に追加しました",
+    "attachedAll": "すべて追加済み",
+    "attachedSome": "{{has}}/{{total}} 追加済み",
+    "attachNone": "管理できるデジタル社員がいません",
+    "deleteNoPermission": "選択した Skill に削除権限のないものが含まれています",
+    "deleteTitle_other": "{{count}} 件の Skill を削除しますか？",
+    "deleteDesc_other": "選択した {{count}} 件の Skill は完全に削除され、すべてのデジタル社員から外されます。",
+    "deleted_other": "{{count}} 件の Skill を削除しました",
+    "deletePartial": "{{count}} 件を削除、{{failed}} 件は失敗しました"
+  },
+  "count_one": "{{count}} 個",
+  "count_other": "{{count}} 個",
+  "unsaved": {
+    "title": "{{path}} に未保存の変更があります",
+    "body": "保存しないと変更は失われます。",
+    "keep": "編集を続ける",
+    "discard": "変更を破棄",
+    "save": "保存して終了"
+  },
+  "history": {
+    "open": "履歴",
+    "title": "履歴 · {{name}}",
+    "list": "バージョン一覧",
+    "version": "バージョン {{version}}",
+    "current": "現在",
+    "byLegacy": "バージョン履歴以前の内容",
+    "byEmployee": "{{name}}（デジタル社員）",
+    "restoredFrom": "バージョン {{version}} から復元",
+    "size": "SKILL.md {{size}} · サポートファイル {{files}} 件",
+    "isCurrent": "これは現在のバージョンです。",
+    "compare": "バージョン {{version}} → 現在のバージョン {{current}} の変更",
+    "restore": "新しいバージョンとして復元",
+    "confirm": "バージョン {{version}} の内容をバージョン {{next}} として保存しますか？バージョン {{current}} は履歴に残ります。",
+    "restoreConfirm": "復元",
+    "restored": "バージョン {{from}} をバージョン {{version}} として復元しました",
+    "same": "現在のバージョンと同じ内容です。",
+    "field": "{{field}}:",
+    "kind": {
+      "added": "以降に追加",
+      "removed": "以降に削除",
+      "changed": "変更あり"
+    },
+    "conflict": "他のユーザーがこの Skill を変更しました。現在はバージョン {{version}} です。",
+    "conflictDraft": "変更は保存されていません。必要なら先にコピーしてください。再読み込みすると破棄されます。",
+    "reload": "再読み込み"
+  },
+  "filter": {
+    "usage": "使用有無",
+    "used": "使用中",
+    "unused": "未使用",
+    "labels": "ラベル"
+  },
+  "loadFailedTitle": "スキル一覧を読み込めません",
+  "tree": {
+    "actions": "{{path}} の操作",
+    "edit": "編集",
+    "rename": "名前を変更",
+    "delete": "削除",
+    "renameLabel": "{{path}} の新しいパス",
+    "errEmpty": "パスを空にできません。",
+    "errInvalid": "パスは / で始めたり終えたりできず、.. も含められません。",
+    "errExists": "同じパスのファイルが既にあります。"
+  }
+}

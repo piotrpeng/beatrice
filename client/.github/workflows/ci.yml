@@ -1,0 +1,183 @@
+# Modified by the Kwork project.
+name: client-ci
+
+# 本 workflow 是客户端唯一的机器门禁，整条跑在 Windows 上（理由见各 job 头注释）。
+#
+# 「CI 只在 Windows」约束的是**在哪里构建和测试产品**——path separator、盘符、大小写、
+# 文件系统能力和原生模块只有 Windows runner 能覆盖。仓库里另有三个 PR 元数据
+# workflow：pr-design-basis 与 pr-template-rules 跑在 ubuntu-latest，pr-code-review
+# 自己没有 runs-on（交给上游 reusable workflow）。三者都不装依赖、不构建客户端、
+# 不读任何构建产物，只做平台无关的正文与模板格式校验，不在该约束的适用范围内。
+# 各自文件头也写明了这一点。
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: client-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  XDT_SKIP_AGENT_BIN_INSTALL: '1'
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  ELECTRON_OVERRIDE_DIST_PATH: '${{ github.workspace }}/.electron-stub-dist'
+  # 8192: desktop tsc 全量 typecheck 峰值内存随仓体增长已突破 4GB(2026-08-02 起
+  # 所有 PR 的 verify 在 Typecheck desktop 步骤稳定 OOM)。
+  NODE_OPTIONS: '--max-old-space-size=8192'
+
+jobs:
+  # 全部静态门禁与类型检查跑在 Windows 上：客户端只发 win32-x64，path separator、
+  # 盘符、大小写和文件系统能力差异只有 Windows runner 能覆盖，Linux 上全绿不代表
+  # 这一侧成立。这里不装 bundled ripgrep；它只在 Desktop 单测收集时需要，由单测
+  # 分片自行安装。
+  verify-checks:
+    runs-on: windows-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout client
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Setup bun
+        uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2
+        with:
+          bun-version: 1.3.14
+
+      - name: Setup Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: bun run install:deps
+
+      # test:unit 的 runner 自测不能跟着 Vitest 分片重复执行；在检查 job 中跑一次，
+      # 两个 Windows 单测分片只负责 workspace unit tier。
+      - name: Run test runner self-tests
+        run: bun run test:runner
+
+      # DS-7: candidate merge/head versus the event base; only mature colour
+      # consumers block. Geometry/adoption observations remain report-only.
+      - name: Check added design colours
+        env:
+          DESIGN_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD^' }}
+          DESIGN_HEAD_REF: ${{ github.sha }}
+        run: bun run check:design-colors --base-ref "$DESIGN_BASE_REF" --head-ref "$DESIGN_HEAD_REF"
+
+      - name: Check design inventory freshness
+        run: bun run check:design-inventory
+
+      - name: Check endpoint literals
+        run: bun run check:endpoints
+
+      # i18n 三道静态门禁：key 结构一致性、品牌名收口、术语表一致性。
+      # 都是纯文件扫描、秒级返回，放在耗时的 typecheck / 单测之前快速失败。
+      - name: Check i18n key consistency
+        run: bun run check:i18n
+
+      - name: Check brand terminology
+        run: bun run check:brand-terminology
+
+      - name: Check i18n glossary
+        run: bun run check:i18n-glossary
+
+      # desktop 的 tsc 峰值内存已经贴着全局 4096MB 上限(2026-08-03 本地实测
+      # 约 4.2GB,`--extendedDiagnostics` 下 Types ~125 万、Instantiations ~277 万),
+      # 在 runner 上会随机 OOM(FATAL ERROR: Ineffective mark-compacts near heap
+      # limit)。已排除单点热点:移走最大的单个测试文件只省 ~5MB、移走 1400 行的
+      # 插件页组件只省 ~14MB,skipLibCheck 也早已开启——是整仓类型规模的自然结果,
+      # 不是某处写法。这一步单独给更大的堆,其它步骤维持全局值。
+      - name: Typecheck desktop
+        env:
+          NODE_OPTIONS: '--max-old-space-size=6144'
+        run: bun run --filter desktop typecheck
+
+      - name: Validate SQLite migrations
+        env:
+          XDT_MIGRATION_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
+        run: bun run --filter desktop db:validate
+
+      - name: Run scheduler architecture guard
+        run: bun run ci:scheduler-guard
+
+  # 保留原 required check 名 verify；检查 job 或任一 Windows 单测分片失败、取消都阻断。
+  verify:
+    name: verify
+    if: ${{ always() }}
+    needs:
+      - verify-checks
+      - windows-unit-shards
+    runs-on: windows-latest
+    steps:
+      - name: Require checks and both Windows unit shards
+        shell: bash
+        env:
+          VERIFY_CHECKS_RESULT: ${{ needs.verify-checks.result }}
+          WINDOWS_UNIT_SHARDS_RESULT: ${{ needs.windows-unit-shards.result }}
+        run: |
+          test "$VERIFY_CHECKS_RESULT" = "success"
+          test "$WINDOWS_UNIT_SHARDS_RESULT" = "success"
+
+  # path separator、盘符、大小写和文件系统能力差异只有 Windows 能覆盖。两个
+  # Windows 分片并行运行，分片并集仍完整覆盖 test:unit，不能缩成少量 smoke。
+  windows-unit-shards:
+    name: Windows unit tests (${{ matrix.shard }}/2)
+    runs-on: windows-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    env:
+      XDT_UNIT_TEST_SHARD: ${{ matrix.shard }}/2
+
+    steps:
+      - name: Checkout client
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Setup bun
+        uses: oven-sh/setup-bun@735343b667d3e6f658f44d0eca948eb6282f2b76 # v2
+        with:
+          bun-version: 1.3.14
+
+      - name: Setup Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: bun run install:deps
+
+      - name: Install bundled ripgrep
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bun run install:ripgrep
+
+      - name: Run client and package unit tests
+        run: bun run test:unit
+
+  # 保留稳定的必需检查名，并确保任一分片失败或取消都会阻断汇总门禁。
+  windows-unit:
+    name: Windows unit tests
+    if: ${{ always() }}
+    needs: windows-unit-shards
+    runs-on: windows-latest
+    steps:
+      - name: Require both Windows unit shards
+        shell: bash
+        env:
+          WINDOWS_UNIT_SHARDS_RESULT: ${{ needs.windows-unit-shards.result }}
+        run: test "$WINDOWS_UNIT_SHARDS_RESULT" = "success"

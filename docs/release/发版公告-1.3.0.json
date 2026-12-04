@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 1,
+  "contentByLocale": {
+    "zh-CN": {
+      "intro": "本次更新带来任务标签、技能开关、壁纸、设置搜索和用量历史等能力，插话不再打断当前工作，并修复了 Codex 生图断连、用量统计、模型选择等一批问题；需配合服务端 1.3.0 使用。",
+      "topics": [
+        {
+          "id": "task-tags",
+          "category": "feature",
+          "title": "支持给任务打标签，侧栏显示色点并可按标签筛选，助手也能为当前任务打标签；标签只保存在本机"
+        },
+        {
+          "id": "skill-toggle",
+          "category": "feature",
+          "title": "技能中心可以单独开关某个技能，对 Claude Code 和 Codex 同时生效"
+        },
+        {
+          "id": "wallpaper",
+          "category": "feature",
+          "title": "外观设置新增壁纸，可选内置场景或自己的图片、视频，并调节可见度和模糊"
+        },
+        {
+          "id": "settings-search",
+          "category": "feature",
+          "title": "设置页左侧新增搜索，输入名称或关键字即可直达对应设置"
+        },
+        {
+          "id": "db-cleanup",
+          "category": "feature",
+          "title": "存储空间支持清理已归档和已删除任务的本机历史，释放磁盘空间，服务器上的任务仍可继续对话"
+        },
+        {
+          "id": "auto-launch",
+          "category": "feature",
+          "title": "Windows 上可以设置登录电脑后自动启动 Kwork"
+        },
+        {
+          "id": "browser-assistant",
+          "category": "feature",
+          "title": "助手可以按你的要求在内置和外置浏览器之间切换，启动外置浏览器时可指定代理并只放行指定域名"
+        },
+        {
+          "id": "usage-history",
+          "category": "improvement",
+          "title": "用量页换成用量历史，新增全部时间和指定日期范围，可按 Agent 和模型查看用量，列出最耗 token 的任务并能直接打开"
+        },
+        {
+          "id": "steer-in-turn",
+          "category": "improvement",
+          "title": "插话会加入当前这一轮，在工具步骤之间处理，不再打断正在进行的工作"
+        },
+        {
+          "id": "edit-queued",
+          "category": "improvement",
+          "title": "排队消息改到主输入框里编辑，引用和附件也能一起修改"
+        },
+        {
+          "id": "import-local",
+          "category": "improvement",
+          "title": "导入本机任务不用再选工作区，项目目录会自动上传成同名工作区"
+        },
+        {
+          "id": "automation-harness",
+          "category": "improvement",
+          "title": "绑定了任务的自动化也能切换引擎，下次触发时生效；助手创建的脚本任务可以绑定当前任务，目标归档后自动暂停（SSH 项目不支持脚本任务）"
+        },
+        {
+          "id": "chat-status-filter",
+          "category": "improvement",
+          "title": "对话分组头新增状态筛选快捷入口，不用打开整理菜单就能切到已归档对话"
+        },
+        {
+          "id": "codex-subscription",
+          "category": "improvement",
+          "title": "Codex 平台订阅更完整，额度卡片显示订阅和个人额度，订阅模式下自动起标题照常可用"
+        },
+        {
+          "id": "quota-cards",
+          "category": "improvement",
+          "title": "额度卡片统一样式并显示剩余百分比，随对话更新，到重置时间后及时刷新"
+        },
+        {
+          "id": "model-catalog",
+          "category": "improvement",
+          "title": "设置里的模型目录可分别查看 Claude 和 Codex，来源显示为 Kwork、Anthropic 或 ChatGPT，并标出推理强度"
+        },
+        {
+          "id": "approval-review",
+          "category": "improvement",
+          "title": "自动审批更贴合你的真实授权，完全访问下的 MCP 工具不再反复确认，计划阶段保持只读"
+        },
+        {
+          "id": "deep-file-search",
+          "category": "improvement",
+          "title": "文件搜索和 @ 引用能找到大型项目里的深层文件，结果过期时也不再卡顿"
+        },
+        {
+          "id": "message-scroll",
+          "category": "improvement",
+          "title": "切换任务不再闪白或跳动，切回时更快回到原阅读位置，翻看历史和长会话滚动更稳"
+        },
+        {
+          "id": "large-diff",
+          "category": "improvement",
+          "title": "展开大文件改动不再卡住界面；后台任务多次唤醒时，中间播报收进已工作，只把最后的总结留在外面"
+        },
+        {
+          "id": "task-cards",
+          "category": "improvement",
+          "title": "点击子代理、后台命令等任务卡直接打开右栏对应页面，后台任务页不再重复列出子代理"
+        },
+        {
+          "id": "sidebar-speed",
+          "category": "improvement",
+          "title": "任务较多时切换任务、改标题和搜索任务更流畅，搜索结果不再反复闪烁"
+        },
+        {
+          "id": "panel-isolation",
+          "category": "improvement",
+          "title": "右栏拆出的窗口崩溃只关掉该窗口，单个面板出错可单独重新加载，新任务的右栏页签在拆出或合回后不再丢失"
+        },
+        {
+          "id": "automation-polish",
+          "category": "improvement",
+          "title": "开启检查没事不说话的自动化也保留完整对话过程，助手能拿到本次触发时间，打开失败的任务即清红点、提示保留到手动关闭"
+        },
+        {
+          "id": "ui-consistency",
+          "category": "improvement",
+          "title": "按钮、开关、滑块、弹窗和文件图标统一样式，设置页布局整齐，查找命中更醒目，Tab 键和键盘操作更顺手"
+        },
+        {
+          "id": "task-suggestions",
+          "category": "improvement",
+          "title": "新建任务页的快速开始换成任务建议行，悬停可预览完整提示词，可以换一批，也可以关掉"
+        },
+        {
+          "id": "login-art",
+          "category": "improvement",
+          "title": "登录页立绘重新绘制，标语换回手写体"
+        },
+        {
+          "id": "error-guidance",
+          "category": "improvement",
+          "title": "认不出的回复失败不再直接显示英文原话，原始错误收进查看详情并隐藏敏感信息"
+        },
+        {
+          "id": "issue-logs",
+          "category": "improvement",
+          "title": "通过 /issue 反馈问题时，经你同意可附带隐藏敏感信息后的客户端日志"
+        },
+        {
+          "id": "mcp-form",
+          "category": "improvement",
+          "title": "自定义 MCP 表单直接标出出错字段，保存过程中不会误关窗口"
+        },
+        {
+          "id": "installer",
+          "category": "improvement",
+          "title": "为当前用户安装到没有写权限的目录时会先请求授权，不再装到一半报错，用其他管理员授权也不会装到对方名下；更新器缺少运行库时会提示安装"
+        },
+        {
+          "id": "codex-fixes",
+          "category": "fix",
+          "title": "Codex 生图后不再断连、图片正常显示，并按服务器模型目录的上下文窗口运行，不再过早压缩"
+        },
+        {
+          "id": "usage-accuracy",
+          "category": "fix",
+          "title": "Codex 子代理和仍在后台运行的子代理用量完整计入，会话恢复后的那一轮不再记成 0，新模型可估算订阅价值"
+        },
+        {
+          "id": "claude-titles",
+          "category": "fix",
+          "title": "Claude 订阅模式下自动起标题恢复正常"
+        },
+        {
+          "id": "model-selection",
+          "category": "fix",
+          "title": "模型加载完成前暂不能发送，打开任务时不再被本机默认模型覆盖"
+        },
+        {
+          "id": "explore-model",
+          "category": "fix",
+          "title": "Claude Code 使用非 Claude 模型时，内置 Explore 子代理跟随会话所选模型，不再被悄悄换掉"
+        },
+        {
+          "id": "no-false-loop",
+          "category": "fix",
+          "title": "正常排查时反复执行相似命令，不再被误判为死循环而中断"
+        },
+        {
+          "id": "follow-up-permission",
+          "category": "fix",
+          "title": "定时跟进沿用原任务的权限，不再升为完全访问"
+        },
+        {
+          "id": "status-accuracy",
+          "category": "fix",
+          "title": "后台子代理和前台命令的状态显示正确，错误横幅不再补弹，正常任务不再误报已中断"
+        },
+        {
+          "id": "first-message",
+          "category": "fix",
+          "title": "新建任务后马上切走也不会丢失第一条消息，运行中发送的消息立即进入排队区"
+        },
+        {
+          "id": "image-display",
+          "category": "fix",
+          "title": "任务中引用的工作区外图片、SSH 项目里的图片都能正常显示"
+        },
+        {
+          "id": "find-self-match",
+          "category": "fix",
+          "title": "页内查找不再匹配到查找框自己"
+        },
+        {
+          "id": "sidebar-fixes",
+          "category": "fix",
+          "title": "连点通知不再跳回前一条，PR 徽标刷新失败后会自动补查，技能列表会及时刷新"
+        },
+        {
+          "id": "missing-text",
+          "category": "fix",
+          "title": "补齐漏翻的界面文字，提示不再显示原始代码"
+        }
+      ]
+    },
+    "en": {
+      "intro": "This update adds task tags, per-skill toggles, wallpapers, settings search, and Usage History, makes steering no longer interrupt ongoing work, and fixes issues with Codex image generation, usage tracking, and model selection. Requires server 1.3.0.",
+      "topics": [
+        {
+          "id": "task-tags",
+          "category": "feature",
+          "title": "Tag tasks, see tag dots in the sidebar, filter by tag, and let the assistant tag the current task; tags are stored on this computer only"
+        },
+        {
+          "id": "skill-toggle",
+          "category": "feature",
+          "title": "Turn individual skills on or off in the Skills center, applying to both Claude Code and Codex"
+        },
+        {
+          "id": "wallpaper",
+          "category": "feature",
+          "title": "Appearance settings add wallpapers: built-in scenes or your own image or video, with adjustable visibility and blur"
+        },
+        {
+          "id": "settings-search",
+          "category": "feature",
+          "title": "Search settings from the sidebar and jump straight to the matching option"
+        },
+        {
+          "id": "db-cleanup",
+          "category": "feature",
+          "title": "Storage settings can clear local history of archived and deleted tasks to free disk space; those tasks can still continue on the server"
+        },
+        {
+          "id": "auto-launch",
+          "category": "feature",
+          "title": "Launch Kwork automatically when you sign in to Windows"
+        },
+        {
+          "id": "browser-assistant",
+          "category": "feature",
+          "title": "The assistant can switch between the built-in and external browser on request, and can start the external browser with a proxy limited to specified domains"
+        },
+        {
+          "id": "usage-history",
+          "category": "improvement",
+          "title": "The usage page becomes Usage History, adding all-time and custom date ranges, usage by agent and model, and the top token-consuming tasks you can open directly"
+        },
+        {
+          "id": "steer-in-turn",
+          "category": "improvement",
+          "title": "Steering messages join the current turn and are handled between tool steps without interrupting the work in progress"
+        },
+        {
+          "id": "edit-queued",
+          "category": "improvement",
+          "title": "Queued messages are now edited in the main input box, including references and attachments"
+        },
+        {
+          "id": "import-local",
+          "category": "improvement",
+          "title": "Importing a local task no longer asks for a workspace; the project folder is uploaded as a workspace with the same name"
+        },
+        {
+          "id": "automation-harness",
+          "category": "improvement",
+          "title": "Automations bound to a task can now switch engines, taking effect on the next run; script automations created by the assistant can bind to the current task and pause when it is archived (script automations are not available for SSH projects)"
+        },
+        {
+          "id": "chat-status-filter",
+          "category": "improvement",
+          "title": "The chat group header adds a status filter shortcut, so you can jump to archived chats without opening the sidebar organizer"
+        },
+        {
+          "id": "codex-subscription",
+          "category": "improvement",
+          "title": "Codex platform subscription is more complete: quota cards show subscription and personal quota, and auto titles work in subscription mode"
+        },
+        {
+          "id": "quota-cards",
+          "category": "improvement",
+          "title": "Quota cards share one style, show remaining percentages, update as you chat, and refresh promptly after a reset"
+        },
+        {
+          "id": "model-catalog",
+          "category": "improvement",
+          "title": "The model catalog in Settings shows Claude and Codex separately, labels sources as Kwork, Anthropic, or ChatGPT, and shows reasoning effort"
+        },
+        {
+          "id": "approval-review",
+          "category": "improvement",
+          "title": "Auto approval follows what you actually authorized, MCP tools no longer re-prompt under Full Access, and planning stays read-only"
+        },
+        {
+          "id": "deep-file-search",
+          "category": "improvement",
+          "title": "File search and @ mentions find deeply nested files in large projects without stalling when results are stale"
+        },
+        {
+          "id": "message-scroll",
+          "category": "improvement",
+          "title": "Switching tasks no longer flashes or jumps, returns to where you were reading faster, and history and long conversations scroll more steadily"
+        },
+        {
+          "id": "large-diff",
+          "category": "improvement",
+          "title": "Expanding large file diffs no longer freezes the UI, and when background tasks wake up repeatedly, interim updates fold into the work summary with only the final summary left outside"
+        },
+        {
+          "id": "task-cards",
+          "category": "improvement",
+          "title": "Clicking subagent and background command cards opens the matching side panel page, and subagents are no longer duplicated in the background tasks page"
+        },
+        {
+          "id": "sidebar-speed",
+          "category": "improvement",
+          "title": "With many tasks, switching, renaming, and searching are smoother and search results no longer flicker"
+        },
+        {
+          "id": "panel-isolation",
+          "category": "improvement",
+          "title": "A crash in a detached side window closes only that window, a failing panel can reload on its own, and side panel tabs of a new task are kept when detaching or docking"
+        },
+        {
+          "id": "automation-polish",
+          "category": "improvement",
+          "title": "Quiet automations also keep the full conversation, the assistant gets the trigger time, and opening a failed task clears its red dot while the notice stays until you dismiss it"
+        },
+        {
+          "id": "ui-consistency",
+          "category": "improvement",
+          "title": "Buttons, toggles, sliders, dialogs, and file icons share one style, Settings is laid out consistently, find matches stand out more, and Tab and keyboard navigation work better"
+        },
+        {
+          "id": "task-suggestions",
+          "category": "improvement",
+          "title": "Quick Start on the new task page becomes a row of task suggestions you can preview on hover, refresh, or hide"
+        },
+        {
+          "id": "login-art",
+          "category": "improvement",
+          "title": "The sign-in page character art has been redrawn and the slogan uses the handwritten style again"
+        },
+        {
+          "id": "error-guidance",
+          "category": "improvement",
+          "title": "Unrecognized reply failures no longer show the raw English message; the original error moves into View Details with sensitive data hidden"
+        },
+        {
+          "id": "issue-logs",
+          "category": "improvement",
+          "title": "When reporting with /issue, you can choose to attach client logs with sensitive data hidden"
+        },
+        {
+          "id": "mcp-form",
+          "category": "improvement",
+          "title": "The custom MCP form highlights invalid fields and cannot be closed mid-save"
+        },
+        {
+          "id": "installer",
+          "category": "improvement",
+          "title": "Installing for the current user into a folder without write access now asks for authorization first instead of failing midway, and authorizing with another admin account no longer installs under that account; the updater prompts to install missing runtimes"
+        },
+        {
+          "id": "codex-fixes",
+          "category": "fix",
+          "title": "Codex image generation no longer drops the connection and images display correctly, and Codex uses the context window from the server model catalog instead of compacting too early"
+        },
+        {
+          "id": "usage-accuracy",
+          "category": "fix",
+          "title": "Usage from Codex subagents and still-running background subagents is fully counted, the first turn after a session restart is no longer recorded as zero, and newer models show subscription value"
+        },
+        {
+          "id": "claude-titles",
+          "category": "fix",
+          "title": "Auto titles work again in Claude subscription mode"
+        },
+        {
+          "id": "model-selection",
+          "category": "fix",
+          "title": "Sending waits until the task model loads, and opening a task no longer swaps in the local default model"
+        },
+        {
+          "id": "explore-model",
+          "category": "fix",
+          "title": "When Claude Code uses a non-Claude model, the built-in Explore subagent follows the session model instead of being silently switched"
+        },
+        {
+          "id": "no-false-loop",
+          "category": "fix",
+          "title": "Repeating similar commands during normal troubleshooting is no longer stopped as a loop"
+        },
+        {
+          "id": "follow-up-permission",
+          "category": "fix",
+          "title": "Scheduled follow-ups keep the original task permissions instead of escalating to Full Access"
+        },
+        {
+          "id": "status-accuracy",
+          "category": "fix",
+          "title": "Background subagent and foreground command status display correctly, error banners no longer reappear, and running tasks are no longer reported as interrupted"
+        },
+        {
+          "id": "first-message",
+          "category": "fix",
+          "title": "Your first message is kept even if you switch away right after creating a task, and messages sent mid-run appear in the queue at once"
+        },
+        {
+          "id": "image-display",
+          "category": "fix",
+          "title": "Images outside the workspace and images in SSH projects referenced in a task now display correctly"
+        },
+        {
+          "id": "find-self-match",
+          "category": "fix",
+          "title": "Find no longer matches text in its own search box"
+        },
+        {
+          "id": "sidebar-fixes",
+          "category": "fix",
+          "title": "Clicking notifications in a row no longer jumps back, PR badges retry after a failed refresh, and the skills list refreshes on time"
+        },
+        {
+          "id": "missing-text",
+          "category": "fix",
+          "title": "Missing interface translations are filled in, so tooltips no longer show raw keys"
+        }
+      ]
+    }
+  }
+}

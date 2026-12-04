@@ -1,0 +1,340 @@
+{
+  "page": {
+    "title": "目标",
+    "new": "新建目标",
+    "count_one": "{{count}} 个目标",
+    "count_other": "{{count}} 个目标",
+    "empty": "还没有目标",
+    "emptyDescription": "目标是这一段要达到的结果，下面挂着为它拆出的任务和进展。"
+  },
+  "group": {
+    "paused": "已暂停"
+  },
+  "status": {
+    "running": "进行中",
+    "achieved": "已达成",
+    "cancelled": "已取消"
+  },
+  "field": {
+    "title": "标题",
+    "description": "描述",
+    "owner": "负责人",
+    "ownerNone": "选择数字员工或小队",
+    "employees": "数字员工",
+    "squads": "小队",
+    "dueDate": "截止日期",
+    "goal": "所属目标",
+    "status": "状态",
+    "proposer": "提出人",
+    "ladder": "换路阶梯",
+    "tokenBudget": "额度上限（tokens）"
+  },
+  "create": {
+    "title": "新建目标",
+    "budgetHint": "留空就是不限；设了上限，用完就暂停。"
+  },
+  "action": {
+    "cancel": "取消",
+    "create": "创建",
+    "reopen": "重开",
+    "reopenNote": "还差什么（可选）",
+    "pause": "暂停",
+    "cancelGoal": "取消目标",
+    "cancelTitle": "取消「{{name}}」？",
+    "cancelHint": "负责人不再推进它，已有任务保持原样。",
+    "edit": "编辑"
+  },
+  "picker": {
+    "none": "无目标"
+  },
+  "detail": {
+    "notFound": "目标不存在或已删除。",
+    "properties": "属性",
+    "usage": "用量",
+    "usageSummary": "{{runs}} 次运行 · {{cost}}",
+    "usageTokens": "{{tokens}} tokens",
+    "noUsage": "还没有花费",
+    "issues": "任务",
+    "noIssues": "还没有任务。",
+    "progress": "进度",
+    "budgetUsage": "额度与用量",
+    "budget": "额度上限",
+    "used": "已用",
+    "burn": "近 24 小时",
+    "conditionCount_other": "{{count}} 条",
+    "issueProgress": "{{done}} / {{total}} 完成",
+    "dueIn_other": "还剩 {{count}} 天",
+    "dueToday": "今天到期",
+    "overdue_other": "已过期 {{count}} 天",
+    "none": "无"
+  },
+  "tree": {
+    "unassigned": "未分配",
+    "running": "运行中"
+  },
+  "timeline": {
+    "title": "进展",
+    "comment": "留言",
+    "commentPlaceholder": "给数字员工调方向、补充信息…",
+    "send": "留言",
+    "system": "系统",
+    "commented": "留言"
+  },
+  "event": {
+    "achieved": "目标已达成",
+    "reopened": "已重开",
+    "cancelled": "已取消",
+    "paused": "目标已暂停",
+    "resumed": "目标已继续",
+    "checks_passed": "复核通过：所有检查都过了",
+    "checks_failed": "复核没过",
+    "merge_requested": "数字员工提交了合并请求",
+    "merge_approved": "合并已批准",
+    "merge_rejected": "合并被驳回",
+    "merged": "已合并",
+    "merge_failed": "合并失败",
+    "question": "数字员工提了一个问题",
+    "verifier_proposed": "负责人提交了判据",
+    "verifier_confirmed": "确认了判据",
+    "verified": "判据全部通过",
+    "escalated": "交给你拍板",
+    "ladder": "换路",
+    "decision_answered": "回答了决策",
+    "merge_gate_failed": "合并门没过",
+    "goal_changed": "目标已修改",
+    "submitted": "负责人认为已完成，交了审计",
+    "evaluation_failed": "评估没通过",
+    "merge_review_failed": "合并审查没过",
+    "plan_submitted": "负责人交了计划"
+  },
+  "project": {
+    "title": "目标"
+  },
+  "error": {
+    "generic": "操作没成功，稍后再试",
+    "team_goal_not_found": "目标不存在，可能已被删除",
+    "team_goal_forbidden": "只有提出人、空间所有者和管理员能这样做",
+    "team_invoke_forbidden": "你没有这个负责人的使用权限，不能把活派给它",
+    "team_goal_owner_invalid": "负责人必须是本团队空间里未归档的数字员工或小队",
+    "team_goal_done_when_required": "达成条件必填：写清做到什么程度算达成。",
+    "team_goal_budget_invalid": "额度上限要留空（不限），或填一个大于等于 1 的整数",
+    "team_goal_budget_exceeded": "额度已用完，调高额度后才能继续",
+    "team_goal_status_invalid": "目标当前的状态不能做这个操作",
+    "team_goal_already_paused": "目标已经暂停了",
+    "team_goal_not_paused": "目标没有暂停，不需要继续",
+    "team_goal_overdue": "已过截止日，先改截止日再继续",
+    "team_goal_ledger_not_found": "这条记录已不在目标上",
+    "team_goal_ledger_invalid": "目标的记录内容不对，检查后再提交",
+    "team_goal_not_evaluation": "这次评估已不再等待结论",
+    "team_goal_not_in_iteration": "只能在目标本轮的运行里提交",
+    "team_goal_next_not_owner": "只有负责人本人的本轮运行能安排下一步",
+    "team_goal_next_invalid": "下一步安排不对，检查动作和时间",
+    "team_goal_engine_unavailable": "目标引擎暂时不可用，稍后再试",
+    "team_goal_invalid": "目标内容有误，检查标题和截止日后再试"
+  },
+  "pause": {
+    "reason": {
+      "budget": "额度用完，目标已暂停",
+      "deadline": "过了截止日期，目标已暂停",
+      "question": "数字员工有问题要问你，目标已暂停",
+      "escalated": "数字员工换了几种办法都没进展，需要你拍板",
+      "stop_condition": "碰到停止条件，目标已停下",
+      "evaluation_capped": "连续 3 次评估都没通过，目标已暂停",
+      "done_when_missing": "还没有达成条件，目标已暂停",
+      "installed": "从模板装好，等你看过再开工",
+      "manual": "目标已手动暂停，点「继续」接着推进",
+      "owner_unavailable": "负责人已归档或没法再派活，目标已暂停；换个负责人后点「继续」",
+      "runs_failed": "负责人的运行连续没跑起来，目标已暂停；修好环境后点「继续」"
+    },
+    "budgetDetail": "已用 {{used}} / 上限 {{limit}} tokens。在右栏调高额度上限或清空成不限，目标就自动接着跑。",
+    "deadlineDetail": "截止日期 {{date}} 已过。在右栏改一个新的截止日期，再点「继续」。",
+    "resume": "继续",
+    "resumeNote": "想对数字员工说的话（可选）",
+    "reply": "回复并继续",
+    "replyPlaceholder": "写下你的回复",
+    "summary": "现状",
+    "tried": "试过",
+    "options": "可选做法",
+    "recommendation": "建议",
+    "partial": "现在能交付的部分",
+    "condition": "停止条件",
+    "cappedDetail": "最近一次评估：{{summary}}",
+    "installedDetail": "看过目标约定和额度后点「继续」开工。",
+    "doneWhenMissingDetail": "在「目标约定」里补上达成条件，再点「继续」。",
+    "background": "现状、试过的办法、现在能交付的部分",
+    "runsFailedDetail": "连续 {{count}} 轮没跑起来（{{reason}}）。最后一次的报错："
+  },
+  "merge": {
+    "title": "合并请求",
+    "openGitlab": "在 GitLab 打开",
+    "rejectedReason": "审查没过：{{reason}}",
+    "state": {
+      "verifying": "评估审查中",
+      "merging": "合并中",
+      "merged": "已合并",
+      "rejected": "审查没过",
+      "failed": "合并失败",
+      "open": "已提交，未合并"
+    }
+  },
+  "wait": {
+    "paused": "已暂停",
+    "starting": "马上开下一轮",
+    "retry": "上一轮没跑起来，{{time}} 再试",
+    "iterating": "第 {{n}} 轮进行中",
+    "quota": "额度用完，{{time}} 恢复后继续",
+    "work": "第 {{n}} 轮：等 {{runs}} 个运行跑完",
+    "evaluating": "第 {{n}} 轮：独立评估正在核对",
+    "throttled": "一小时内已自动跑满 {{limit}} 轮，{{time}} 再开"
+  },
+  "ledger": {
+    "milestones": "里程碑",
+    "attempts": "尝试",
+    "facts": "已知事实",
+    "detail": "详情"
+  },
+  "milestone": {
+    "todo": "待做",
+    "doing": "进行中",
+    "done": "完成",
+    "dropped": "放弃"
+  },
+  "attempt": {
+    "worked": "成功",
+    "failed": "失败",
+    "partial": "部分",
+    "regressed": "回退"
+  },
+  "iteration": {
+    "seq": "第 {{n}} 轮",
+    "abandoned": "没跑成（环境问题）",
+    "role": {
+      "work": "推进",
+      "restart": "清空重来",
+      "escalate": "交人拍板"
+    },
+    "submitted": "已交审计"
+  },
+  "usage": {
+    "budget": "已用 {{used}} / 上限 {{limit}} · {{pct}}%"
+  },
+  "changedField": {
+    "title": "标题",
+    "description": "描述",
+    "due_date": "截止日期",
+    "token_budget": "额度上限",
+    "checks": "判据",
+    "scope": "改动范围",
+    "constraints": "约束",
+    "done_when": "达成条件",
+    "stop_if": "停止条件"
+  },
+  "changedFieldSep": "、",
+  "protection": {
+    "title": "合并保护",
+    "loading": "正在查合并保护…",
+    "failed": "合并保护没查到",
+    "protected": "已生效",
+    "notEffective": "没生效：{{reason}}",
+    "unprotected": "目标分支没开保护",
+    "unknown": "暂时判断不了",
+    "no_connection": "项目没连上 GitLab",
+    "not_git": "不是 Git 项目"
+  },
+  "budget": {
+    "edit": "修改额度上限",
+    "save": "保存",
+    "unlimited": "不限"
+  },
+  "section": {
+    "title": "目标约定",
+    "objective": "最终目标",
+    "objectivePlaceholder": "要达成什么",
+    "descriptionPlaceholder": "背景和细节（可选）",
+    "scope": "改动范围",
+    "scopeHint": "能改哪些文件、模块、项目，范围外的不许动。",
+    "scopePlaceholder": "如：只改 web/**，prototype/ 只读",
+    "constraints": "约束",
+    "constraintsHint": "不许做的事，一行一条。",
+    "constraintsPlaceholder": "如：不许写脚本批量转换页面，每个页面手工迁",
+    "done_when": "达成条件",
+    "done_whenHint": "每条都要能验证：看代码、跑命令、看报告。说不清怎么验证的，评估一律判没达成；独立的 AI 评估逐条核对，全部满足才算达成。",
+    "done_whenVisible": "每条写清怎么验证。",
+    "done_whenPlaceholder": "一行一条，每条写清怎么验证，如：\n压测全部对外接口，p95 响应时间低于 3 秒\n所有对外接口都先读缓存，没命中才查库（看代码）",
+    "stop_if": "停止条件",
+    "stop_ifHint": "碰到就停下来找你，不再往下做，一行一条。",
+    "stop_ifPlaceholder": "如：要改数据库结构才能完成",
+    "none": "没写",
+    "editTitle": "修改目标",
+    "save": "保存",
+    "doneTitle": "怎样算达成",
+    "vagueExample": "✗ 判不了：接口性能明显变好",
+    "doneHelp": "怎么写达成条件",
+    "boundsTitle": "边界（可选）",
+    "boundsSummary": "改动范围、约束、停止条件"
+  },
+  "evaluation": {
+    "title": "最近一次评估",
+    "when": "第 {{n}} 轮评估 · {{time}}",
+    "none": "还没评估过。负责人认为做完了会先自查，再交给独立的评估逐条核对。",
+    "verdict": {
+      "met": "达成",
+      "not_met": "没达成",
+      "stop": "碰到停止条件"
+    },
+    "items": "逐条结论",
+    "progress": "满足 {{met}} / {{total}} 条",
+    "evidence": "证据",
+    "notEvaluated": "未评估"
+  },
+  "work": {
+    "title": "工作记录"
+  },
+  "round": {
+    "running": "进行中",
+    "evaluating": "评估中",
+    "evaluation": "评估",
+    "failed": "运行失败",
+    "started_one": "派了 {{count}} 个任务",
+    "started_other": "派了 {{count}} 个任务",
+    "evaluated": "评估：{{verdict}}",
+    "auditDone": "交了完成审计",
+    "tokens": "{{tokens}} token",
+    "waited": "转为等待"
+  },
+  "blockers": {
+    "label": "卡在哪",
+    "waiting": "{{list}} 在等它",
+    "noAsk": "没写要做什么"
+  },
+  "hold": {
+    "waiting": "在等任务有结果，有变化会自动继续",
+    "blocked": "有 {{count}} 件事要人处理，处理完会自动继续",
+    "stalled": "上一轮没有进展，有新动静或你回复后会继续",
+    "waitingOn": "在等：",
+    "until": "{{time}} 会自动再看一次",
+    "asks": "要谁做什么："
+  },
+  "platform": {
+    "pause": {
+      "budget": "额度用完了（已用 {{used}} / {{budget}} token），已暂停。",
+      "deadline": "已过截止日 {{due_date}}，已暂停。",
+      "stopCondition": "碰到停止条件，已停下：{{condition}}",
+      "evaluationCapped": "评估连续 {{times}} 次判定没达成，已暂停。最近一次：{{summary}}",
+      "installed": "从模板装进来的：看一遍各部分和额度，再点继续开始。",
+      "doneWhenMissing": "还没写完成条件，已暂停。填好「完成条件」再继续。",
+      "question": "负责人停下来问：{{question}}",
+      "escalated": "负责人能试的都试了，需要你拍板：{{summary}}",
+      "manual": "有人手动暂停了，点继续接着做。",
+      "runsFailed": "负责人的运行连续 {{times}} 次没能启动（{{failure_reason}}），已暂停。处理好环境再继续。",
+      "other": "已暂停（{{reason}}）。"
+    },
+    "ladder": "连续 {{threshold}} 轮没有进展：升到第 {{level}} 级（{{action}}）{{why}}。",
+    "ladderWhy": "；{{why}}",
+    "ladderAction": {
+      "1": "开新会话重来",
+      "2": "缩小范围，交给人"
+    },
+    "mergeReviewFailed": "{{source_branch}} → {{target_branch}}：审查没过，没有合并。"
+  }
+}

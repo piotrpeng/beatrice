@@ -1,0 +1,109 @@
+# Kwork 行为验收流水线。用例与档位见 acceptance/用例清单.md。
+# 普通 push 只跑清单门禁。新增端到端用例的入库规则见 acceptance/用例清单.md。
+# 定时任务：每晚 01:00 重建 lab 跑快档（ACC_SCHEDULE=nightly），每周日 22:00 重建 lab 跑全量；发版前跑一次全量。
+# 防雪崩：单条用例有时限（快档 3 分钟、每周档 10 分钟，个别长等待用例单独给），超时判失败接着跑下一条；
+# 环境不可用时整轮立即停；job 有总时限。用例前后各清一次 acc- 遗留，跑完还清出东西就判红。
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "main" && $TEAM_BATCH_SHA =~ /^[0-9a-f]{40}$/'
+      auto_cancel:
+        on_new_commit: none
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH != "main"
+      when: never
+    - if: $CI_PIPELINE_SOURCE =~ /^(push|schedule|web|api)$/
+
+stages: [guard, test]
+
+default:
+  tags: [kwork-lab]
+
+cases:
+  stage: guard
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "main" && $TEAM_BATCH_SHA =~ /^[0-9a-f]{40}$/'
+      when: never
+    - if: $CI_PIPELINE_SOURCE != "schedule"
+  script:
+    - python3 acceptance/check_cases.py
+
+# 重建和用例在同一个 job 里、整段持有 lab 锁，部署哪个提交就用哪个提交的用例测；这个提交在本档测绿过就直接通过，
+# 测红时日志列出上次测绿之后进来的提交。等锁最多 3 小时，等不到以 75 退出，记成「没跑」而不是失败。
+.lab:
+  resource_group: acceptance
+  allow_failure: {exit_codes: [75]}
+  variables: {ACC_SWEEP: "1", ACC_LOCK_WAIT: "10800"}
+  artifacts:
+    when: always
+    reports: {junit: acceptance/lab/report.xml}
+
+# 快档整套约 45 分钟，跑完要赶在 02:30 验收轮之前；单条超过 1 分钟的用例看 --durations 的报告挪进周档。
+lab-fast:
+  extends: .lab
+  stage: test
+  timeout: 3h30m
+  variables: {ACC_SUITE: fast, ACC_CASE_TIMEOUT: "180", ACC_RUN_TIMEOUT: 60m}
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main"
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $ACC_SCHEDULE == "nightly"
+    - if: $CI_PIPELINE_SOURCE == "web" && $ACC_DESKTOP_LINUX == null
+  script:
+    - sh acceptance/ci/lab_deploy.sh -m "not weekly" --durations=30 --junitxml="$CI_PROJECT_DIR/acceptance/lab/report.xml"
+
+# P-04 按期望要等满 30 分钟审批超时（两个引擎各一次），每周档用例总时限因此放到 2 小时。
+lab-weekly:
+  extends: .lab
+  stage: test
+  timeout: 5h30m
+  variables: {ACC_SUITE: weekly, ACC_CASE_TIMEOUT: "600", ACC_RUN_TIMEOUT: 2h}
+  rules:
+    - if: $CI_COMMIT_BRANCH != "main"
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $ACC_SCHEDULE != "nightly"
+  script:
+    - sh acceptance/ci/lab_deploy.sh --durations=30 --junitxml="$CI_PROJECT_DIR/acceptance/lab/report.xml"
+
+# 先按需验证 Linux Electron 冒烟。夜间验收仍走原来的入口。
+desktop-linux-smoke:
+  stage: test
+  timeout: 45m
+  allow_failure: {exit_codes: [75]}
+  variables:
+    GIT_LFS_SKIP_SMUDGE: "1"
+    ACC_LOCK_WAIT: "60"
+    npm_config_registry: "https://registry.npmjs.org"
+    ELECTRON_MIRROR: "https://npmmirror.com/mirrors/electron/"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE =~ /^(web|api)$/ && $ACC_DESKTOP_LINUX =~ /^(startup|smoke)$/'
+  script:
+    - export ACC_LINUX_REPORT_DIR="$CI_PROJECT_DIR/desktop-linux-results"
+    - bash acceptance/ci/linux_desktop_smoke.sh --prepare
+    - |
+      if [ "$ACC_DESKTOP_LINUX" = startup ]; then
+        bash acceptance/ci/linux_desktop_smoke.sh --startup
+      else
+        bash acceptance/ci/linux_desktop_smoke.sh
+      fi
+  artifacts:
+    when: always
+    paths: [desktop-linux-results/]
+    reports: {junit: desktop-linux-results/*/report.xml}
+
+# Team 时段已选定批次提交；只接受 main 分支的 API 流水线。
+team-test-batch:
+  stage: test
+  resource_group: acceptance
+  timeout: 5h
+  variables:
+    GIT_DEPTH: "0"
+    GIT_LFS_SKIP_SMUDGE: "1"
+    ACC_LOCK_WAIT: "10800"
+    npm_config_registry: "https://registry.npmjs.org"
+    ELECTRON_MIRROR: "https://npmmirror.com/mirrors/electron/"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "api" && $CI_COMMIT_BRANCH == "main" && $TEAM_BATCH_SHA =~ /^[0-9a-f]{40}$/'
+  script:
+    - bash acceptance/ci/team_test_batch.sh
+  artifacts:
+    paths: [team-batch/]
+    expire_in: 1 week

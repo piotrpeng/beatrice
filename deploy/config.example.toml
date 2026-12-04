@@ -1,0 +1,57 @@
+# Copy one role section to deploy/config.toml, or use environment variables.
+
+# Control Plane example
+[server]
+role = "control-plane"
+host = "127.0.0.1"
+port = 8788
+data_dir = "./data/control"
+admin_token = "admin-dev-token-change-me"
+public_base_url = "https://control.example.com"
+
+mysql_host = "127.0.0.1"
+mysql_port = 3306
+mysql_user = "awb"
+mysql_password = "awbpass"
+control_mysql_database = "kwork_control"
+
+# 对象存储（MinIO / S3 兼容）：控制面必填。桶要事先建好，或让账号有建桶权限。
+object_store_endpoint = "minio.example.com:9000"
+object_store_access_key = "replace-with-access-key"
+object_store_secret_key = "replace-with-secret-key"
+object_store_bucket = "kwork"
+object_store_secure = true
+
+control_signing_key_path = "./data/control/signing/node-token.key"
+control_session_ttl_sec = 2592000
+node_access_token_ttl_sec = 900
+node_admin_token_ttl_sec = 300
+
+# Execution Node example: copy this block instead of the Control Plane block.
+# [server]
+# role = "execution-node"
+# host = "127.0.0.1"
+# port = 8788
+# data_dir = "./data/node-a"
+# node_id = "node_a"
+# node_name = "节点 A"
+# node_public_url = "https://node-a.example.com"
+# control_plane_url = "https://control.example.com"
+# node_credential = "replace-with-node-credential"
+# control_signing_public_key_path = "./keys/node-token.pub"
+# node_heartbeat_interval_sec = 15
+#
+# mysql_host = "127.0.0.1"
+# mysql_port = 3306
+# mysql_user = "awb"
+# mysql_password = "awbpass"
+# mysql_database = "kwork_node_a"
+#
+# cc_mgr_bundle = "./client/packages/maker-cc-manager/dist/cc-mgr.mjs"
+# cc_mgr_enabled = true
+# isolation_user_prefix = "awb_"
+# isolation_uid_min = 30003
+# isolation_uid_max = 39999
+# isolation_spawn_backend = "auto"
+# isolation_sandbox_backend = "bwrap"
+# credential_default_mode = "inherit"

@@ -1,0 +1,19 @@
+diff --git a/dist/es/shared/node-entry.js b/dist/es/shared/node-entry.js
+index a5631138f1aeae71592f43c79df7a63302a82591..784ecd6892c657791630c1f1cf4a10f4bb8e4575 100644
+--- a/dist/es/shared/node-entry.js
++++ b/dist/es/shared/node-entry.js
+@@ -16972,6 +16972,14 @@ function resetSourcemapCache(map, sourcemapChain) {
+     }
+ }
+ function decodedSourcemap(map) {
++    // Watch mode can pass a sourcemap wrapper from the previous graph generation
++    // back through the cache. Re-wrapping it reads the lazy mappings accessor,
++    // copies the decoded array, and leaves the old array retained by the cached
++    // module. Reuse the wrapper so resetSourcemapCache can release its decoded
++    // cache without creating a second large array.
++    if (map && typeof map === 'object' && sourceMapCache.has(map)) {
++        return map;
++    }
+     if (!map)
+         return null;
+     if (typeof map === 'string') {

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "contentByLocale": {
+    "zh-CN": {
+      "intro": "本次更新修复 Windows 客户端升级后旧资料显示不全的问题。请用原账号登录，等待本机迁移完成。",
+      "topics": [
+        {
+          "id": "tray-quota-details",
+          "category": "improvement",
+          "title": "托盘可以按来源展开额度详情，并显示重置时间和额度状态"
+        },
+        {
+          "id": "team-image-preview",
+          "category": "improvement",
+          "title": "团队对话中的图片缩略图省略文件名"
+        },
+        {
+          "id": "local-upgrade",
+          "category": "fix",
+          "title": "从 1.7.0 或 2.0.x 升级时恢复本机历史会话、原标题、置顶、附件、设置和自动化历史"
+        }
+      ]
+    },
+    "en": {
+      "intro": "This update fixes missing local data after upgrading the Windows client. Sign in with your original account and wait for the local migration to finish.",
+      "topics": [
+        {
+          "id": "tray-quota-details",
+          "category": "improvement",
+          "title": "Expand tray quota details by source to see reset times and quota status"
+        },
+        {
+          "id": "team-image-preview",
+          "category": "improvement",
+          "title": "Image thumbnails in team conversations omit filenames"
+        },
+        {
+          "id": "local-upgrade",
+          "category": "fix",
+          "title": "Restore local conversations, original titles, pins, attachments, settings, and automation history after upgrading from 1.7.0 or 2.0.x"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,528 @@
+{
+ "viewport": {
+  "width": 1920,
+  "height": 1032
+ },
+ "quality": 0.8,
+ "keep": "{{SOLO_PROJECT}}",
+ "vars": {
+  "SOLO_PROJECT": "官网改版",
+  "SOLO_SESSION": "c74c6087-a550-4710-95dd-d1bbececcf88",
+  "SOLO_SESSION_RICH": "9b505ac3-cb8e-4171-a868-626156136dc6",
+  "COMPOSER_TEXT": "我们要给公司官网做首页改版。请在当前项目里新建 index.html（一个简洁的首页：标题、三个卖点、联系方式）和 README.md，写完用三句话告诉我做了什么。",
+  "SPACE": "tsp_6401017dcd4545c9b24dd580d3b81e39",
+  "ISSUE": "tiss_03c2fdbadba045a1ac053ee9012da00c",
+  "ISSUE_WITH_RUN": "tiss_ffa97c9a356f455d8adfa05486ae3af7",
+  "RUN_LABEL": "后端工程师 · 分配",
+  "CHAT_TITLE": "积分明细接口用 cursor 分页",
+  "GOAL": "tgoal_f0621c387e474aeda3d930d8290ad33d",
+  "PROJECT": "tpj_508539db5df7439188fb457b6e611984",
+  "AUTOPILOT": "tap_fd631d8aa4694b2db22c03128250439d",
+  "EMPLOYEE": "user_9ec875e6d95c4f33b48c13ba7d656e56",
+  "SQUAD": "tsq_811401865a64489c8a1bd2f8f6c8dd58",
+  "SKILL": "tskill_2ec4b13321654c479989a590f56a8e4f"
+ },
+ "shots": {
+  "guide/space-switch": {
+   "hash": "#/cc-agent/new",
+   "clean": true,
+   "click": [
+    {
+     "text": "个人",
+     "exact": true
+    }
+   ],
+   "crop": [
+    0,
+    0,
+    640,
+    300
+   ]
+  },
+  "solo/automation-new": {
+   "hash": "#/cc-agent/scheduled",
+   "clean": true,
+   "click": [
+    {
+     "text": "新建自动化",
+     "exact": true
+    }
+   ],
+   "settle": 1500,
+   "crop": [
+    540,
+    160,
+    1380,
+    880
+   ]
+  },
+  "solo/collab-new": {
+   "hash": "#/cc-agent/{{SOLO_SESSION}}",
+   "click": [
+    "button[aria-label=\"操作菜单\"]",
+    {
+     "text": "协同模式",
+     "exact": true
+    },
+    {
+     "role": "button",
+     "name": "reviewer",
+     "exact": true
+    }
+   ],
+   "press": [
+    {
+     "css": "[role=\"dialog\"] button[aria-label^=\"选择模型\"]"
+    },
+    {
+     "role": "option",
+     "name": "gpt-6-sol 高",
+     "exact": true
+    }
+   ],
+   "type": {
+    "sel": {
+     "role": "textbox",
+     "name": "给这个 Worker 的可选第一条任务"
+    },
+    "text": "审查当前项目里的 index.html：结构、可访问性和移动端适配各提一条改进建议，不要改文件。"
+   },
+   "crop": [
+    702,
+    236,
+    1218,
+    797
+   ]
+  },
+  "solo/perm-menu": {
+   "hash": "#/cc-agent/{{SOLO_SESSION_RICH}}",
+   "clean": true,
+   "click": [
+    "button[aria-label^=\"选择权限模式\"]"
+   ],
+   "crop": [
+    600,
+    720,
+    1300,
+    1032
+   ]
+  },
+  "solo/plus-menu": {
+   "hash": "#/cc-agent/{{SOLO_SESSION}}",
+   "clean": true,
+   "click": [
+    "button[aria-label=\"操作菜单\"]"
+   ],
+   "crop": [
+    560,
+    640,
+    1640,
+    1032
+   ]
+  },
+  "solo/remote-hosts": {
+   "hash": [
+    "#/cc-agent/new",
+    "#/settings"
+   ],
+   "click": [
+    {
+     "text": "远程连接",
+     "exact": true
+    }
+   ],
+   "crop": [
+    650,
+    30,
+    1600,
+    420
+   ]
+  },
+  "solo/rich-answer": {
+   "hash": "#/cc-agent/{{SOLO_SESSION_RICH}}",
+   "clean": true,
+   "settle": 2500,
+   "crop": [
+    360,
+    0,
+    1920,
+    1032
+   ]
+  },
+  "solo/session": {
+   "hash": "#/cc-agent/{{SOLO_SESSION}}",
+   "clean": true,
+   "settle": 2500,
+   "crop": [
+    360,
+    0,
+    1920,
+    1032
+   ]
+  },
+  "solo/session-menu": {
+   "hash": "#/cc-agent/{{SOLO_SESSION}}",
+   "clean": true,
+   "rclick": [
+    "[data-session-id=\"{{SOLO_SESSION}}\"]"
+   ],
+   "crop": [
+    0,
+    0,
+    820,
+    760
+   ]
+  },
+  "solo/skills": {
+   "hash": "#/skillhub/local",
+   "clean": true,
+   "settle": 2000,
+   "crop": [
+    360,
+    0,
+    1920,
+    420
+   ]
+  },
+  "solo/tools-settings": {
+   "hash": [
+    "#/cc-agent/new",
+    "#/settings"
+   ],
+   "click": [
+    {
+     "text": "工具",
+     "exact": true
+    }
+   ],
+   "crop": [
+    650,
+    30,
+    1600,
+    620
+   ]
+  },
+  "solo/usage-history": {
+   "hash": [
+    "#/cc-agent/new",
+    "#/settings"
+   ],
+   "click": [
+    {
+     "text": "用量历史",
+     "exact": true
+    }
+   ],
+   "settle": 2000,
+   "crop": [
+    650,
+    0,
+    1600,
+    1032
+   ]
+  },
+  "team/autopilot": {
+   "hash": "#/team/{{SPACE}}/autopilots/{{AUTOPILOT}}",
+   "settle": 2500,
+   "crop": [
+    360,
+    0,
+    1920,
+    1032
+   ]
+  },
+  "team/autopilots": {
+   "hash": "#/team/{{SPACE}}/autopilots",
+   "settle": 2500,
+   "crop": [
+    360,
+    0,
+    1920,
+    360
+   ]
+  },
+  "team/command-palette": {
+   "hash": "#/team/{{SPACE}}/issues/{{ISSUE}}",
+   "keys": [
+    "Control+k"
+   ],
+   "crop": [
+    620,
+    140,
+    1300,
+    700
+   ]
+  },
+  "team/employee": {
+   "hash": "#/team/{{SPACE}}/employees/{{EMPLOYEE}}",
+   "settle": 2500,
+   "crop": [
+    360,
+    0,
+    1920,
+    1032
+   ]
+  },
+  "team/employees": {
+   "hash": "#/team/{{SPACE}}/employees",
+   "settle": 2500,
+   "crop": [
+    360,
+    0,
+    1920,
+    560
+   ]
+  },
+  "team/goal": {
+   "hash": "#/team/{{SPACE}}/goals/{{GOAL}}",
+   "settle": 2500,
+   "crop": [
+    360,
+    0,
+    1920,
+    1032
+   ]
+  },
+  "team/goal-new": {
+   "hash": "#/team/{{SPACE}}/goals",
+   "click": [
+    {
+     "role": "button",
+     "name": "新建目标"
+    }
+   ],
+   "settle": 1500,
+   "crop": [
+    600,
+    290,
+    1320,
+    740
+   ]
+  },
+  "team/goals": {
+   "hash": "#/team/{{SPACE}}/goals",
+   "settle": 2500,
+   "crop": [
+    360,
+    0,
+    1920,
+    520
+   ]
+  },
+  "team/inbox": {
+   "hash": "#/team/{{SPACE}}/inbox",
+   "click": [
+    {
+     "css": "[data-testid=\"inbox-row\"]",
+     "nth": 1
+    }
+   ],
+   "settle": 2500,
+   "crop": [
+    360,
+    0,
+    1920,
+    1032
+   ]
+  },
+  "team/issue": {
+   "hash": "#/team/{{SPACE}}/issues/{{ISSUE}}",
+   "settle": 2500,
+   "crop": [
+    360,
+    0,
+    1920,
+    1032
+   ]
+  },
+  "team/issue-new": {
+   "hash": "#/team/{{SPACE}}/issues",
+   "click": [
+    {
+     "role": "button",
+     "name": "新建任务"
+    }
+   ],
+   "crop": [
+    480,
+    320,
+    1320,
+    720
+   ]
+  },
+  "team/members": {
+   "hash": "#/team/{{SPACE}}/issues",
+   "click": [
+    "button[aria-label^=\"设置，当前用户\"]",
+    {
+     "text": "成员",
+     "exact": true
+    }
+   ],
+   "settle": 1500,
+   "crop": [
+    640,
+    0,
+    1800,
+    320
+   ]
+  },
+  "team/my-issues": {
+   "hash": "#/team/{{SPACE}}/my-issues",
+   "settle": 2500,
+   "crop": [
+    360,
+    0,
+    1920,
+    600
+   ]
+  },
+  "team/project": {
+   "hash": "#/team/{{SPACE}}/projects/{{PROJECT}}",
+   "settle": 2500,
+   "crop": [
+    360,
+    0,
+    1920,
+    1032
+   ]
+  },
+  "team/project-files": {
+   "hash": "#/team/{{SPACE}}/projects/{{PROJECT}}/files",
+   "settle": 2500,
+   "crop": [
+    360,
+    0,
+    1920,
+    300
+   ]
+  },
+  "team/projects": {
+   "hash": "#/team/{{SPACE}}/projects",
+   "settle": 2500,
+   "crop": [
+    360,
+    0,
+    1920,
+    400
+   ]
+  },
+  "team/resource-add": {
+   "hash": "#/team/{{SPACE}}/projects/{{PROJECT}}",
+   "click": [
+    {
+     "text": "添加资源",
+     "exact": true
+    }
+   ],
+   "settle": 1500,
+   "crop": [
+    680,
+    330,
+    1240,
+    720
+   ]
+  },
+  "team/run-log": {
+   "hash": "#/team/{{SPACE}}/issues/{{ISSUE_WITH_RUN}}",
+   "click": [
+    {
+     "text": "{{RUN_LABEL}}",
+     "exact": false
+    }
+   ],
+   "settle": 2500,
+   "crop": [
+    1520,
+    440,
+    1920,
+    700
+   ]
+  },
+  "team/share-link": {
+   "hash": "#/team/{{SPACE}}/issues",
+   "click": [
+    "button[aria-label^=\"设置，当前用户\"]",
+    {
+     "text": "成员",
+     "exact": true
+    },
+    {
+     "text": "分享链接",
+     "exact": false
+    }
+   ],
+   "settle": 1500,
+   "crop": [
+    640,
+    0,
+    1800,
+    300
+   ]
+  },
+  "team/squad": {
+   "hash": "#/team/{{SPACE}}/squads/{{SQUAD}}",
+   "settle": 2500,
+   "crop": [
+    360,
+    0,
+    1920,
+    760
+   ]
+  },
+  "team/templates": {
+   "hash": "#/team/{{SPACE}}/issues",
+   "click": [
+    "button[aria-label^=\"设置，当前用户\"]",
+    {
+     "text": "团队模板",
+     "exact": true
+    }
+   ],
+   "settle": 2000,
+   "crop": [
+    640,
+    0,
+    1800,
+    400
+   ]
+  },
+  "team/usage": {
+   "hash": "#/team/{{SPACE}}/usage",
+   "settle": 2500,
+   "crop": [
+    360,
+    0,
+    1920,
+    880
+   ]
+  },
+  "team/wakeup": {
+   "hash": "#/team/{{SPACE}}/issues/{{ISSUE}}",
+   "settle": 2500,
+   "crop": [
+    1530,
+    60,
+    1920,
+    600
+   ]
+  },
+  "team/workflows": {
+   "hash": "#/team/{{SPACE}}/issues",
+   "click": [
+    "button[aria-label^=\"设置，当前用户\"]",
+    {
+     "text": "状态与工作流",
+     "exact": true
+    }
+   ],
+   "settle": 1500,
+   "crop": [
+    640,
+    0,
+    1800,
+    1032
+   ]
+  }
+ }
+}

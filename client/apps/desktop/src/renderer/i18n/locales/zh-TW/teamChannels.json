@@ -1,0 +1,69 @@
+{
+  "platform": {
+    "dingtalk": "釘釘",
+    "weaver": "泛微 E10"
+  },
+  "state": {
+    "connected": "已連線",
+    "connecting": "連線中",
+    "error": "連線出錯",
+    "disconnected": "已中斷"
+  },
+  "field": {
+    "app_key": "AppKey（Client ID）",
+    "app_secret": "AppSecret（Client Secret）",
+    "robot_token": "機器人 Token",
+    "callback_secret": "回呼密鑰"
+  },
+  "connectHint": {
+    "dingtalk": "在釘釘開放平台建立企業內部應用、開啟 Stream 模式機器人，把憑證填進來。",
+    "weaver": "在 E10 後台「機器人設定」建立組織級機器人，填入它的 Token 和自訂回呼裡的密鑰。"
+  },
+  "callbackUrl": "在 E10 機器人的「自訂回調」裡填這個位址：",
+  "connectTitle": "連線{{platform}}",
+  "connect": "連線",
+  "cancel": "取消",
+  "disconnect": "中斷",
+  "disconnectTitle": "中斷{{platform}}機器人？",
+  "disconnectDesc": "中斷後機器人不再接收訊息，既有的對話和任務都會保留。",
+  "disconnectFailed": "中斷失敗",
+  "connectFailed": "連線失敗",
+  "fieldRequired": "請填寫完整",
+  "appInUse": "這個憑證已被另一名數字員工使用",
+  "alreadyConnected": "這名數字員工已連了這個平台，請先中斷再連",
+  "credentialsInvalid": "釘釘不認這組 AppKey / AppSecret，請檢查後再連線。",
+  "minLength": "至少 {{count}} 個字元",
+  "notConnected": "未連線",
+  "connectedAt": "{{date}} 連線",
+  "weaverGroups": "群組：{{groups}}",
+  "employeeIntro": "成員可以私訊它、在群組裡 @ 它，或用 /issue 建立任務。每個平台連一個機器人。",
+  "settingsIntro": "要連線新的機器人，請到數字員工詳情的「能力 → 整合」操作。",
+  "connectedEmployees": "已連線的數字員工",
+  "noneConnected": "還沒有數字員工連線{{platform}}",
+  "dingtalk": {
+    "botConnected": "已連線機器人：",
+    "botIdentityUnavailable": "身分暫不可用",
+    "identityLabel": "已關聯的 Staff ID：{{identity}}",
+    "permissionPrefix": "請在釘釘開放平台為此機器人的應用開通",
+    "permissionSuffix": "權限，然後在任一已加入該機器人的釘群中重新 @ 它。",
+    "groupsTitle": "近期釘群",
+    "groupsDescription": "團隊空間成員關聯釘釘帳號並在群組內 @ 該機器人後，群組會顯示在這裡。預設顯示最近 90 天活躍的群組。",
+    "groupsLoading": "正在載入釘群…",
+    "groupsEmpty": "在已加入機器人的群組裡 @ 它，群組就會顯示在這裡。",
+    "groupsNoRecent": "最近 90 天沒有活躍群組。",
+    "groupsInactive": "長期未活躍（{{count}}）",
+    "groupsLoadMore": "載入更多",
+    "groupsError": "無法載入釘群。",
+    "groupsRetry": "重試",
+    "groupUntitled": "未命名釘群",
+    "conversationIdLabel": "釘群會話 ID",
+    "groupLastActive": "最近活躍 {{time}}",
+    "groupMentions": "被 @ {{count}} 次",
+    "groupForget": "忘記",
+    "groupForgetTitle": "忘記這個群組？",
+    "groupForgetDesc": "該群組會從 {{appName}} 的群組列表中移除，對話和訊息紀錄不會刪除。以後再次 @ 機器人時，群組會重新出現。",
+    "groupForgetConfirm": "忘記群組",
+    "groupForgetSuccess": "已從群組列表移除",
+    "groupForgetFailed": "無法移除該群組"
+  }
+}

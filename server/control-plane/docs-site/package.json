@@ -1,0 +1,14 @@
+{
+  "name": "kwork-user-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "node scripts/check-shots.mjs && vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4",
+    "medium-zoom": "1.1.2"
+  }
+}

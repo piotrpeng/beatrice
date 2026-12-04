@@ -1,0 +1,32 @@
+diff --git a/dist/unzip.js b/dist/unzip.js
+index 7f8f3c0..b6f1a11 100644
+--- a/dist/unzip.js
++++ b/dist/unzip.js
+@@ -5,8 +5,26 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+ Object.defineProperty(exports, "__esModule", { value: true });
+ exports.extractElectronZip = void 0;
+ const extract_zip_1 = __importDefault(require("extract-zip"));
++const child_process_1 = require("child_process");
++const fs_1 = __importDefault(require("fs"));
++const path_1 = __importDefault(require("path"));
++function extractWithWindowsShell(zipPath, targetDir) {
++    (0, child_process_1.execFileSync)('powershell.exe', [
++        '-NoProfile',
++        '-Command',
++        `Expand-Archive -LiteralPath '${String(zipPath).replaceAll("'", "''")}' -DestinationPath '${String(targetDir).replaceAll("'", "''")}' -Force`,
++    ], { stdio: 'pipe' });
++    const electronExe = path_1.default.join(targetDir, 'electron.exe');
++    if (!fs_1.default.existsSync(electronExe)) {
++        throw new Error(`Windows Expand-Archive finished but ${electronExe} is missing`);
++    }
++}
+ async function extractElectronZip(zipPath, targetDir) {
+-    await (0, extract_zip_1.default)(zipPath, { dir: targetDir });
++    if (process.platform === 'win32') {
++        extractWithWindowsShell(zipPath, targetDir);
++        return;
++    }
++    await (0, extract_zip_1.default)(zipPath, { dir: targetDir });
+ }
+ exports.extractElectronZip = extractElectronZip;
+ //# sourceMappingURL=unzip.js.map

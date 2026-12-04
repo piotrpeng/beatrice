@@ -1,0 +1,259 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "close": "Close"
+  },
+  "defaultName": "Default",
+  "listSeparator": ", ",
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "team_admin_required": "Only team space owners and admins (or the project lead) can do this.",
+    "team_status_exists": "A status with this name or key already exists.",
+    "team_status_builtin": "Built-in statuses can't be edited or archived.",
+    "team_color_invalid": "Colors look like #rrggbb.",
+    "workflow_name_taken": "A workflow with this name already exists.",
+    "workflow_in_use": "Projects still use this workflow. Switch them to another workflow first.",
+    "workflow_is_default": "The Default workflow can't be deleted."
+  },
+  "categories": {
+    "unstarted": "Unstarted",
+    "started": "Started",
+    "done": "Done",
+    "closed": "Closed"
+  },
+  "categoryHints": {
+    "unstarted": "Work that hasn't started, planned or not.",
+    "started": "Work in progress, in review or blocked.",
+    "done": "Work that is finished.",
+    "closed": "Work that won't continue."
+  },
+  "builtinDescriptions": {
+    "backlog": "Parked. Moving an issue here never starts a digital employee.",
+    "todo": "Queued for work. Moving an issue here starts the assigned digital employee.",
+    "in_progress": "Being worked on.",
+    "in_review": "Delivered, waiting on human review. Finalizes the autopilot run.",
+    "blocked": "Stalled on an external dependency.",
+    "done": "Finished.",
+    "cancelled": "Decided not to do."
+  },
+  "handler": {
+    "none": "Keep assignee",
+    "projectLead": "Project lead",
+    "projectLeadNamed": "{{name}} (project lead)"
+  },
+  "settings": {
+    "title": "Workflows",
+    "new": "New workflow",
+    "newBlank": "Blank workflow",
+    "fromTemplate": "From a template",
+    "noProjects": "Not used yet",
+    "delete": "Delete",
+    "deleteInUse": "Switch its projects to another workflow first.",
+    "deleted": "Workflow deleted",
+    "statuses_one": "{{count}} status",
+    "statuses_other": "{{count}} statuses",
+    "handoffs_one": "{{count}} handoff step",
+    "handoffs_other": "{{count}} handoff steps",
+    "usedBy_one": "Used by {{count}} project: {{names}}",
+    "usedBy_other": "Used by {{count}} projects: {{names}}",
+    "usedByDefault_one": "Used by {{count}} project: {{names}}, and issues without a project",
+    "usedByDefault_other": "Used by {{count}} projects: {{names}}, and issues without a project",
+    "usedByDefaultNone": "Used by issues without a project"
+  },
+  "editor": {
+    "createTitle": "New workflow",
+    "name": "Name",
+    "namePlaceholder": "e.g. Delivery",
+    "description": "Description",
+    "descriptionPlaceholder": "Add a description",
+    "addStep": "Add step",
+    "start": "Start",
+    "remove": "Remove column",
+    "onEnter": "On entering, hand to",
+    "create": "Create",
+    "saved": "Workflow saved",
+    "created": "Workflow created",
+    "usedByNote_one": "Used by {{count}} project: {{names}}",
+    "usedByNote_other": "Used by {{count}} projects: {{names}}",
+    "unusedNote": "No project uses it yet.",
+    "duplicate": "Duplicate as new workflow",
+    "copyName": "{{name}} copy",
+    "reorder": "Reorder {{name}}",
+    "cardHandTo": "Hand to",
+    "cardThen": "then → {{status}}",
+    "unsaved": "Unsaved changes",
+    "notFound": "This workflow no longer exists.",
+    "newBadge": "New",
+    "includeStatus": "Include {{status}}",
+    "stepOffShort": "Off",
+    "stepOff": "Switched off: this workflow leaves the status out. Turn it on in the step list to use it.",
+    "noHandoffStep": "This step doesn't hand off.",
+    "newStatus": "New status…",
+    "newStatusPlaceholder": "Status name",
+    "statusNeedsAdmin": "This template needs statuses the space does not have yet: {{names}}. Only space admins can create statuses. Remove those columns, or ask an admin to add them first.",
+    "add": "Add"
+  },
+  "handoff": {
+    "to": "Hand to",
+    "mode": {
+      "none": "No handoff",
+      "employee": "Hand to a digital employee or squad",
+      "member": "Hand to a member"
+    },
+    "modeHint": {
+      "none": "The assignee stays the same",
+      "employee": "Starts a run right away",
+      "member": "Changes the assignee; nothing runs"
+    },
+    "pickEmployee": "Choose a digital employee or squad",
+    "pickMember": "Choose a member",
+    "instructions": "What this step does",
+    "instructionsPlaceholder": "What should happen in this step?",
+    "next": "Status to set when done",
+    "back": "Status to set when rework is needed",
+    "notSet": "Not set",
+    "nextDefault": "Next column ({{status}})",
+    "previewBrief": "Preview the digital employee's brief",
+    "previewTitle": "Brief for the “{{status}}” step",
+    "add": "Hand to…",
+    "title": "When an issue enters “{{status}}”",
+    "saved": "Handoff saved",
+    "readOnly": "Handoffs belong to the workflow; team space admins change them.",
+    "scopeLine": "Part of the {{workflow}} workflow",
+    "scopeLineShared": "Part of {{workflow}}, also used by {{projects}}",
+    "scopeMore": "{{names}} and others ({{count}} projects)",
+    "scopeQuestion": "Where should this change apply?",
+    "scopeAll": "All {{count}} projects using {{workflow}}",
+    "scopeAllHint": "{{projects}} all use the new handoff",
+    "scopeProject": "Only {{project}}",
+    "scopeProjectHint": "Copies the workflow as “{{copy}}” for {{project}}; other projects stay as they are",
+    "savedCopy": "Saved to “{{workflow}}”, used only by {{project}}"
+  },
+  "mapping": {
+    "issues_one": "{{count}} issue",
+    "issues_other": "{{count}} issues",
+    "noHandoff": "Moving issues this way doesn't hand them off or start runs.",
+    "switchTitle": "Switch “{{project}}” to “{{workflow}}”?",
+    "switchDescription_one": "{{project}} has {{count}} issue. Only issues on statuses “{{workflow}}” doesn't have need a new status.",
+    "switchDescription_other": "{{project}} has {{count}} issues. Only issues on statuses “{{workflow}}” doesn't have need a new status.",
+    "needsMapping_one": "Needs a new status · {{count}} issue",
+    "needsMapping_other": "Needs a new status · {{count}} issues",
+    "unchanged_one": "The other {{count}} issue ({{statuses}}) keeps its status — both workflows have it.",
+    "unchanged_other": "The other {{count}} issues ({{statuses}}) keep their status — both workflows have it.",
+    "switchNote": "Switching is an admin change: it hands nothing off, starts no digital employees, and keeps assignees.",
+    "confirmCount_one": "Switch and update {{count}} issue",
+    "confirmCount_other": "Switch and update {{count}} issues",
+    "confirmPlain": "Switch",
+    "editTitle": "Save “{{workflow}}”?",
+    "editDescription": "Some issues in projects using this workflow are on statuses you removed. Choose where they go; everything else stays.",
+    "confirmSaveCount_one": "Save and update {{count}} issue",
+    "confirmSaveCount_other": "Save and update {{count}} issues",
+    "switched_one": "“{{project}}” now uses “{{workflow}}”; {{count}} issue updated",
+    "switched_other": "“{{project}}” now uses “{{workflow}}”; {{count}} issues updated",
+    "nothingMoves": "Every issue's status is in both workflows, so nothing moves."
+  },
+  "project": {
+    "label": "Workflow",
+    "pickerTitle": "Choose a workflow",
+    "defaultBadge": "Default",
+    "usedByShort": "Used by: {{names}}",
+    "usedByNobody": "No projects yet",
+    "manage": "Manage workflows…"
+  },
+  "confirm": {
+    "title": "Move {{issue}} to “{{status}}”?",
+    "reassignRun": "The assignee changes from {{from}} to {{to}}, who starts working right away.",
+    "reassign": "The assignee changes from {{from}} to {{to}}.",
+    "sameHandlerRun": "{{to}} stays the assignee and starts on this step.",
+    "unassigned": "Unassigned",
+    "runningTitle": "{{name}} is still running (for {{duration}})",
+    "stopLabel": "Stop {{name}}'s run",
+    "stopHint": "Code and comments it already produced stay. If you don't stop it, two digital employees work on this issue at once.",
+    "queuedTitle": "{{name}}'s run is still queued",
+    "cancelQueuedLabel": "Cancel {{name}}'s queued run",
+    "queuedHint": "If you don't cancel it, {{name}} still starts on this issue later.",
+    "briefToggle": "What {{name}} receives",
+    "confirm": "Move to {{status}}",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "underMinute": "under a minute",
+    "error": "Couldn't preview this handoff"
+  },
+  "statuses": {
+    "title": "Status library",
+    "add": "New status",
+    "createTitle": "New status",
+    "editTitle": "Edit status",
+    "name": "Name",
+    "namePlaceholder": "e.g. Code Review",
+    "category": "Category",
+    "categoryLocked": "A status's category can't change after it is created.",
+    "color": "Color",
+    "description": "Description",
+    "descriptionPlaceholder": "What this status means to the team",
+    "created": "Status created. Tools and the API refer to it as {{key}}.",
+    "builtin": "Built-in",
+    "builtinLocked": "Built-in statuses drive system behavior and can't be edited or archived.",
+    "edit": "Edit",
+    "archive": "Archive",
+    "archived": "Status archived",
+    "actions": "Actions for {{name}}",
+    "archiveTitle": "Archive “{{name}}”?",
+    "archiveDesc": "It leaves the board and status menus. Archiving is refused while issues (done and cancelled included) still use it or a workflow lists it.",
+    "usedBy_one": "· used by {{count}} workflow",
+    "usedBy_other": "· used by {{count}} workflows",
+    "unused": "· not used by any workflow",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "reorder": "Reorder {{name}}",
+    "nameTooLong": "The name can be up to {{max}} characters.",
+    "descriptionTooLong": "The description can be up to {{max}} characters."
+  },
+  "templates": {
+    "delivery": {
+      "name": "Delivery",
+      "summary": "Build, review, then QA before done",
+      "statuses": {
+        "qa": "QA"
+      }
+    },
+    "content": {
+      "name": "Content",
+      "summary": "Draft, edit and schedule",
+      "statuses": {
+        "drafting": "Drafting",
+        "editing": "Editing",
+        "scheduled": "Scheduled"
+      }
+    },
+    "community": {
+      "name": "Community",
+      "summary": "Triage, reply, wait on the reporter",
+      "statuses": {
+        "triage": "Triage",
+        "replying": "Replying",
+        "waiting": "Waiting on reporter"
+      }
+    }
+  },
+  "createHandoffHint": "Will be handed to {{name}}",
+  "handsOffTo": "Hands off to {{name}}",
+  "menu": {
+    "viewFlow": "View full flow",
+    "switch": "Switch workflow"
+  },
+  "flow": {
+    "title": "{{workflow}} workflow",
+    "scopeOwn": "Only this project uses this workflow.",
+    "scopeShared_one": "{{count}} project uses this workflow. Its handoffs apply to every project using it.",
+    "scopeShared_other": "{{count}} projects use this workflow. Its handoffs apply to all of them.",
+    "noHandoffHere": "No handoff"
+  },
+  "detail": {
+    "followsProject": "(from project)",
+    "cardTitle": "{{workflow}} · from {{project}}"
+  }
+}

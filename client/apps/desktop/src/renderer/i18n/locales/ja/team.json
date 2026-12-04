@@ -1,0 +1,170 @@
+{
+  "switcher": {
+    "pinSpace": "{{name}} を固定",
+    "unpinSpace": "{{name}} の固定を解除",
+    "label": "モードを切り替え",
+    "solo": "ソロ",
+    "team": "チーム",
+    "spaces": "チームスペース",
+    "createSpace": "新しいチームスペース",
+    "unreadInSpace": "{{name}}：未読 {{count}} 件"
+  },
+  "nav": {
+    "ariaLabel": "チームナビゲーション",
+    "inbox": "受信トレイ",
+    "myIssues": "自分のタスク",
+    "chat": "会話",
+    "goals": "目標",
+    "issues": "タスク",
+    "projects": "プロジェクト",
+    "autopilots": "自動化",
+    "employees": "デジタル社員",
+    "squads": "スクワッド",
+    "skills": "Skills",
+    "usage": "使用量",
+    "settings": "設定",
+    "unpin": "ピン留めを外す",
+    "unread": "未読",
+    "showMorePins": "あと {{count}} 件を表示…",
+    "showFewerPins": "表示を減らす",
+    "groups": {
+      "work": "ワーク",
+      "aiTeam": "AI チーム",
+      "pinned": "ピン留め"
+    }
+  },
+  "settings": {
+    "general": "スペース情報",
+    "members": "メンバー",
+    "templates": "チームテンプレート",
+    "labels": "ラベル",
+    "properties": "プロパティ",
+    "workflows": "ステータスとワークフロー",
+    "quick-actions": "クイックアクション",
+    "wakeups": "ウェイクアップ",
+    "notifications": "通知",
+    "code": "コード",
+    "mcp": "MCP サーバー",
+    "groups": {
+      "workspace": "チームスペース",
+      "issues": "タスクとワークフロー",
+      "personal": "個人",
+      "connections": "接続"
+    },
+    "resizeAside": "ドラッグでサイドパネルの幅を変更、ダブルクリックで元に戻す",
+    "preferences": "環境設定",
+    "search": "設定を検索",
+    "searchClear": "検索をクリア",
+    "searchEmpty": "一致する設定はありません",
+    "searchResults": "{{count}} 件の結果",
+    "adminOnly": "オーナーと管理者のみ変更できます",
+    "readOnly": {
+      "title": "表示のみ",
+      "description": "オーナーと管理者のみがこれらの設定を変更できます。",
+      "contact": "オーナーと管理者のみがこれらの設定を変更できます。変更が必要な場合は {{names}} に連絡してください。",
+      "separator": "、"
+    },
+    "scope": {
+      "account": "アカウント",
+      "device": "このデバイスのみ",
+      "space": "スペース「{{name}}」"
+    },
+    "saveState": {
+      "saving": "保存中…",
+      "saved": "保存しました",
+      "error": "保存に失敗しました"
+    },
+    "run": {
+      "title": "実行"
+    },
+    "channels": "メッセージチャネル"
+  },
+  "search": {
+    "trigger": "検索",
+    "placeholder": "検索、またはやりたいことを入力…",
+    "empty": "結果がありません",
+    "failed": "検索に失敗しました。しばらくしてからもう一度お試しください",
+    "groups": {
+      "views": "ビュー",
+      "new": "新規",
+      "pages": "ページ",
+      "commands": "コマンド",
+      "members": "メンバー",
+      "spaces": "チームスペース",
+      "projects": "プロジェクト",
+      "issues": "タスク",
+      "cancelled": "キャンセル済み",
+      "recent": "最近",
+      "employees": "デジタル社員",
+      "squads": "スクワッド",
+      "autopilots": "自動化"
+    },
+    "builtinViews": {
+      "all_issues": "すべてのタスク",
+      "my_work": "自分の作業",
+      "working": "実行中",
+      "subscribed": "購読中",
+      "snoozed": "スヌーズ中"
+    },
+    "commands": {
+      "newIssue": "新しいタスク",
+      "newProject": "新しいプロジェクト",
+      "copyIdentifier": "識別子をコピー（{{identifier}}）",
+      "foldAllComments": "すべてのコメントを折りたたむ",
+      "unfoldAllComments": "すべてのコメントを展開",
+      "light": "ライトテーマに切り替え",
+      "dark": "ダークテーマに切り替え",
+      "system": "システムテーマを使用",
+      "currentTheme": "現在のテーマ",
+      "copyLink": "Issue リンクをコピー",
+      "chat": "デジタル社員と話す",
+      "askEmployee": "このタスクについて個別にチャット"
+    },
+    "copied": "{{identifier}} をコピーしました",
+    "linkCopied": "Issue リンクをコピーしました。コメントや説明に貼り付けると Issue カードになります。",
+    "typeToFindIssue": "キーワードを入力してタスクを検索",
+    "typeToFindPeople": "キーワードを入力してメンバーとデジタル社員を検索",
+    "types": {
+      "issue": "タスク",
+      "project": "プロジェクト",
+      "employee": "デジタル社員",
+      "autopilot": "自動化"
+    },
+    "footer": {
+      "navigate": "選択",
+      "select": "実行",
+      "openInWindow": "新しいウィンドウで開く",
+      "commands": "コマンド",
+      "issues": "タスク",
+      "people": "メンバーとデジタル社員"
+    }
+  },
+  "list": {
+    "filter": "フィルター",
+    "filterCount_other": "{{count}} 件のフィルター",
+    "clearFilters": "フィルターをクリア",
+    "display": "表示",
+    "sortBy": "並び替え",
+    "direction": "並び順",
+    "asc": "昇順",
+    "desc": "降順",
+    "columns": "列",
+    "selected_other": "{{count}} 件を選択中",
+    "clearSelection": "選択を解除",
+    "selectAll": "すべて選択",
+    "select": "{{name}} を選択",
+    "resultCount": "{{shown}} / {{total}}",
+    "resultTitle": "現在の結果 / 全体",
+    "view": "ビュー",
+    "viewTable": "テーブル",
+    "viewCards": "カード",
+    "clearSearch": "検索をクリア",
+    "clearFiltersAndSearch": "フィルターと検索をクリア"
+  },
+  "state": {
+    "loading": "読み込み中",
+    "loadFailed": "読み込みに失敗しました",
+    "retry": "再試行",
+    "error": "読み込めませんでした"
+  }
+}

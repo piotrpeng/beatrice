@@ -1,0 +1,36 @@
+{
+  "name": "@cindy/maker-kwork-ssh",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Kwork ssh: per-operator SSH tool MCP (stdio) for AWB execution-node Claude Code. Reads $HOME/.ssh inventory, connects via ssh2, never exposes a bare system ssh.",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "bundle": "node build.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "author": {
+    "name": "XD Inc.",
+    "email": "feedback@cindy.app"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@cindy/file-browser-core": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "ssh2": "^1.16.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "*",
+    "@types/ssh2": "^1.15.0",
+    "esbuild": "^0.28.1",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.4"
+  }
+}

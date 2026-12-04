@@ -1,0 +1,316 @@
+{
+  "page": {
+    "title": "Inbox"
+  },
+  "menu": {
+    "compact": "Compact inbox",
+    "archive_all_confirmation": "This moves all active notifications in this team space to Archived.",
+    "more": "Inbox actions",
+    "view_snoozed": "View snoozed",
+    "view_archived": "View archived",
+    "mark_all_read": "Mark all as read",
+    "archive_all": "Archive all",
+    "archive_all_read": "Archive all read",
+    "archive_completed": "Archive completed"
+  },
+  "filters": {
+    "received_dates": "Received",
+    "received": {
+      "today": "Today",
+      "last_7_days": "Last 7 days",
+      "last_30_days": "Last 30 days"
+    },
+    "agents_working": "Digital employees working",
+    "excludeSelected": "Exclude selected values",
+    "typeGroups": {
+      "mention": "Mentions",
+      "comment": "Comments",
+      "assign": "Assignments",
+      "review": "Review",
+      "change": "Issue changes",
+      "run": "Runs",
+      "system": "System"
+    },
+    "tooltip": "Filter inbox",
+    "unread_only": "Unread only",
+    "no_agents_working": "No digital employees working",
+    "status": "Status",
+    "priority": "Priority",
+    "from": "From",
+    "clear": "Clear filters",
+    "empty": "No notifications match the filters",
+    "types": "Notification type",
+    "projects": "Project",
+    "assignees": "Assignee",
+    "labels": "Label",
+    "due_dates": "Due date",
+    "none": "None",
+    "dates": {
+      "none": "No due date",
+      "overdue": "Overdue",
+      "today": "Today",
+      "next_week": "Next 7 days"
+    }
+  },
+  "context_menu": {
+    "unsubscribe_archive": "Unsubscribe and archive",
+    "open": "Open",
+    "mark_read": "Mark as read",
+    "mark_unread": "Mark as unread",
+    "archive": "Archive",
+    "unarchive": "Unarchive"
+  },
+  "list": {
+    "back_to_inbox": "Back to inbox",
+    "empty": "No notifications",
+    "archived_title": "Archived",
+    "archived_empty": "No archived notifications",
+    "archive_tooltip": "Archive",
+    "unarchive_tooltip": "Unarchive",
+    "actions_aria": "Notification actions",
+    "system": "System",
+    "time": {
+      "just_now": "just now",
+      "minutes": "{{count}}m",
+      "hours": "{{count}}h",
+      "days": "{{count}}d"
+    },
+    "notification_settings": "Notification settings",
+    "failed_badge": "Failed",
+    "unread": "Unread",
+    "load_more": "Load more",
+    "loading_more": "Loading…",
+    "retry": "Retry",
+    "activity_running": "Working",
+    "activity_queued": "Queued"
+  },
+  "detail": {
+    "archived_triggered": "Archived after starting a digital employee",
+    "archived_terminal": "Archived after the status change",
+    "next_notification": "Next notification",
+    "select_prompt": "Select a notification to view details",
+    "open_issue": "Open issue",
+    "open_goal": "Open goal",
+    "retry_with_context": "Retry with context",
+    "original_input": "Original input",
+    "edit_advanced": "Edit as advanced form"
+  },
+  "types": {
+    "issue_assigned": "Assigned",
+    "issue_subscribed": "Subscribed",
+    "unassigned": "Unassigned",
+    "assignee_changed": "Assignee changed",
+    "status_changed": "Status changed",
+    "priority_changed": "Priority changed",
+    "start_date_changed": "Start date changed",
+    "due_date_changed": "Due date changed",
+    "new_comment": "New comment",
+    "mentioned": "Mentioned you",
+    "review_requested": "Review requested",
+    "task_completed": "Run completed",
+    "task_failed": "Run failed",
+    "agent_blocked": "Digital employee blocked",
+    "agent_completed": "Digital employee completed",
+    "reaction_added": "Reacted",
+    "quick_create_done": "Created with a digital employee",
+    "quick_create_failed": "Creating with a digital employee failed",
+    "quick_create_unconfirmed": "Creation result unconfirmed",
+    "autopilot_paused": "Autopilot paused",
+    "autopilot_quota_exceeded": "Autopilot runs used up",
+    "children_done": "All sub-issues finished",
+    "unblock_resolved": "Dependencies resolved",
+    "unblock_request": "Waiting on you",
+    "quota_warning": "5-hour quota running low",
+    "quota_exhausted": "5-hour quota used up",
+    "handoff_stalled": "Still stuck after handoff",
+    "goal_paused": "Goal paused",
+    "goal_achieved": "Goal achieved",
+    "goal_digest": "Goal daily progress",
+    "goal_budget_warning": "Goal is running out of budget",
+    "agent_hop_limit": "Employees stopped pinging each other",
+    "issue_created": "Created an issue",
+    "snooze_due": "Snooze ended"
+  },
+  "labels": {
+    "set_status_to": "Set status to",
+    "set_priority_to": "Set priority to",
+    "assigned_to": "Assigned to {{name}}",
+    "removed_assignee": "Removed assignee",
+    "reassigned_to": "Assignee changed to {{name}}",
+    "set_start_date_to": "Set start date to {{date}}",
+    "removed_start_date": "Removed start date",
+    "set_due_date_to": "Set due date to {{date}}",
+    "removed_due_date": "Removed due date",
+    "reacted_to_comment": "Reacted {{emoji}} to your comment",
+    "reacted_to_issue": "Reacted {{emoji}} to your issue",
+    "children_done_stage": "All sub-issues in stage {{stage}} finished",
+    "children_done_total": "All {{total}} sub-issues finished",
+    "children_done_stage_total": "All {{total}} sub-issues in stage {{stage}} finished",
+    "unblock_request": "Waiting on you: {{ask}}",
+    "quota_warning": "{{pct}}% of the {{appName}} 5-hour quota used, resets at {{time}}",
+    "quota_warning_soon": "{{pct}}% of the {{appName}} 5-hour quota used",
+    "quota_exhausted": "{{appName}} 5-hour quota used up, resets at {{time}}",
+    "quota_exhausted_soon": "{{appName}} 5-hour quota used up, resets soon",
+    "goal_paused": {
+      "budget": "Budget used up",
+      "deadline": "Past the due date",
+      "protected_paths": "Protected files changed",
+      "question": "Employee question",
+      "escalated": "Tried several ways without progress",
+      "stop_condition": "Stop condition hit",
+      "evaluation_capped": "Evaluation failed repeatedly",
+      "done_when_missing": "No done conditions yet",
+      "installed": "Installed from a template",
+      "manual": "Paused manually",
+      "owner_unavailable": "Owner can no longer be run",
+      "runs_failed": "Runs kept failing to start"
+    }
+  },
+  "priorities": {
+    "urgent": "Urgent",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low",
+    "none": "No priority"
+  },
+  "errors": {
+    "mark_read_failed": "Failed to mark as read",
+    "mark_unread_failed": "Failed to mark as unread",
+    "archive_failed": "Failed to archive",
+    "unarchive_failed": "Failed to unarchive",
+    "mark_all_read_failed": "Failed to mark all as read",
+    "archive_all_failed": "Failed to archive all",
+    "archive_all_read_failed": "Failed to archive read notifications",
+    "archive_completed_failed": "Failed to archive completed",
+    "archived_load_failed": "Failed to load archived notifications",
+    "source_context_retry_failed": "Couldn't retry with the original context",
+    "source_context_retry_unavailable": "This context can no longer be retried. Start again from the source comment.",
+    "load_failed": "Couldn't load notifications"
+  },
+  "subscribe": {
+    "key_updates": "Key updates only",
+    "key_updates_hint": "You receive mentions, replies in threads you joined, and enabled status notifications when work needs a handoff.",
+    "follow_all": "Get all activity",
+    "change_default": "Change the default",
+    "viaProject": "Subscribed through project",
+    "projectUnsubscribeHint": "Unsubscribing here applies to this issue. The project subscription stays active.",
+    "subscribe": "Subscribe",
+    "unsubscribe": "Unsubscribe",
+    "unsubscribe_this": "Unsubscribe from this issue",
+    "unsubscribe_subtree": "Unsubscribe from this issue and its sub-issues",
+    "unsubscribe_subtree_succeeded": "Unsubscribed from this issue and its sub-issues.",
+    "failed": "Failed to update subscription",
+    "subscribers": "Subscribers",
+    "add_placeholder": "Change subscribers…",
+    "members_group": "Members",
+    "employees_group": "Digital employees"
+  },
+  "settings": {
+    "others_issues": {
+      "label": "Other people’s issues",
+      "description": "Choose which updates to receive when you automatically follow an issue assigned to someone else.",
+      "key_updates": "Key updates only",
+      "all": "All activity"
+    },
+    "leaving": {
+      "auto_archive_agent_trigger": "Archive after starting an agent",
+      "agent_trigger_description": "Archive your task notifications when you successfully start a digital employee.",
+      "title": "Leaving the inbox",
+      "auto_archive": "Automatically archive issues I complete",
+      "description": "Archive your notifications on an issue when you complete or cancel it."
+    },
+    "title": "Inbox notifications",
+    "failed": "Failed to update notification settings",
+    "groups": {
+      "squad_handoffs": {
+        "label": "Squad handoff comments",
+        "description": "Notify me when digital employees hand work off in a squad. Direct mentions are controlled separately."
+      },
+      "assignments": {
+        "label": "Assignments",
+        "description": "When you are assigned or unassigned from an issue"
+      },
+      "status_changes": {
+        "label": "Status changes",
+        "description": "When an issue you follow changes status (e.g. todo, in progress, done)"
+      },
+      "comments": {
+        "label": "Comments",
+        "description": "New comments on issues you follow"
+      },
+      "mentions": {
+        "label": "Mentions",
+        "description": "When someone @mentions you, including @all and @squad"
+      },
+      "updates": {
+        "label": "Priority & dates",
+        "description": "When priority, start date or due date changes on issues you follow"
+      },
+      "agent_activity": {
+        "label": "Digital employee activity",
+        "description": "When a digital employee run fails"
+      },
+      "reactions": {
+        "label": "Reactions",
+        "description": "When someone reacts to your issue or comment"
+      },
+      "new_issues": {
+        "label": "New issues",
+        "description": "When a watched project gets a new issue or an employee creates one on your behalf"
+      },
+      "chat_replies": {
+        "label": "Chat replies",
+        "description": "Show a reminder when a digital employee replies in a team chat"
+      }
+    },
+    "system": {
+      "title": "Desktop alerts",
+      "label": "Show the corner character"
+    }
+  },
+  "toast": {
+    "unsubscribed_archived": "Unsubscribed and archived",
+    "archived": "Archived — restore it from Archived",
+    "undo": "Undo",
+    "source_context_retry_started": "Retrying with the original context"
+  },
+  "failure": {
+    "model_api": "Model service error",
+    "rate_limit": "Model calls rate-limited",
+    "quota": "Model quota exhausted — ask an admin to top up or switch the model group",
+    "auth": "Authentication failed, check credentials",
+    "repo": "Could not fetch the repository",
+    "timeout": "Run timed out",
+    "generic": "Run failed, see issue activity",
+    "window": "{{appName}} 5-hour quota used up, resets at {{time}}",
+    "window_soon": "{{appName}} 5-hour quota used up, resets soon"
+  },
+  "snooze": {
+    "updatesWhileAway": "{{count}} new updates while snoozed",
+    "action": "Snooze",
+    "change": "Change snooze time",
+    "return_now": "Return to inbox now",
+    "one_hour": "1 hour",
+    "three_hours": "3 hours",
+    "one_day": "1 day",
+    "three_days": "3 days",
+    "one_week": "1 week",
+    "custom": "Choose a date and time",
+    "view": "Snoozed",
+    "empty": "No snoozed notifications",
+    "snoozed": "Notification snoozed",
+    "returned": "Returned to inbox",
+    "failed": "Couldn't update snooze time",
+    "cancel": "Cancel",
+    "save": "Save"
+  },
+  "project_subscription": {
+    "subscribe": "Subscribe to all tasks",
+    "subscribe_hint": "Get updates on current and future tasks in this project.",
+    "unsubscribe": "Unsubscribe from project",
+    "unsubscribe_hint": "You’ll still get updates on tasks you subscribed to individually.",
+    "retry": "Reload project subscription",
+    "failed": "Couldn't update project subscription"
+  },
+  "chat_reply": "You have a new team chat reply"
+}

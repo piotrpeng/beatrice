@@ -1,0 +1,100 @@
+{
+  "page": {
+    "title": "快捷操作",
+    "search": "搜索快捷操作",
+    "new": "新建快捷操作",
+    "noResults": "沒有匹配的快捷操作。",
+    "emptyTitle": "還沒有快捷操作"
+  },
+  "table": {
+    "name": "名稱",
+    "target": "執行者",
+    "visibility": "可見範圍",
+    "usage": "使用",
+    "updated": "更新時間",
+    "archived": "已歸檔",
+    "targetMissing": "執行者不可用",
+    "targetPrivate": "未對團隊開放",
+    "neverUsed": "從未使用",
+    "usedCount": "已用 {{count}} 次",
+    "actions": "{{name}} 的操作",
+    "edit": "編輯",
+    "archive": "歸檔",
+    "restore": "恢復",
+    "delete": "刪除"
+  },
+  "visibility": {
+    "private": "僅自己",
+    "public": "團隊"
+  },
+  "executor": {
+    "employee": "數字員工",
+    "squad": "小隊",
+    "none": "無目標"
+  },
+  "dialog": {
+    "createTitle": "新建快捷操作",
+    "editTitle": "編輯快捷操作",
+    "name": "名稱",
+    "namePlaceholder": "例如：代碼審查",
+    "descriptionLabel": "描述（可選）",
+    "descriptionPlaceholder": "這個操作用來做什麼",
+    "visibility": "可見範圍",
+    "visibilityMemberHint": "只有 owner 和 admin 能創建團隊操作。",
+    "executor": "執行者",
+    "executorPublicHint": "團隊操作必須選所有成員都能調用的數字員工（小隊看隊長）。",
+    "target": "目標",
+    "targetPlaceholder": "請選擇…",
+    "noTargets": "沒有可選的目標",
+    "prompt": "提示詞",
+    "promptHint": "暫不支持變量和 @提及。",
+    "promptPlaceholder": "請審查這個任務關聯的修改，檢查是否有錯誤或遺漏的測試，並把發現的問題回復在這裡。",
+    "templateToken": "請刪除 {{token}}：暫不支持模板變量。",
+    "create": "創建"
+  },
+  "common": {
+    "cancel": "取消",
+    "save": "保存"
+  },
+  "toast": {
+    "created": "已創建快捷操作",
+    "saved": "已保存快捷操作",
+    "deleted": "已刪除快捷操作"
+  },
+  "delete": {
+    "title": "刪除「{{name}}」？",
+    "description": "刪除只移除保存好的操作，已經發表的評論和運行記錄會保留。以後可能還要用的話，請改用歸檔。",
+    "confirm": "刪除"
+  },
+  "section": {
+    "title": "快捷操作",
+    "more": "還有 {{count}} 個",
+    "targetFallback": "執行者",
+    "runsAs": "由 {{name}} 處理",
+    "blockedTitle": "你無法執行這條快捷操作",
+    "blockedBody": "「{{name}}」由一個你無權調用的數字員工執行。可以請團隊空間管理員把該數字員工開放給團隊，或把這條操作改綁一個共享的數字員工。",
+    "blockedOk": "知道了"
+  },
+  "run": {
+    "queued": "{{name}} 已開始處理",
+    "coalesced": "已加入 {{name}} 排隊中的運行",
+    "steered": "已插話到 {{name}} 當前的運行",
+    "deferred": "{{name}} 稍後開始處理",
+    "blocked": "無法觸發 {{name}}",
+    "posted": "評論已發佈"
+  },
+  "card": {
+    "used": "使用了快捷操作",
+    "usedFor": "用快捷操作請 {{name}} 處理"
+  },
+  "errors": {
+    "generic": "出錯了，請重試。",
+    "team_admin_required": "只有 owner 和 admin 能管理團隊快捷操作。",
+    "team_quick_action_limit": "一個團隊空間最多 30 個啟用中的快捷操作，請先歸檔一個。",
+    "team_quick_action_archived": "這條快捷操作已歸檔。",
+    "team_quick_action_not_found": "這條快捷操作已不存在。",
+    "team_quick_action_forbidden": "私有快捷操作只有創建者能刪除。",
+    "target_unavailable": "這條快捷操作的數字員工或小隊已不可用。",
+    "invocation_not_allowed": "你無權調用這條快捷操作的數字員工。"
+  }
+}

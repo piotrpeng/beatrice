@@ -1,0 +1,545 @@
+{
+  "schemaVersion": 1,
+  "contentByLocale": {
+    "zh-CN": {
+      "intro": "本次更新带来回答里的交互式内容、报错一键诊断、Skill 与插件多来源添加、记忆跟随服务器保存和终端字体设置等能力，并修复了模型切换、自动化任务、未读计数、Agent 浏览器和文件浏览等一批问题；需配合服务端 1.5.0 使用。",
+      "topics": [
+        {
+          "id": "rich-answer",
+          "category": "feature",
+          "title": "支持在回答里直接渲染图表、统计、滑块、输入框和按钮等可交互内容"
+        },
+        {
+          "id": "error-diagnose",
+          "category": "feature",
+          "title": "支持报错后一键「诊断」：把错误和任务链接带进新任务排查"
+        },
+        {
+          "id": "project-picker-search",
+          "category": "feature",
+          "title": "支持在项目选择菜单里搜索项目（项目达到 5 个时出现搜索框）"
+        },
+        {
+          "id": "terminal-font",
+          "category": "feature",
+          "title": "支持单独设置内置终端的字体和字号"
+        },
+        {
+          "id": "memory-server",
+          "category": "improvement",
+          "title": "记忆改存到服务器：关闭桌面、换电脑后记忆仍在，旧的本机记忆升级后自动并入"
+        },
+        {
+          "id": "skill-plugin-add-dialog",
+          "category": "improvement",
+          "title": "Skill 与插件的「添加」支持更多来源：手动创建、粘贴 GitHub / Skills.sh / ClawHub 链接导入、从这台电脑已装的批量复制，导入的 Skill 和插件可「从来源更新」"
+        },
+        {
+          "id": "browser-recipes",
+          "category": "improvement",
+          "title": "Agent 浏览器支持更多网站，自带的站点操作配方大幅增加"
+        },
+        {
+          "id": "remote-file-progress",
+          "category": "improvement",
+          "title": "打开、定位、复制远程文件时显示下载进度和速度，可以随时取消"
+        },
+        {
+          "id": "dangerous-file-open",
+          "category": "improvement",
+          "title": "远程会话里点开脚本和安装包（.bat / .exe / .ps1 等）不再直接在本机运行，改为另存或在文件夹中定位"
+        },
+        {
+          "id": "chat-link-actions",
+          "category": "improvement",
+          "title": "聊天里的网址、文件和任务链接支持 Shift / Ctrl / ⌘ 点击或中键另开"
+        },
+        {
+          "id": "file-delete-nonempty-folder",
+          "category": "improvement",
+          "title": "文件树支持直接删除非空文件夹（删除前会提示内容一并删除）"
+        },
+        {
+          "id": "filetree-virtual-scroll",
+          "category": "improvement",
+          "title": "文件树展开上千行的大目录不再卡顿，切页签后停在原位"
+        },
+        {
+          "id": "sidepanel-tab-popout",
+          "category": "improvement",
+          "title": "右栏页签可单独弹成独立窗口，也能合并回侧栏"
+        },
+        {
+          "id": "group-context-menu",
+          "category": "improvement",
+          "title": "「对话」分组支持右键组内搜索、整组归档和恢复"
+        },
+        {
+          "id": "archive-bound-automation",
+          "category": "improvement",
+          "title": "归档已绑定自动化的任务时先提醒，到点自动恢复该任务继续跑"
+        },
+        {
+          "id": "auto-permission-review",
+          "category": "improvement",
+          "title": "Auto 档对常规、可恢复的操作更少打断，重点只拦不可逆损失和泄露"
+        },
+        {
+          "id": "ask-card",
+          "category": "improvement",
+          "title": "提问卡里的文件路径和链接可以点开预览，多行问题保留换行；已填的选项和半截输入在切换任务或本轮结束后保留，可「发送并继续」补发"
+        },
+        {
+          "id": "tool-result-media",
+          "category": "improvement",
+          "title": "工作详情里能直接看到 MCP 截图和 Codex 看图的结果"
+        },
+        {
+          "id": "chat-image-display",
+          "category": "improvement",
+          "title": "超长截图在聊天里显示顶部预览，点开看完整图"
+        },
+        {
+          "id": "output-delivery-routing",
+          "category": "improvement",
+          "title": "让 AI 生成文件、网页时结果直接显示在聊天里，不再走看不到结果的厂商工具"
+        },
+        {
+          "id": "solo-sidebar-shortcuts",
+          "category": "improvement",
+          "title": "侧栏「新建」「搜索」排到最前，支持按 C 新建、Ctrl/⌘ + K 搜索"
+        },
+        {
+          "id": "appearance-tab",
+          "category": "improvement",
+          "title": "设置里的「外观」独立成一栏，主题、壁纸、字体集中在一页；壁纸图库从 3 张扩到 23 张，支持方向键切换"
+        },
+        {
+          "id": "ink-palette",
+          "category": "improvement",
+          "title": "默认皮肤的文字与分割线层次更清晰，登录页深色下副标题更易读"
+        },
+        {
+          "id": "send-latency",
+          "category": "improvement",
+          "title": "发送消息后「正在处理」状态立刻出现，计时从按下发送算起"
+        },
+        {
+          "id": "typing-smoothness",
+          "category": "improvement",
+          "title": "多个任务同时输出时，在输入框打字更跟手"
+        },
+        {
+          "id": "usage-metering",
+          "category": "improvement",
+          "title": "用量与 5 小时额度统计更准确，桌面关闭、重启或断网时也不丢"
+        },
+        {
+          "id": "update-restart-confirm",
+          "category": "improvement",
+          "title": "更新重启时说清会打断哪几类正在进行的活动"
+        },
+        {
+          "id": "error-card-unified",
+          "category": "improvement",
+          "title": "报错提示更清爽，统一为中性卡片样式"
+        },
+        {
+          "id": "model-switch-reconcile",
+          "category": "fix",
+          "title": "Claude 会话换模型后，闲置一段时间再发消息也由新选的模型回复"
+        },
+        {
+          "id": "scheduler-model-restore",
+          "category": "fix",
+          "title": "自动化任务用自己的模型跑完后，绑定任务恢复成你原来选的模型，不再被永久改掉"
+        },
+        {
+          "id": "agent-new-session-model",
+          "category": "fix",
+          "title": "AI 派发新会话并指定模型时，不再因为本机没配供应商而被拒，也不会悄悄换成别的模型导致没有回复"
+        },
+        {
+          "id": "unread-count",
+          "category": "fix",
+          "title": "「N 条新消息」按回复计数，一次回复不再报几十条；翻到中间离开的会话再打开也不再把历史回复报成新消息"
+        },
+        {
+          "id": "queue-dispatch-recovery",
+          "category": "fix",
+          "title": "会话被意外关闭后，排队的消息会自动继续发出"
+        },
+        {
+          "id": "codex-integration",
+          "category": "fix",
+          "title": "Codex 网络断线重试后，中断那次的半截回复不再被当成最终答复"
+        },
+        {
+          "id": "claude-upstream-watchdog",
+          "category": "fix",
+          "title": "Claude 生成工具调用时上游卡住，到时会自动中断这一轮，不再一直转圈"
+        },
+        {
+          "id": "interject-bg-subagent",
+          "category": "fix",
+          "title": "Claude 的后台子 Agent 还在跑时，点排队消息的「插话」立即送达，不再没反应"
+        },
+        {
+          "id": "scheduler-awb-precheck",
+          "category": "fix",
+          "title": "Kwork 项目的自动化可以正常安装「前置检查脚本」，不再报错"
+        },
+        {
+          "id": "browser-screenshot-image",
+          "category": "fix",
+          "title": "Agent 浏览器截图后，AI 能直接看到截图内容"
+        },
+        {
+          "id": "browser-screenshot-collapsed",
+          "category": "fix",
+          "title": "Agent 操作内置浏览器截图时，右侧栏收起或页签在后台也能正常截图，不再卡死"
+        },
+        {
+          "id": "browser-login-persist",
+          "category": "fix",
+          "title": "Windows 上重启 Agent 浏览器后，网站登录状态不再丢失"
+        },
+        {
+          "id": "cua-driver-compat",
+          "category": "fix",
+          "title": "装了新版 CUA Driver（0.35 及以上）后，电脑操作按元素点击和输入不再被全部拒绝"
+        },
+        {
+          "id": "right-sidebar-browser-retain",
+          "category": "fix",
+          "title": "右栏内置浏览器切换任务再切回来，页面不再重新加载，表单、滚动和登录状态都保留"
+        },
+        {
+          "id": "pinned-drag",
+          "category": "fix",
+          "title": "置顶的项目和任务卡片不再拖不动，可以重新排序"
+        },
+        {
+          "id": "sidebar-selected-contrast",
+          "category": "fix",
+          "title": "浅色主题下选中任务卡片的摘要和状态文字更清晰"
+        },
+        {
+          "id": "sidebar-collapsed-order",
+          "category": "fix",
+          "title": "「自动优先级」下折叠侧栏的项目顺序与展开列表一致"
+        },
+        {
+          "id": "share-image-with-images",
+          "category": "fix",
+          "title": "「分享为图片」不再漏掉聊天里的图片，AI 截图和出图也能选入"
+        },
+        {
+          "id": "md-search-highlight",
+          "category": "fix",
+          "title": "Markdown 文件内搜索能高亮表格里的命中"
+        },
+        {
+          "id": "filebrowser-large-project",
+          "category": "fix",
+          "title": "大项目（文件数上万、路径很长）在文件浏览器里筛选，不再报「文件索引失败」"
+        },
+        {
+          "id": "download-exdev",
+          "category": "fix",
+          "title": "装有文件加密软件的电脑上，下载文件不再提示「下载失败」"
+        },
+        {
+          "id": "file-tree-drop-overlay",
+          "category": "fix",
+          "title": "把本机文件拖进文件树上传后，「拖入」虚线遮罩不再一直挂着"
+        },
+        {
+          "id": "skillhub-folder-expand",
+          "category": "fix",
+          "title": "切回窗口时展开技能子文件夹，不再偶发报未授权"
+        },
+        {
+          "id": "error-banner-dismiss",
+          "category": "fix",
+          "title": "关掉或重试报错提示后，不再在切换任务或重启后反复冒出同一条"
+        },
+        {
+          "id": "stale-error-dot",
+          "category": "fix",
+          "title": "删除任务后，Windows 任务栏不再继续为它闪烁或显示角标"
+        }
+      ]
+    },
+    "en": {
+      "intro": "This update brings interactive answers, one-click error diagnosis, adding Skills and plugins from more sources, server-side memories and terminal font settings, and fixes a batch of issues across model switching, automations, unread counts, the Agent browser and file browsing; it requires server 1.5.0.",
+      "topics": [
+        {
+          "id": "rich-answer",
+          "category": "feature",
+          "title": "Answers can render interactive content such as charts, stats, sliders, inputs and buttons"
+        },
+        {
+          "id": "error-diagnose",
+          "category": "feature",
+          "title": "One-click \"Diagnose\" on errors opens a new task with the error and a link to the original task"
+        },
+        {
+          "id": "project-picker-search",
+          "category": "feature",
+          "title": "Search projects in the project picker (the search box appears with 5 or more projects)"
+        },
+        {
+          "id": "terminal-font",
+          "category": "feature",
+          "title": "Set the font and size of the built-in terminal separately"
+        },
+        {
+          "id": "memory-server",
+          "category": "improvement",
+          "title": "Memories are now stored on the server, so they survive closing the app or switching computers; existing local memories are merged in automatically after upgrading"
+        },
+        {
+          "id": "skill-plugin-add-dialog",
+          "category": "improvement",
+          "title": "Adding Skills and plugins supports more sources: create manually, import from GitHub / Skills.sh / ClawHub links, or copy the ones installed on this computer; imported Skills and plugins can be updated from their source"
+        },
+        {
+          "id": "browser-recipes",
+          "category": "improvement",
+          "title": "The Agent browser works with more websites thanks to many more built-in site recipes"
+        },
+        {
+          "id": "remote-file-progress",
+          "category": "improvement",
+          "title": "Opening, locating and copying remote files shows download progress and speed, and can be cancelled at any time"
+        },
+        {
+          "id": "dangerous-file-open",
+          "category": "improvement",
+          "title": "Clicking scripts and installers (.bat / .exe / .ps1, etc.) in a remote session no longer runs them locally; you can save them or reveal them in a folder instead"
+        },
+        {
+          "id": "chat-link-actions",
+          "category": "improvement",
+          "title": "URLs, files and task links in chat open elsewhere with Shift / Ctrl / ⌘ click or middle click"
+        },
+        {
+          "id": "file-delete-nonempty-folder",
+          "category": "improvement",
+          "title": "The file tree can delete non-empty folders directly, with a prompt that the contents go too"
+        },
+        {
+          "id": "filetree-virtual-scroll",
+          "category": "improvement",
+          "title": "Large folders with thousands of rows no longer lag in the file tree, and the position is kept after switching tabs"
+        },
+        {
+          "id": "sidepanel-tab-popout",
+          "category": "improvement",
+          "title": "Individual right-panel tabs can pop out into their own window and merge back into the sidebar"
+        },
+        {
+          "id": "group-context-menu",
+          "category": "improvement",
+          "title": "The \"Chats\" group has a context menu for searching within the group and archiving or restoring the whole group"
+        },
+        {
+          "id": "archive-bound-automation",
+          "category": "improvement",
+          "title": "Archiving a task bound to an automation now warns first, and the task is restored automatically when the automation runs"
+        },
+        {
+          "id": "auto-permission-review",
+          "category": "improvement",
+          "title": "Auto mode interrupts less for routine, recoverable actions and focuses on blocking irreversible loss and leaks"
+        },
+        {
+          "id": "ask-card",
+          "category": "improvement",
+          "title": "Question cards open file paths and links for preview and keep line breaks; selected options and partial input survive switching tasks or the end of a turn, and can be sent with \"Send and continue\""
+        },
+        {
+          "id": "tool-result-media",
+          "category": "improvement",
+          "title": "Work details now show MCP screenshots and the images Codex has viewed"
+        },
+        {
+          "id": "chat-image-display",
+          "category": "improvement",
+          "title": "Very tall screenshots show a top preview in chat; click to see the whole image"
+        },
+        {
+          "id": "output-delivery-routing",
+          "category": "improvement",
+          "title": "Files and web pages generated by the AI now show up directly in chat instead of going through vendor tools whose results you can't see"
+        },
+        {
+          "id": "solo-sidebar-shortcuts",
+          "category": "improvement",
+          "title": "\"New\" and \"Search\" now come first in the sidebar, with C to create and Ctrl/⌘ + K to search"
+        },
+        {
+          "id": "appearance-tab",
+          "category": "improvement",
+          "title": "Settings gets a dedicated Appearance tab for theme, wallpaper and fonts; the wallpaper gallery grows from 3 to 23 images with arrow-key navigation"
+        },
+        {
+          "id": "ink-palette",
+          "category": "improvement",
+          "title": "The default theme has clearer text and divider hierarchy, and the login subtitle is easier to read in dark mode"
+        },
+        {
+          "id": "send-latency",
+          "category": "improvement",
+          "title": "The \"working\" status appears right after sending, and its timer starts from the moment you press send"
+        },
+        {
+          "id": "typing-smoothness",
+          "category": "improvement",
+          "title": "Typing in the input box is more responsive while several tasks are streaming"
+        },
+        {
+          "id": "usage-metering",
+          "category": "improvement",
+          "title": "Usage and 5-hour quota statistics are more accurate and are no longer lost when the app is closed, restarted or offline"
+        },
+        {
+          "id": "update-restart-confirm",
+          "category": "improvement",
+          "title": "Restarting for an update now tells you which kinds of ongoing activity will be interrupted"
+        },
+        {
+          "id": "error-card-unified",
+          "category": "improvement",
+          "title": "Error messages look cleaner, unified into a neutral card style"
+        },
+        {
+          "id": "model-switch-reconcile",
+          "category": "fix",
+          "title": "After switching models in a Claude session, the newly selected model still replies even after the session has been idle"
+        },
+        {
+          "id": "scheduler-model-restore",
+          "category": "fix",
+          "title": "After an automation runs with its own model, the bound task goes back to the model you chose instead of being changed permanently"
+        },
+        {
+          "id": "agent-new-session-model",
+          "category": "fix",
+          "title": "When the AI starts a new session with a chosen model, it is no longer rejected for lacking a local provider, nor silently switched to another model that never replies"
+        },
+        {
+          "id": "unread-count",
+          "category": "fix",
+          "title": "\"N new messages\" now counts replies, not dozens per reply, and reopening a conversation you left mid-scroll no longer reports old replies as new"
+        },
+        {
+          "id": "queue-dispatch-recovery",
+          "category": "fix",
+          "title": "Queued messages are sent automatically after a session is closed unexpectedly"
+        },
+        {
+          "id": "codex-integration",
+          "category": "fix",
+          "title": "After Codex retries following a network drop, the partial reply from the interrupted attempt is no longer treated as the final answer"
+        },
+        {
+          "id": "claude-upstream-watchdog",
+          "category": "fix",
+          "title": "When the upstream stalls while Claude is generating a tool call, the turn is now interrupted automatically instead of spinning forever"
+        },
+        {
+          "id": "interject-bg-subagent",
+          "category": "fix",
+          "title": "Clicking \"Interject\" on a queued message now delivers it immediately while Claude's background sub-agents are still running"
+        },
+        {
+          "id": "scheduler-awb-precheck",
+          "category": "fix",
+          "title": "Automations in Kwork projects can now install their pre-check scripts without errors"
+        },
+        {
+          "id": "browser-screenshot-image",
+          "category": "fix",
+          "title": "After the Agent browser takes a screenshot, the AI can see its content directly"
+        },
+        {
+          "id": "browser-screenshot-collapsed",
+          "category": "fix",
+          "title": "Screenshots of the built-in browser now work even when the right panel is collapsed or the tab is in the background, instead of hanging"
+        },
+        {
+          "id": "browser-login-persist",
+          "category": "fix",
+          "title": "On Windows, website logins are no longer lost when the Agent browser restarts"
+        },
+        {
+          "id": "cua-driver-compat",
+          "category": "fix",
+          "title": "With CUA Driver 0.35 or later, element-based clicks and typing in computer control are no longer all rejected"
+        },
+        {
+          "id": "right-sidebar-browser-retain",
+          "category": "fix",
+          "title": "The right-panel browser no longer reloads when you switch tasks and back; forms, scroll position and logins are kept"
+        },
+        {
+          "id": "pinned-drag",
+          "category": "fix",
+          "title": "Pinned projects and task cards can be dragged again to reorder"
+        },
+        {
+          "id": "sidebar-selected-contrast",
+          "category": "fix",
+          "title": "In the light theme, the summary and status text of the selected task card are easier to read"
+        },
+        {
+          "id": "sidebar-collapsed-order",
+          "category": "fix",
+          "title": "With \"Auto priority\", the project order in the collapsed sidebar matches the expanded list"
+        },
+        {
+          "id": "share-image-with-images",
+          "category": "fix",
+          "title": "\"Share as image\" no longer drops images in the chat, and AI screenshots and generated images can be included"
+        },
+        {
+          "id": "md-search-highlight",
+          "category": "fix",
+          "title": "Searching within a Markdown file now highlights matches inside tables"
+        },
+        {
+          "id": "filebrowser-large-project",
+          "category": "fix",
+          "title": "Filtering in the file browser of very large projects (tens of thousands of files, long paths) no longer fails with \"file index failed\""
+        },
+        {
+          "id": "download-exdev",
+          "category": "fix",
+          "title": "On computers with file-encryption software, downloads no longer fail with \"download failed\""
+        },
+        {
+          "id": "file-tree-drop-overlay",
+          "category": "fix",
+          "title": "After dragging local files into the file tree to upload, the dashed drop overlay no longer stays on screen"
+        },
+        {
+          "id": "skillhub-folder-expand",
+          "category": "fix",
+          "title": "Expanding a Skill subfolder after switching back to the window no longer occasionally reports unauthorized"
+        },
+        {
+          "id": "error-banner-dismiss",
+          "category": "fix",
+          "title": "After dismissing or retrying an error banner, the same one no longer reappears after switching tasks or restarting"
+        },
+        {
+          "id": "stale-error-dot",
+          "category": "fix",
+          "title": "After a task is deleted, the Windows taskbar no longer keeps flashing or showing a badge for it"
+        }
+      ]
+    }
+  }
+}

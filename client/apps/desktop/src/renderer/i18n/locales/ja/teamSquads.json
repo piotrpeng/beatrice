@@ -1,0 +1,178 @@
+{
+  "handoff": {
+    "leaderDescription": "リーダーが各工程を割り当て、結果を受け取ります。",
+    "directDescription": "リーダーが作業を始め、メンバーが次の担当者に引き継ぎます。",
+    "mode": "協力方法",
+    "leader": "リーダーが調整",
+    "direct": "メンバーが直接引き継ぐ",
+    "saved": "協力方法を保存しました"
+  },
+  "page": {
+    "title": "スクワッド",
+    "new": "新しいスクワッド",
+    "scope": "範囲",
+    "empty": "スクワッドはまだありません",
+    "rowMenu": "{{name}} の操作",
+    "count_one": "{{count}} スクワッド",
+    "count_other": "{{count}} スクワッド",
+    "archivedEmpty": "アーカイブ済みのスクワッドはありません",
+    "mineEmpty": "まだスクワッドを作成していません",
+    "noMatch": "一致するスクワッドはありません",
+    "loadFailedTitle": "スクワッド一覧を読み込めません",
+    "emptyDescription": "デジタル社員とメンバーをスクワッドにまとめると、タスクをチーム全体に割り当てられます。"
+  },
+  "scope": {
+    "mine": "自分の",
+    "all": "すべて",
+    "archived": "アーカイブ済み"
+  },
+  "table": {
+    "name": "スクワッド",
+    "leader": "リーダー",
+    "members": "メンバー",
+    "creator": "作成者",
+    "created": "作成日時",
+    "memberCount_one": "{{count}} 名",
+    "memberCount_other": "{{count}} 名"
+  },
+  "archive": {
+    "action": "アーカイブ",
+    "title": "このスクワッドをアーカイブしますか？",
+    "description": "「{{name}}」はアーカイブされます。このスクワッドに割り当てられているタスクはリーダーに移管されます。この操作は取り消せません。ルーティングを戻したい場合は新しいスクワッドを作成してください。",
+    "confirm": "アーカイブ",
+    "success": "スクワッドをアーカイブしました"
+  },
+  "create": {
+    "title": "スクワッドを作成",
+    "avatar": "アバターを選択",
+    "name": "名前",
+    "namePlaceholder": "例: フロントエンドチーム",
+    "descriptionLabel": "説明",
+    "descriptionPlaceholder": "このスクワッドの役割を説明してください…",
+    "leader": "リーダー",
+    "leaderPlaceholder": "リーダーのデジタル社員を選択",
+    "noEmployees": "利用できるデジタル社員がいません。先に作成してください。",
+    "myEmployees": "自分のデジタル社員",
+    "spaceEmployees": "チームスペースのデジタル社員",
+    "submit": "スクワッドを作成",
+    "created": "スクワッドを作成しました",
+    "members": "メンバー（任意）",
+    "membersPlaceholder": "チームスペースのメンバーまたはデジタル社員を選択",
+    "memberFailed": "{{name}} をスクワッドに追加できませんでした: {{error}}"
+  },
+  "common": {
+    "cancel": "キャンセル",
+    "save": "保存"
+  },
+  "addMember": {
+    "title": "メンバーを追加",
+    "search": "メンバーまたはデジタル社員を検索…",
+    "members": "メンバー",
+    "employees": "デジタル社員",
+    "role": "役割（任意）",
+    "rolePlaceholder": "役割（任意）、例: レビュアー、フロントエンドリード",
+    "add": "追加"
+  },
+  "members": {
+    "title": "メンバー",
+    "count_other": "このスクワッドには {{count}} 名のメンバーがいます",
+    "add": "メンバーを追加",
+    "leader": "リーダー",
+    "roleEmpty": "役割を追加",
+    "rolePlaceholder": "役割（例: レビュアー）",
+    "roleLabel": "{{name}} の役割",
+    "moreIssues": "他 {{count}} 件",
+    "lastActive": "最終アクティブ {{time}}",
+    "makeLeader": "リーダーにする",
+    "remove": "スクワッドから削除",
+    "createEmployee": "新しいデジタル社員",
+    "menu": "{{name}} の操作",
+    "viewEmployee": "デジタル社員を表示",
+    "viewEmployeeOf": "{{name}} を表示",
+    "makeLeaderOf": "{{name}} をリーダーにする",
+    "removeOf": "{{name}} をスクワッドから削除"
+  },
+  "memberType": {
+    "employee": "デジタル社員",
+    "member": "メンバー"
+  },
+  "status": {
+    "working": "作業中",
+    "idle": "待機中",
+    "archived": "アーカイブ済み"
+  },
+  "detail": {
+    "notFound": "スクワッドが存在しないか、表示する権限がありません。",
+    "rename": "スクワッド名を変更",
+    "saved": "保存しました",
+    "archived": "アーカイブ済み",
+    "details": "詳細",
+    "leader": "リーダー",
+    "members": "メンバー",
+    "creator": "作成者",
+    "created": "作成日時",
+    "updated": "更新日時",
+    "description": "説明",
+    "descriptionEmpty": "説明を追加",
+    "descriptionPlaceholder": "このスクワッドの役割は？",
+    "changeAvatar": "アバターを変更",
+    "menu": "スクワッドの操作",
+    "archiveSquad": "スクワッドをアーカイブ",
+    "notFoundTitle": "スクワッドが見つかりません",
+    "loadFailedTitle": "スクワッドを読み込めません",
+    "backToList": "スクワッド一覧に戻る",
+    "copyToSpace": "チームスペースにコピー…"
+  },
+  "instructions": {
+    "placeholder": "例: 必ず失敗するテストを先に書く。コミットは小さく分割する。",
+    "unsaved": "未保存の変更があります",
+    "title": "指示",
+    "edit": "編集",
+    "expand": "すべて表示",
+    "collapse": "折りたたむ",
+    "hint": "リーダーはタスクを分解・割り当てる際にここのルールに従います。",
+    "write": "指示を書く",
+    "none": "指示はまだありません",
+    "dialogTitle": "指示を編集"
+  },
+  "toasts": {
+    "memberAdded": "メンバーを追加しました",
+    "memberRemoved": "メンバーを削除しました",
+    "roleUpdated": "役割を更新しました",
+    "leaderUpdated": "リーダーを更新しました",
+    "instructionsSaved": "指示を保存しました"
+  },
+  "discard": {
+    "title": "未保存の変更を破棄しますか？",
+    "description": "閉じると、指示への変更は保存されません。",
+    "confirm": "破棄",
+    "keep": "編集を続ける"
+  },
+  "errors": {
+    "generic": "エラーが発生しました。もう一度お試しください。",
+    "team_squad_name_required": "名前は必須です。",
+    "team_squad_leader_required": "リーダーを選択してください。",
+    "team_squad_employee_invalid": "このデジタル社員は利用できません（アーカイブ済み、またはこのチームスペースに属していません）。",
+    "team_squad_employee_forbidden": "アクセス権のあるデジタル社員のみ追加できます。",
+    "team_squad_manage_forbidden": "スクワッドの作成者、またはチームスペースの owner / admin のみ管理できます。",
+    "team_squad_archived": "このスクワッドはアーカイブされています。",
+    "team_squad_member_exists": "すでにこのスクワッドに所属しています。",
+    "team_squad_member_invalid": "このメンバーはこのチームスペースに属していません。",
+    "team_squad_remove_leader": "リーダーは削除できません。先に他のメンバーをリーダーにしてください。",
+    "team_squad_not_found": "スクワッドが見つかりません。"
+  },
+  "delete": {
+    "action": "削除",
+    "title": "このスクワッドを削除しますか？",
+    "description": "「{{name}}」は完全に削除され、「アーカイブ済み」にも表示されなくなります。未アーカイブの場合は、担当中の Issueを先にリーダーへ引き継ぎます。元に戻せません。",
+    "confirm": "削除",
+    "success": "スクワッドを削除しました"
+  },
+  "work": {
+    "title": "最近の作業",
+    "viewAll": "すべて表示",
+    "collapse": "折りたたむ",
+    "empty": "このスクワッドに割り当てられたタスクはまだありません",
+    "create": "新しいタスク"
+  }
+}

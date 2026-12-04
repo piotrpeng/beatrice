@@ -1,0 +1,316 @@
+{
+  "page": {
+    "title": "受信トレイ"
+  },
+  "menu": {
+    "compact": "コンパクト表示",
+    "archive_all_confirmation": "このチームスペースの受信箱にある通知をすべてアーカイブします。",
+    "more": "受信トレイの操作",
+    "view_snoozed": "スヌーズ中を表示",
+    "view_archived": "アーカイブ済みを表示",
+    "mark_all_read": "すべて既読にする",
+    "archive_all": "すべてアーカイブ",
+    "archive_all_read": "既読をすべてアーカイブ",
+    "archive_completed": "完了したタスクの通知をアーカイブ"
+  },
+  "filters": {
+    "received_dates": "受信日時",
+    "received": {
+      "today": "今日",
+      "last_7_days": "過去7日間",
+      "last_30_days": "過去30日間"
+    },
+    "agents_working": "デジタル従業員が稼働中",
+    "excludeSelected": "選択した値を除外",
+    "typeGroups": {
+      "mention": "メンション",
+      "comment": "コメント",
+      "assign": "割り当て",
+      "review": "レビュー",
+      "change": "タスクの変更",
+      "run": "実行",
+      "system": "システム"
+    },
+    "tooltip": "受信トレイを絞り込む",
+    "unread_only": "未読のみ",
+    "no_agents_working": "作業中のデジタル社員なし",
+    "status": "ステータス",
+    "priority": "優先度",
+    "from": "送信者",
+    "clear": "絞り込みを解除",
+    "empty": "条件に一致する通知はありません",
+    "types": "通知の種類",
+    "projects": "プロジェクト",
+    "assignees": "担当者",
+    "labels": "ラベル",
+    "due_dates": "期限",
+    "none": "なし",
+    "dates": {
+      "none": "期限なし",
+      "overdue": "期限切れ",
+      "today": "今日",
+      "next_week": "7 日以内"
+    }
+  },
+  "context_menu": {
+    "unsubscribe_archive": "購読を解除してアーカイブ",
+    "open": "開く",
+    "mark_read": "既読にする",
+    "mark_unread": "未読にする",
+    "archive": "アーカイブ",
+    "unarchive": "アーカイブを解除"
+  },
+  "list": {
+    "back_to_inbox": "受信箱に戻る",
+    "empty": "通知はありません",
+    "archived_title": "アーカイブ済み",
+    "archived_empty": "アーカイブ済みの通知はありません",
+    "archive_tooltip": "アーカイブ",
+    "unarchive_tooltip": "アーカイブを解除",
+    "actions_aria": "通知の操作",
+    "system": "システム",
+    "time": {
+      "just_now": "たった今",
+      "minutes": "{{count}} 分",
+      "hours": "{{count}} 時間",
+      "days": "{{count}} 日"
+    },
+    "notification_settings": "通知設定",
+    "failed_badge": "実行失敗",
+    "unread": "未読",
+    "load_more": "さらに読み込む",
+    "loading_more": "読み込み中…",
+    "retry": "再試行",
+    "activity_running": "作業中",
+    "activity_queued": "待機中"
+  },
+  "detail": {
+    "archived_triggered": "デジタル従業員の起動後にアーカイブしました",
+    "archived_terminal": "ステータスの変更後にアーカイブしました",
+    "next_notification": "次の通知",
+    "select_prompt": "通知を選択して詳細を表示",
+    "open_issue": "タスクを開く",
+    "open_goal": "目標ページで開く",
+    "retry_with_context": "コンテキストを保ったまま再試行",
+    "original_input": "元の入力",
+    "edit_advanced": "詳細フォームで編集"
+  },
+  "types": {
+    "issue_assigned": "割り当てられました",
+    "issue_subscribed": "購読しました",
+    "unassigned": "割り当て解除",
+    "assignee_changed": "担当者が変更されました",
+    "status_changed": "ステータスが変更されました",
+    "priority_changed": "優先度が変更されました",
+    "start_date_changed": "開始日が変更されました",
+    "due_date_changed": "期限が変更されました",
+    "new_comment": "新しいコメント",
+    "mentioned": "あなたをメンション",
+    "review_requested": "レビュー依頼",
+    "task_completed": "実行完了",
+    "task_failed": "実行失敗",
+    "agent_blocked": "デジタル社員が停止中",
+    "agent_completed": "デジタル社員が完了",
+    "reaction_added": "リアクション",
+    "quick_create_done": "デジタル社員で作成",
+    "quick_create_failed": "デジタル社員での作成に失敗",
+    "quick_create_unconfirmed": "作成結果を確認できません",
+    "autopilot_paused": "オートメーション一時停止",
+    "autopilot_quota_exceeded": "オートメーションの実行回数を使い切りました",
+    "children_done": "サブタスクがすべて終了",
+    "unblock_resolved": "前提タスクがすべて終了しました",
+    "unblock_request": "あなたの対応待ち",
+    "quota_warning": "5 時間クォータが残りわずかです",
+    "quota_exhausted": "5 時間クォータを使い切りました",
+    "handoff_stalled": "引き継ぎ後も進んでいません",
+    "goal_paused": "目標が一時停止",
+    "goal_achieved": "目標を達成しました",
+    "goal_digest": "目標の日次進捗",
+    "goal_budget_warning": "目標の予算が尽きそうです",
+    "agent_hop_limit": "デジタル社員同士の呼び出しを停止",
+    "issue_created": "タスクを作成しました",
+    "snooze_due": "スヌーズの期限が来ました"
+  },
+  "labels": {
+    "set_status_to": "ステータスを変更:",
+    "set_priority_to": "優先度を変更:",
+    "assigned_to": "{{name}} に割り当て",
+    "removed_assignee": "担当者を解除",
+    "reassigned_to": "担当者を {{name}} に変更",
+    "set_start_date_to": "開始日を {{date}} に設定",
+    "removed_start_date": "開始日を削除",
+    "set_due_date_to": "期限を {{date}} に設定",
+    "removed_due_date": "期限を削除",
+    "reacted_to_comment": "あなたのコメントに {{emoji}} でリアクション",
+    "reacted_to_issue": "あなたのタスクに {{emoji}} でリアクション",
+    "children_done_stage": "ステージ {{stage}} のサブタスクがすべて終了",
+    "children_done_total": "{{total}} 件のサブタスクがすべて終了",
+    "children_done_stage_total": "ステージ {{stage}} の {{total}} 件のサブタスクがすべて終了",
+    "unblock_request": "対応待ち：{{ask}}",
+    "quota_warning": "{{appName}} の 5 時間クォータを {{pct}}% 使用済み、{{time}} にリセット",
+    "quota_warning_soon": "{{appName}} の 5 時間クォータを {{pct}}% 使用済み",
+    "quota_exhausted": "{{appName}} の 5 時間クォータを使い切りました、{{time}} にリセット",
+    "quota_exhausted_soon": "{{appName}} の 5 時間クォータを使い切りました、まもなくリセット",
+    "goal_paused": {
+      "budget": "トークン上限に到達",
+      "deadline": "期限超過",
+      "protected_paths": "変更禁止ファイルを変更",
+      "question": "AI 社員の質問",
+      "escalated": "いくつかの方法を試しても進展がありません",
+      "stop_condition": "停止条件に該当",
+      "evaluation_capped": "評価が連続で不合格",
+      "done_when_missing": "達成条件が未設定",
+      "installed": "テンプレートから導入済み",
+      "manual": "手動で一時停止",
+      "owner_unavailable": "担当者を実行できない",
+      "runs_failed": "実行が続けて起動できない"
+    }
+  },
+  "priorities": {
+    "urgent": "緊急",
+    "high": "高",
+    "medium": "中",
+    "low": "低",
+    "none": "優先度なし"
+  },
+  "errors": {
+    "mark_read_failed": "既読にできませんでした",
+    "mark_unread_failed": "未読にできませんでした",
+    "archive_failed": "アーカイブできませんでした",
+    "unarchive_failed": "アーカイブを解除できませんでした",
+    "mark_all_read_failed": "すべて既読にできませんでした",
+    "archive_all_failed": "すべてアーカイブできませんでした",
+    "archive_all_read_failed": "既読をアーカイブできませんでした",
+    "archive_completed_failed": "完了分をアーカイブできませんでした",
+    "archived_load_failed": "アーカイブ済み通知を読み込めませんでした",
+    "source_context_retry_failed": "元のコンテキストで再試行できませんでした",
+    "source_context_retry_unavailable": "このコンテキストはもう再試行できません。ソースのコメントからやり直してください。",
+    "load_failed": "通知を読み込めませんでした"
+  },
+  "subscribe": {
+    "key_updates": "重要な更新のみ",
+    "key_updates_hint": "メンション、参加したスレッドへの返信、有効にしている引き継ぎ時のステータス通知を受け取ります。",
+    "follow_all": "すべてのアクティビティを受け取る",
+    "change_default": "デフォルト設定を変更",
+    "viaProject": "プロジェクト経由で購読中",
+    "projectUnsubscribeHint": "解除は現在のタスクにのみ適用されます。",
+    "subscribe": "購読",
+    "unsubscribe": "購読解除",
+    "unsubscribe_this": "このタスクの購読を解除",
+    "unsubscribe_subtree": "このタスクとサブタスクの購読を解除",
+    "unsubscribe_subtree_succeeded": "このタスクとサブタスクの購読を解除しました。",
+    "failed": "購読を更新できませんでした",
+    "subscribers": "購読者",
+    "add_placeholder": "購読者を変更…",
+    "members_group": "メンバー",
+    "employees_group": "デジタル社員"
+  },
+  "settings": {
+    "others_issues": {
+      "label": "他の人のタスク",
+      "description": "他の人に割り当てられたタスクを自動で購読した場合に受け取る更新を選びます。",
+      "key_updates": "重要な更新のみ",
+      "all": "すべてのアクティビティ"
+    },
+    "leaving": {
+      "auto_archive_agent_trigger": "エージェントの起動後にアーカイブ",
+      "agent_trigger_description": "デジタル従業員の起動に成功したら、タスクの通知をアーカイブします。",
+      "title": "受信トレイから移動",
+      "auto_archive": "自分が完了したタスクを自動でアーカイブ",
+      "description": "タスクを完了またはキャンセルすると、そのタスクの自分宛て通知をアーカイブします。"
+    },
+    "title": "受信トレイの通知",
+    "failed": "通知設定を更新できませんでした",
+    "groups": {
+      "squad_handoffs": {
+        "label": "チーム内の引き継ぎコメント",
+        "description": "デジタル従業員が作業を引き継いだときに通知します。直接メンションは別に設定できます。"
+      },
+      "assignments": {
+        "label": "割り当て",
+        "description": "タスクに割り当てられた、または解除されたとき"
+      },
+      "status_changes": {
+        "label": "ステータス変更",
+        "description": "購読中のタスクのステータスが変わったとき"
+      },
+      "comments": {
+        "label": "コメント",
+        "description": "購読中のタスクに新しいコメントがあったとき"
+      },
+      "mentions": {
+        "label": "メンション",
+        "description": "誰かがあなたを @ したとき（@all と @スクワッドを含む）"
+      },
+      "updates": {
+        "label": "優先度と日付",
+        "description": "購読中のタスクの優先度・開始日・期限が変わったとき"
+      },
+      "agent_activity": {
+        "label": "デジタル社員の活動",
+        "description": "デジタル社員の実行が失敗したとき"
+      },
+      "reactions": {
+        "label": "リアクション",
+        "description": "あなたのタスクやコメントにリアクションが付いたとき"
+      },
+      "new_issues": {
+        "label": "新しいタスク",
+        "description": "購読中のプロジェクトにタスクが追加されたときやデジタル社員が代わりに作成したとき"
+      },
+      "chat_replies": {
+        "label": "チャットの返信",
+        "description": "チームチャットでデジタル社員から返信があったときに通知する"
+      }
+    },
+    "system": {
+      "title": "デスクトップ通知",
+      "label": "コーナーキャラクターを表示"
+    }
+  },
+  "toast": {
+    "unsubscribed_archived": "購読を解除してアーカイブしました",
+    "archived": "アーカイブしました。「アーカイブ済み」から戻せます",
+    "undo": "元に戻す",
+    "source_context_retry_started": "元のコンテキストで再試行を開始しました"
+  },
+  "failure": {
+    "model_api": "モデルサービスのエラー",
+    "rate_limit": "モデル呼び出しが制限されました",
+    "quota": "モデルの利用枠が不足しています。管理者にチャージかモデルグループの変更を依頼してください",
+    "auth": "認証に失敗しました。資格情報を確認してください",
+    "repo": "リポジトリを取得できませんでした",
+    "timeout": "実行がタイムアウトしました",
+    "generic": "実行に失敗しました。詳細はタスクのアクティビティへ",
+    "window": "{{appName}} の 5 時間クォータを使い切りました、{{time}} にリセット",
+    "window_soon": "{{appName}} の 5 時間クォータを使い切りました、まもなくリセット"
+  },
+  "snooze": {
+    "updatesWhileAway": "スヌーズ中の更新 {{count}} 件",
+    "action": "スヌーズ",
+    "change": "スヌーズ日時を変更",
+    "return_now": "今すぐ受信箱に戻す",
+    "one_hour": "1 時間",
+    "three_hours": "3 時間",
+    "one_day": "1 日",
+    "three_days": "3 日",
+    "one_week": "1 週間",
+    "custom": "日時を選択",
+    "view": "スヌーズ済み",
+    "empty": "スヌーズした通知はありません",
+    "snoozed": "通知をスヌーズしました",
+    "returned": "受信箱に戻しました",
+    "failed": "スヌーズ日時を更新できませんでした",
+    "cancel": "キャンセル",
+    "save": "保存"
+  },
+  "project_subscription": {
+    "subscribe": "すべてのタスクを購読",
+    "subscribe_hint": "このプロジェクトの既存タスクと今後追加されるタスクの更新通知を受け取ります。",
+    "unsubscribe": "プロジェクトの購読を解除",
+    "unsubscribe_hint": "個別に購読しているタスクの通知は引き続き届きます。",
+    "retry": "プロジェクトの購読を再読み込み",
+    "failed": "プロジェクトの購読を更新できませんでした"
+  },
+  "chat_reply": "チームチャットに新しい返信があります"
+}

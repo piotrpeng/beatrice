@@ -1,0 +1,40 @@
+/**
+ * NdjsonLineDecoder 单测:chunk 任意切分、UTF-8 多字节断字、坏行容错、
+ * 单次 push 多帧的游标扫描。
+ */
+
+import { describe, expect, it } from 'vitest';
+
+import { NdjsonLineDecoder, encodeNdjsonFrame } from '../src/fileservice/codec.js';
+
+describe('NdjsonLineDecoder', () => {
+  it('reassembles frames across arbitrary chunk boundaries', () => {
+    const dec = new NdjsonLineDecoder();
+    const wire = encodeNdjsonFrame({ id: 1, ok: true, result: { hello: 'world' } });
+    const out: unknown[] = [];
+    for (const ch of wire) out.push(...dec.push(ch));
+    expect(out).toEqual([{ id: 1, ok: true, result: { hello: 'world' } }]);
+  });
+
+  it('holds split multi-byte UTF-8 sequences across Buffer pushes', () => {
+    const dec = new NdjsonLineDecoder();
+    const wire = Buffer.from(encodeNdjsonFrame({ text: '中文😀内容' }), 'utf8');
+    const cut = 9;
+    const out = [...dec.push(wire.subarray(0, cut)), ...dec.push(wire.subarray(cut))];
+    expect(out).toEqual([{ text: '中文😀内容' }]);
+  });
+
+  it('reports corrupt lines and keeps decoding subsequent frames', () => {
+    const corrupt: string[] = [];
+    const dec = new NdjsonLineDecoder({ onCorruptLine: (line) => corrupt.push(line) });
+    expect(dec.push('not-json\n{"ok":1}\n')).toEqual([{ ok: 1 }]);
+    expect(corrupt).toEqual(['not-json']);
+  });
+
+  it('decodes many frames in one push and keeps the trailing partial for the next push', () => {
+    const dec = new NdjsonLineDecoder();
+    const wire = Array.from({ length: 500 }, (_, i) => `{"i":${i}}`).join('\n') + '\n{"partial":';
+    expect(dec.push(wire)).toHaveLength(500);
+    expect(dec.push('1}\n')).toEqual([{ partial: 1 }]);
+  });
+});

@@ -1,0 +1,24 @@
+# Modified by the Kwork project.
+# Dependabot:只开 GitHub Actions 与 bun 生态的每周巡检。
+# workspace 依赖统一由根 bun.lock 锁定,bun 生态指向仓库根即可——npm 生态只认
+# package-lock.json / yarn.lock / pnpm-lock.yaml,本仓一个都没有,挂上去是空转。
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - '*'
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      bun-minor-patch:
+        update-types:
+          - minor
+          - patch

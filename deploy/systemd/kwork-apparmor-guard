@@ -1,0 +1,33 @@
+#!/bin/sh
+# Disable the host AppArmor profile that intercepts bwrap children.
+# Container apparmor=unconfined does not stop unpriv_bwrap from denying setgid.
+set -eu
+
+PROFILE_NAME="bwrap-userns-restrict"
+PROFILE="/etc/apparmor.d/${PROFILE_NAME}"
+DISABLE_DIR="/etc/apparmor.d/disable"
+DISABLE_LINK="${DISABLE_DIR}/${PROFILE_NAME}"
+PARSER="${APPARMOR_PARSER:-apparmor_parser}"
+
+if [ ! -e "$PROFILE" ]; then
+  echo "kwork-apparmor-guard: ${PROFILE} not present"
+  exit 0
+fi
+
+mkdir -p "$DISABLE_DIR"
+if [ ! -L "$DISABLE_LINK" ]; then
+  ln -sfn "$PROFILE" "$DISABLE_LINK"
+fi
+
+if command -v "$PARSER" >/dev/null 2>&1; then
+  "$PARSER" -R "$PROFILE" 2>/dev/null || true
+fi
+
+if [ -r /sys/kernel/security/apparmor/profiles ]; then
+  if grep -E "(^|/)(unpriv_bwrap|${PROFILE_NAME}) " /sys/kernel/security/apparmor/profiles | grep -q "(enforce)"; then
+    echo "kwork-apparmor-guard: ${PROFILE_NAME} still enforcing" >&2
+    exit 1
+  fi
+fi
+
+echo "kwork-apparmor-guard: sandbox-ok"

@@ -1,0 +1,259 @@
+# Multi-node development topology
+#
+#   Control Plane: http://<AWB_LAB_HOST>:8787/admin/
+#   Execution A:   http://<AWB_LAB_HOST>:8789
+#   Execution B:   http://<AWB_LAB_HOST>:8790
+#
+# AWB_LAB_HOST 是「桌面客户端访问这套 lab 用的地址」,不是容器内部地址。
+# 本机 lab 用默认 127.0.0.1;lab 跑在远程测试机上时,在 .env.lab 里设成那台机器的
+# 可达地址(例如 192.0.2.11),否则 CP 下发给客户端的节点 public_url 会指向
+# 127.0.0.1 —— 客户端直连节点(cc-mgr / fs/watch),那样必然连不上。
+#
+# Node credentials are development bootstrap values. Register the same values in
+# the Control Plane before starting nodes.
+
+x-mysql-env: &mysql-env
+  AWB_MYSQL_HOST: ${AWB_MYSQL_HOST:-192.0.2.16}
+  AWB_MYSQL_PORT: ${AWB_MYSQL_PORT:-3306}
+  AWB_MYSQL_SSL_CA: /kwork-mysql-ca
+  AWB_MYSQL_SSL_VERIFY_CERT: "true"
+  AWB_MYSQL_USER: ${AWB_MYSQL_USER:-awb}
+  AWB_MYSQL_PASSWORD: ${AWB_MYSQL_PASSWORD:-awbpass}
+  AWB_MYSQL_CREATE_DATABASE: "true"
+
+# lab 的对象存储：控制面的附件、安装包、节点升级包、头像都存这里。
+# 生产用运维现有的 MinIO，只填这几项连接信息（见 docs/ops/部署手册-生产-CP.md）。
+x-object-store-env: &object-store-env
+  AWB_OBJECT_STORE_ENDPOINT: ${AWB_OBJECT_STORE_ENDPOINT:-192.0.2.16:9000}
+  AWB_OBJECT_STORE_ACCESS_KEY: ${AWB_OBJECT_STORE_ACCESS_KEY:-kwork-lab}
+  AWB_OBJECT_STORE_SECRET_KEY: ${AWB_OBJECT_STORE_SECRET_KEY:-kwork-lab-secret}
+  AWB_OBJECT_STORE_BUCKET: ${AWB_OBJECT_STORE_BUCKET:-kwork-lab}
+  AWB_OBJECT_STORE_SECURE: "false"
+
+x-node-env: &node-env
+  <<: *mysql-env
+  AWB_ROLE: execution-node
+  AWB_OBJECT_STORE_ACCESS_KEY: ""
+  AWB_OBJECT_STORE_SECRET_KEY: ""
+  AWB_CONTROL_PLANE_URL: http://control-plane:8788
+  AWB_TOKEN_SIGNING_PUBLIC_KEY: /keys/node-token.pub
+  AWB_CC_MGR_BUNDLE: /opt/awb/cc-mgr/cc-mgr.mjs
+  AWB_CC_MGR_ENABLED: "true"
+  AWB_ISOLATION_SANDBOX: bwrap
+
+# 容器 stdout 轮转。默认 json-file driver 不限大小，长期跑会把宿主盘吃满；
+# 32MB x 5 与进程日志文件（awb_common.logging_setup）同一量级，够排障。
+# 进程日志另有 <data_dir>/logs/<role>.log（挂 /data volume，重建后仍在），
+# 这里只管 `docker logs` 读到的那份。
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "32m"
+    max-file: "5"
+
+services:
+  # 验收用的假模型（acceptance/fake_model）：带 ACC-FAKE 指令的请求按脚本回话，其余转给 .env.lab 里的真网关。
+  # 管理端的网关地址指向它（http://fake-model:3000），由 lab_deploy.sh 每次部署时设好。脚本挂进来，lab_deploy.sh 每次重启它。
+  fake-model:
+    image: python:3.11-slim-bookworm
+    container_name: kwork-fake-model
+    logging: *default-logging
+    command: ["python3", "-u", "/app/fake_model.py"]
+    environment:
+      FAKE_MODEL_UPSTREAM: ${ANTHROPIC_BASE_URL:?.env.lab 里要设 ANTHROPIC_BASE_URL（真网关）}
+      # 排查时在 .env.lab 里设 FAKE_MODEL_DUMP=/dump，模型请求原样存到宿主 /tmp/fake-model-dump
+      FAKE_MODEL_DUMP: ${FAKE_MODEL_DUMP:-}
+    volumes:
+      - ../../acceptance/fake_model:/app:ro
+      - /tmp/fake-model-dump:/dump
+
+  control-plane:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+      target: control-plane
+      args:
+        DEBIAN_MIRROR: ${AWB_BUILD_DEBIAN_MIRROR:-https://mirrors.ustc.edu.cn}
+        PYTHON_PACKAGE_INDEX: ${AWB_BUILD_PYTHON_INDEX:-https://mirrors.aliyun.com/pypi/simple/}
+        AWB_SERVER_VERSION: 0.0.0-lab
+    image: kwork-control-plane:lab
+    logging: *default-logging
+    container_name: kwork-control-plane
+    environment:
+      <<: [*mysql-env, *object-store-env]
+      AWB_ROLE: control-plane
+      AWB_MYSQL_DATABASE: kwork_control
+      AWB_CONTROL_MYSQL_DATABASE: kwork_control
+      AWB_DATA_DIR: /data
+      AWB_ADMIN_TOKEN: ${AWB_ADMIN_TOKEN:-admin-docker-token}
+      AWB_PUBLIC_BASE_URL: http://${AWB_LAB_HOST:-127.0.0.1}:8787
+      AWB_TOKEN_SIGNING_PRIVATE_KEY: /data/signing/node-token.key
+      AWB_TOKEN_SIGNING_PUBLIC_KEY: /data/signing/node-token.pub
+      # 聊天工具渠道（ADR-0043）：打开验收用的测试渠道（钉钉、泛微在管理端按平台打开）
+      AWB_CHANNEL_TEST: "1"
+      # 节点升级：lab 用自己的一对测试签名密钥（私钥在 acceptance/lab/，只给验收用例签假镜像）。
+      AWB_UPGRADER_TOKEN: ${AWB_UPGRADER_TOKEN:-upgrader-lab-token}
+      AWB_RELEASE_SIGNING_PUBLIC_KEY: /lab-upgrader/release-signing-lab.pub
+      AWB_BOOTSTRAP_NODES_JSON: >-
+        [{"node_id":"node_a","name":"节点 A","public_url":"http://${AWB_LAB_HOST:-127.0.0.1}:8789","credential":"${AWB_NODE_A_CREDENTIAL:-node-a-dev-credential}"},{"node_id":"node_b","name":"节点 B","public_url":"http://${AWB_LAB_HOST:-127.0.0.1}:8790","credential":"${AWB_NODE_B_CREDENTIAL:-node-b-dev-credential}"}]
+    configs: [kwork-mysql-ca]
+    volumes:
+      - kwork-control-data:/data
+      - kwork-signing-keys:/data/signing
+      - ./lab-upgrader/release-signing-lab.pub:/lab-upgrader/release-signing-lab.pub:ro
+    ports:
+      - "8787:8788"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8788/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 18
+      start_period: 20s
+
+  execution-node-a:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+      target: execution-node
+      # 镜像里的 Claude Code / codex 与引擎更新走同一个 npm 源；测试机外网慢，.env.lab 指内网镜像。
+      args:
+        DEBIAN_MIRROR: ${AWB_BUILD_DEBIAN_MIRROR:-https://mirrors.ustc.edu.cn}
+        PYTHON_PACKAGE_INDEX: ${AWB_BUILD_PYTHON_INDEX:-https://mirrors.aliyun.com/pypi/simple/}
+        AWB_SERVER_VERSION: 0.0.0-lab
+        NPM_REGISTRY: ${AWB_ENGINE_NPM_REGISTRY:-https://registry.npmmirror.com}
+        OBSCURA_RELEASE_BASE: ${AWB_BUILD_OBSCURA_RELEASE_BASE:-https://ghfast.top/https://github.com/h4ckf0r0day/obscura/releases/download}
+    image: kwork-execution-node:lab
+    container_name: kwork-node-a
+    logging: *default-logging
+    depends_on:
+      control-plane:
+        condition: service_healthy
+      fake-model:
+        condition: service_started
+    env_file:
+      - .env.lab
+    environment:
+      <<: *node-env
+      AWB_MYSQL_DATABASE: kwork_node_a
+      AWB_DATA_DIR: /data
+      AWB_NODE_ID: node_a
+      AWB_NODE_NAME: 节点 A
+      AWB_NODE_PUBLIC_URL: http://${AWB_LAB_HOST:-127.0.0.1}:8789
+      AWB_NODE_MANAGEMENT_URL: http://execution-node-a:8788
+      AWB_NODE_CREDENTIAL: ${AWB_NODE_A_CREDENTIAL:-node-a-dev-credential}
+    configs: [kwork-mysql-ca]
+    volumes:
+      - kwork-node-a-data:/data
+      - kwork-signing-keys:/keys:ro
+      # Codex 订阅：测试机宿主 devops 的 codex login 整目录读写挂入（续期要写回 auth.json）。
+      # 只挂节点 A：两个节点同时续期同一份登录会互相作废 refresh token。
+      - ${HOME}/.codex:/codex-login
+    ports:
+      - "8789:8788"
+    # SYS_PTRACE：资源快照要读 operator 进程的 /proc/<pid>/smaps_rollup（PSS 口径）。
+    cap_add: [SYS_ADMIN, SYS_PTRACE]
+    security_opt: [seccomp=unconfined, apparmor=unconfined]
+    init: true
+    # 内存硬上限、关掉容器 swap：lab 跟生产 Node 02 同机，压测把内存吃光也只在本容器里 OOM。
+    mem_limit: 4g
+    memswap_limit: 4g
+    pids_limit: 4096
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8788/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 18
+      start_period: 40s
+
+  execution-node-b:
+    image: kwork-execution-node:lab
+    container_name: kwork-node-b
+    logging: *default-logging
+    depends_on:
+      control-plane:
+        condition: service_healthy
+      fake-model:
+        condition: service_started
+    env_file:
+      - .env.lab
+    environment:
+      <<: *node-env
+      AWB_MYSQL_DATABASE: kwork_node_b
+      AWB_DATA_DIR: /data
+      AWB_NODE_ID: node_b
+      AWB_NODE_NAME: 节点 B
+      AWB_NODE_PUBLIC_URL: http://${AWB_LAB_HOST:-127.0.0.1}:8790
+      AWB_NODE_MANAGEMENT_URL: http://execution-node-b:8788
+      AWB_NODE_CREDENTIAL: ${AWB_NODE_B_CREDENTIAL:-node-b-dev-credential}
+    configs: [kwork-mysql-ca]
+    volumes:
+      - kwork-node-b-data:/data
+      - kwork-signing-keys:/keys:ro
+    ports:
+      - "8790:8788"
+    # SYS_PTRACE：资源快照要读 operator 进程的 /proc/<pid>/smaps_rollup（PSS 口径）。
+    cap_add: [SYS_ADMIN, SYS_PTRACE]
+    security_opt: [seccomp=unconfined, apparmor=unconfined]
+    init: true
+    # 内存硬上限、关掉容器 swap：lab 跟生产 Node 02 同机，压测把内存吃光也只在本容器里 OOM。
+    mem_limit: 2g
+    memswap_limit: 2g
+    pids_limit: 4096
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8788/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 18
+      start_period: 40s
+
+  # Node 升级执行器，和 CP 同一个镜像。lab 里它只连下面的假靶机，不碰真节点容器。
+  node-upgrader:
+    image: kwork-control-plane:lab
+    container_name: kwork-node-upgrader
+    logging: *default-logging
+    depends_on:
+      control-plane:
+        condition: service_healthy
+      node-upgrade-target:
+        condition: service_healthy
+    environment:
+      AWB_ROLE: node-upgrader
+      AWB_CONTROL_PLANE_URL: http://control-plane:8788
+      AWB_UPGRADER_TOKEN: ${AWB_UPGRADER_TOKEN:-upgrader-lab-token}
+      AWB_RELEASE_SIGNING_PUBLIC_KEY: /lab-upgrader/release-signing-lab.pub
+      AWB_UPGRADER_DIR: /upgrader
+    volumes:
+      - kwork-upgrader-ssh:/upgrader:ro
+      - kwork-node-upgrader-data:/data
+      - ./lab-upgrader/release-signing-lab.pub:/lab-upgrader/release-signing-lab.pub:ro
+
+  # 执行器的 SSH 靶机：inventory 里的 node_a / node_b 都指向它，docker 是只记账的假命令。
+  node-upgrade-target:
+    build:
+      context: .
+      dockerfile: Dockerfile.upgrade-target-lab
+      args:
+        DEBIAN_MIRROR: ${AWB_BUILD_DEBIAN_MIRROR:-https://mirrors.ustc.edu.cn}
+    image: kwork-node-upgrade-target:lab
+    container_name: kwork-node-upgrade-target
+    logging: *default-logging
+    volumes:
+      - kwork-upgrader-ssh:/upgrader
+    healthcheck:
+      test: ["CMD", "bash", "-c", "test -f /upgrader/inventory.ini && echo > /dev/tcp/127.0.0.1/22"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  kwork-upgrader-ssh:
+  kwork-node-upgrader-data:
+  kwork-control-data:
+  kwork-node-a-data:
+  kwork-node-b-data:
+  kwork-signing-keys:
+
+configs:
+  kwork-mysql-ca:
+    file: ${AWB_LAB_MYSQL_CA_FILE:-${HOME}/kwork-lab/mysql-224-ca.pem}

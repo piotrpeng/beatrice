@@ -1,0 +1,169 @@
+{
+  "page": {
+    "title": "使用量",
+    "refresh": "更新",
+    "range": "期間",
+    "project": "プロジェクト",
+    "allProjects": "すべてのプロジェクト",
+    "clearProject": "プロジェクトの絞り込みを解除",
+    "timezoneUpdated": "{{tz}} · {{time}} 更新"
+  },
+  "tabs": {
+    "usage": "概要",
+    "errors": "エラー"
+  },
+  "range": {
+    "days": "{{count}} 日"
+  },
+  "kpi": {
+    "cost": "コスト · {{count}} 日",
+    "tokens": "Tokens · {{count}} 日",
+    "tokensHint": "入力 {{input}} · 出力 {{output}}",
+    "time": "実行時間 · {{count}} 日",
+    "timeHint": "{{runs}} 回の実行",
+    "runs": "実行 · {{count}} 日",
+    "runsHint": "失敗 {{failed}} · {{issues}} タスク",
+    "title": "合計",
+    "unpriced": "料金未設定",
+    "unpricedHint": "使用したモデルに単価が設定されていないため、コストは 0 として計算されます。代わりに Tokens と実行時間を確認してください。"
+  },
+  "trend": {
+    "title": "推移",
+    "grain": "集計単位",
+    "metric": "指標",
+    "daily": "日別",
+    "weekly": "週別",
+    "cost": "コスト",
+    "tokens": "Tokens",
+    "time": "時間",
+    "runs": "実行",
+    "series": {
+      "completed": "成功",
+      "failed": "失敗",
+      "cancelled": "停止"
+    },
+    "empty": {
+      "cost": "この期間の費用記録はありません",
+      "tokens": "この期間の Tokens 記録はありません",
+      "time": "この期間の実行時間の記録はありません",
+      "runs": "この期間の実行はありません"
+    }
+  },
+  "leaderboard": {
+    "squads": "チームの使用量",
+    "squad": "チーム",
+    "title": "デジタル社員別",
+    "empty": "この期間に実行はありません。",
+    "employee": "デジタル社員",
+    "cost": "コスト",
+    "tokens": "Tokens",
+    "time": "実行時間",
+    "runs": "実行",
+    "restricted": "制限されたデジタル社員",
+    "deleted": "削除済みのデジタル社員",
+    "archived": "アーカイブ済み",
+    "failed": "失敗",
+    "openEmployee": "AI 社員の詳細を開く",
+    "relative": "相対使用量",
+    "sortLabel": "比較指標",
+    "showAll": "すべて表示",
+    "showLess": "折りたたむ",
+    "countHint": "{{visible}} / {{total}} 人のデジタル社員を表示"
+  },
+  "empty": {
+    "title": "まだ使用量がありません",
+    "projectTitle": "選択した期間、このプロジェクトでの実行はありません",
+    "projectBody": "期間を変えるか、「すべてのプロジェクト」に戻ってワークスペース全体を確認してください。"
+  },
+  "errors": {
+    "failed": "失敗した実行 · {{count}} 日",
+    "failedHint": "完了した実行 {{total}} 回のうち",
+    "rate": "失敗率",
+    "affected": "影響を受けたデジタル社員 · {{count}} 日",
+    "affectedHint": "最多：{{name}} · {{count}} 回",
+    "trend": "失敗した実行の推移",
+    "byReason": "原因別",
+    "byEmployee": "デジタル社員別",
+    "none": "この期間に失敗はありません。",
+    "colReason": "原因",
+    "colFailed": "失敗",
+    "colRuns": "実行",
+    "colRunsHint": "この期間に完了した実行数",
+    "showRuns": "失敗した実行を表示",
+    "runsTitle": "失敗した実行 · {{filter}}",
+    "closeRuns": "失敗した実行を閉じる",
+    "runsHidden": "ほかに {{parts}} は表示していません。",
+    "runsEmpty": "これらの失敗した実行は表示できません：{{parts}}。",
+    "noIssue": "タスク外の実行",
+    "openRun": "タスクを開く",
+    "transcript": "実行ログ",
+    "visibleOf": "表示可能 {{shown}} / 全 {{total}}",
+    "hidden": {
+      "restricted_employee": "見えない非公開 AI 社員の実行 {{count}} 件",
+      "private_chat": "他人の非公開チャットの実行 {{count}} 件",
+      "deleted_chat": "削除されたチャットの実行 {{count}} 件",
+      "limit": "一覧の上限（200 件）を超えた古い実行 {{count}} 件"
+    },
+    "hiddenJoin": "、",
+    "issueDeleted": "タスクは削除済み",
+    "chat": "チャット：{{title}}",
+    "untitledChat": "無題のチャット",
+    "openChat": "このチャットを開く",
+    "sortLabel": "並び順",
+    "sortFailed": "失敗数",
+    "sortRate": "失敗率",
+    "mix": "失敗の内訳",
+    "mixCount": "{{count}} 件の失敗",
+    "smallSample": "実行が {{count}} 回未満のため、失敗率は参考値です"
+  },
+  "duration": {
+    "lessThanMinute": "1 分未満",
+    "minutes": "{{m}} 分",
+    "hoursMinutes": "{{h}} 時間 {{m}} 分",
+    "tick": {
+      "seconds": "{{n}} 秒",
+      "minutes": "{{n}} 分",
+      "hours": "{{n}} 時間"
+    }
+  },
+  "status": {
+    "completed": "完了",
+    "failed": "失敗",
+    "cancelled": "停止済み"
+  },
+  "employee": {
+    "title": "使用量",
+    "cost": "コスト",
+    "tokens": "Tokens",
+    "runs": "実行",
+    "time": "実行時間",
+    "failed": "失敗 {{count}} 件",
+    "chart": "日別コスト",
+    "successRate": "成功率",
+    "successHint": "成功率は完了と失敗した実行で計算し、停止した実行は含みません。",
+    "successUnavailable": "この期間に完了または失敗した実行がないため、成功率を算出できません。",
+    "avgDuration": "平均所要時間"
+  },
+  "reasons": {
+    "cancelled": "停止済み",
+    "unclassified": "未分類",
+    "queued_expired": "キューで期限切れ",
+    "timeout": "タイムアウト",
+    "codex_semantic_inactivity": "長時間出力なし",
+    "resume_invalid": "セッションを再開できません",
+    "idle_watchdog": "応答なしで停止",
+    "runtime_offline": "ノードがオフライン",
+    "runtime_recovery": "ノードの再起動で中断",
+    "environment_prepare_failed": "ワークスペースの準備に失敗",
+    "agent_error_unknown": "エンジンエラー",
+    "agent_error_context_overflow": "コンテキストが長すぎます",
+    "agent_error_model_not_found_or_unavailable": "モデルを利用できません",
+    "agent_error_process_failure": "エンジンプロセスがクラッシュ",
+    "agent_error_provider_auth_or_access": "プロバイダーの認証エラー",
+    "agent_error_provider_capacity_or_rate_limit": "プロバイダーのレート制限",
+    "agent_error_provider_network": "プロバイダーのネットワークエラー",
+    "agent_error_provider_quota_limit": "モデルのクォータを使い切りました",
+    "agent_error_provider_server_error": "プロバイダーのサーバーエラー",
+    "quota_window_exhausted": "{{appName}} の 5 時間クォータを使い切りました"
+  }
+}

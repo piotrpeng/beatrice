@@ -1,0 +1,259 @@
+{
+  "common": {
+    "cancel": "キャンセル",
+    "save": "保存",
+    "close": "閉じる"
+  },
+  "defaultName": "デフォルト",
+  "listSeparator": "、",
+  "errors": {
+    "generic": "エラーが発生しました。もう一度お試しください。",
+    "team_admin_required": "チームスペースのオーナーまたは管理者（またはプロジェクトリード）のみ実行できます。",
+    "team_status_exists": "同じ名前または key のステータスがすでにあります。",
+    "team_status_builtin": "組み込みステータスは編集・アーカイブできません。",
+    "team_color_invalid": "色は #rrggbb 形式で指定してください。",
+    "workflow_name_taken": "同じ名前のワークフローがすでにあります。",
+    "workflow_in_use": "このワークフローを使用中のプロジェクトがあります。先に別のワークフローへ切り替えてください。",
+    "workflow_is_default": "デフォルトのワークフローは削除できません。"
+  },
+  "categories": {
+    "unstarted": "未着手",
+    "started": "進行中",
+    "done": "完了",
+    "closed": "クローズ"
+  },
+  "categoryHints": {
+    "unstarted": "まだ着手していない作業（予定の有無を問いません）。",
+    "started": "進行中、レビュー待ち、ブロック中の作業。",
+    "done": "完了した作業。",
+    "closed": "継続しない作業。"
+  },
+  "builtinDescriptions": {
+    "backlog": "保留。ここにタスクを移動してもデジタル社員は起動しません。",
+    "todo": "作業待ち。ここにタスクを移動すると担当のデジタル社員が起動します。",
+    "in_progress": "作業中。",
+    "in_review": "納品済みで、人によるレビュー待ち。自動実行を終了します。",
+    "blocked": "外部依存により停止中。",
+    "done": "完了。",
+    "cancelled": "実施しないことに決定。"
+  },
+  "handler": {
+    "none": "担当者を維持",
+    "projectLead": "プロジェクトリード",
+    "projectLeadNamed": "{{name}}（プロジェクトリード）"
+  },
+  "settings": {
+    "title": "ワークフロー",
+    "new": "新規ワークフロー",
+    "newBlank": "空のワークフロー",
+    "fromTemplate": "テンプレートから作成",
+    "noProjects": "未使用",
+    "delete": "削除",
+    "deleteInUse": "先に使用中のプロジェクトを別のワークフローへ切り替えてください。",
+    "deleted": "ワークフローを削除しました",
+    "statuses_one": "{{count}} 件のステータス",
+    "statuses_other": "{{count}} 件のステータス",
+    "handoffs_one": "{{count}} 件の引き継ぎステップ",
+    "handoffs_other": "{{count}} 件の引き継ぎステップ",
+    "usedBy_one": "{{count}} 件のプロジェクトで使用：{{names}}",
+    "usedBy_other": "{{count}} 件のプロジェクトで使用：{{names}}",
+    "usedByDefault_one": "{{count}} 件のプロジェクト（{{names}}）と、プロジェクト未設定のタスクで使用",
+    "usedByDefault_other": "{{count}} 件のプロジェクト（{{names}}）と、プロジェクト未設定のタスクで使用",
+    "usedByDefaultNone": "プロジェクト未設定のタスクで使用"
+  },
+  "editor": {
+    "createTitle": "新規ワークフロー",
+    "name": "名前",
+    "namePlaceholder": "例：デリバリー",
+    "description": "説明",
+    "descriptionPlaceholder": "説明を追加",
+    "addStep": "ステップを追加",
+    "start": "開始",
+    "remove": "列を削除",
+    "onEnter": "移動時に引き継ぐ先",
+    "create": "作成",
+    "saved": "ワークフローを保存しました",
+    "created": "ワークフローを作成しました",
+    "usedByNote_one": "{{count}} 件のプロジェクト（{{names}}）で使用中",
+    "usedByNote_other": "{{count}} 件のプロジェクト（{{names}}）で使用中",
+    "unusedNote": "まだどのプロジェクトも使用していません。",
+    "duplicate": "新しいワークフローとして複製",
+    "copyName": "{{name}} のコピー",
+    "reorder": "「{{name}}」の順序を変更",
+    "cardHandTo": "引き継ぎ先",
+    "cardThen": "その後 → {{status}}",
+    "unsaved": "未保存の変更",
+    "notFound": "このワークフローは存在しません。",
+    "newBadge": "新規",
+    "includeStatus": "「{{status}}」を含める",
+    "stepOffShort": "オフ",
+    "stepOff": "オフ：このワークフローではこのステータスを使用しません。左のリストでオンにすると使用できます。",
+    "noHandoffStep": "このステップは引き継ぎません。",
+    "newStatus": "新しいステータス…",
+    "newStatusPlaceholder": "ステータス名",
+    "statusNeedsAdmin": "テンプレートに必要なステータスがスペースにまだありません：{{names}}。ステータスを作成できるのはスペースの管理者だけです。その列を削除するか、管理者に追加を依頼してください。",
+    "add": "追加"
+  },
+  "handoff": {
+    "to": "引き継ぎ先",
+    "mode": {
+      "none": "引き継ぎなし",
+      "employee": "デジタル社員またはチームに引き継ぐ",
+      "member": "メンバーに引き継ぐ"
+    },
+    "modeHint": {
+      "none": "担当者は変わりません",
+      "employee": "すぐに実行を開始します",
+      "member": "担当者のみ変更し、実行はしません"
+    },
+    "pickEmployee": "デジタル社員またはチームを選択",
+    "pickMember": "メンバーを選択",
+    "instructions": "このステップの内容",
+    "instructionsPlaceholder": "このステップで行うことを入力",
+    "next": "完了時に設定するステータス",
+    "back": "手戻り時に設定するステータス",
+    "notSet": "未設定",
+    "nextDefault": "次の列（{{status}}）",
+    "previewBrief": "デジタル社員への指示をプレビュー",
+    "previewTitle": "「{{status}}」ステップの指示",
+    "add": "引き継ぎ…",
+    "title": "タスクが「{{status}}」に移動したとき",
+    "saved": "引き継ぎを保存しました",
+    "readOnly": "引き継ぎはワークフローに属します。変更できるのはチームスペースの管理者です。",
+    "scopeLine": "「{{workflow}}」ワークフローの一部",
+    "scopeLineShared": "「{{workflow}}」の一部（{{projects}} でも使用）",
+    "scopeMore": "{{names}} ほか {{count}} 件のプロジェクト",
+    "scopeQuestion": "この変更を適用する範囲",
+    "scopeAll": "「{{workflow}}」を使用する {{count}} 件のプロジェクトすべて",
+    "scopeAllHint": "{{projects}} がすべて新しい引き継ぎを使用します",
+    "scopeProject": "{{project}} のみ",
+    "scopeProjectHint": "「{{copy}}」として複製し {{project}} に適用します。他のプロジェクトは変わりません",
+    "savedCopy": "「{{workflow}}」に保存しました。{{project}} のみが使用します"
+  },
+  "mapping": {
+    "issues_one": "{{count}} 件のタスク",
+    "issues_other": "{{count}} 件のタスク",
+    "noHandoff": "この方法で移動しても引き継ぎは行われず、実行も開始されません。",
+    "switchTitle": "「{{project}}」を「{{workflow}}」に切り替えますか？",
+    "switchDescription_one": "{{project}} には {{count}} 件のタスクがあります。「{{workflow}}」にないステータスのタスクのみ、新しいステータスの選択が必要です。",
+    "switchDescription_other": "{{project}} には {{count}} 件のタスクがあります。「{{workflow}}」にないステータスのタスクのみ、新しいステータスの選択が必要です。",
+    "needsMapping_one": "新しいステータスが必要 · {{count}} 件のタスク",
+    "needsMapping_other": "新しいステータスが必要 · {{count}} 件のタスク",
+    "unchanged_one": "残り {{count}} 件のタスク（{{statuses}}）は両方のワークフローに存在するため、ステータスは変わりません。",
+    "unchanged_other": "残り {{count}} 件のタスク（{{statuses}}）は両方のワークフローに存在するため、ステータスは変わりません。",
+    "switchNote": "切り替えは管理操作です。引き継ぎは行われず、デジタル社員は起動せず、担当者も変わりません。",
+    "confirmCount_one": "切り替えて {{count}} 件のタスクを更新",
+    "confirmCount_other": "切り替えて {{count}} 件のタスクを更新",
+    "confirmPlain": "切り替え",
+    "editTitle": "「{{workflow}}」を保存しますか？",
+    "editDescription": "このワークフローを使用するプロジェクトに、削除したステータスのタスクがあります。移動先を選択してください。それ以外のタスクは変わりません。",
+    "confirmSaveCount_one": "保存して {{count}} 件のタスクを更新",
+    "confirmSaveCount_other": "保存して {{count}} 件のタスクを更新",
+    "switched_one": "「{{project}}」は「{{workflow}}」を使用します。{{count}} 件のタスクを更新しました",
+    "switched_other": "「{{project}}」は「{{workflow}}」を使用します。{{count}} 件のタスクを更新しました",
+    "nothingMoves": "すべてのタスクのステータスが両方のワークフローに存在するため、変更はありません。"
+  },
+  "project": {
+    "label": "ワークフロー",
+    "pickerTitle": "ワークフローを選択",
+    "defaultBadge": "デフォルト",
+    "usedByShort": "使用中：{{names}}",
+    "usedByNobody": "使用中のプロジェクトなし",
+    "manage": "ワークフローを管理…"
+  },
+  "confirm": {
+    "title": "{{issue}} を「{{status}}」に移動しますか？",
+    "reassignRun": "担当者が {{from}} から {{to}} に変わり、すぐに作業を開始します。",
+    "reassign": "担当者が {{from}} から {{to}} に変わります。",
+    "sameHandlerRun": "担当者は {{to}} のままで、このステップの作業を開始します。",
+    "unassigned": "未割り当て",
+    "runningTitle": "{{name}} は実行中です（{{duration}}）",
+    "stopLabel": "{{name}} の実行を停止",
+    "stopHint": "すでに出力されたコードとコメントは残ります。停止しない場合、2 人のデジタル社員が同時にこのタスクを処理します。",
+    "queuedTitle": "{{name}} の実行はまだキューにあります",
+    "cancelQueuedLabel": "{{name}} の待機中の実行をキャンセル",
+    "queuedHint": "キャンセルしない場合、{{name}} は後でこのタスクを開始します。",
+    "briefToggle": "{{name}} が受け取る内容",
+    "confirm": "{{status}} に移動",
+    "minutes_one": "{{count}} 分",
+    "minutes_other": "{{count}} 分",
+    "hours_one": "{{count}} 時間",
+    "hours_other": "{{count}} 時間",
+    "underMinute": "1 分未満",
+    "error": "この引き継ぎをプレビューできませんでした"
+  },
+  "statuses": {
+    "title": "ステータスライブラリ",
+    "add": "新規ステータス",
+    "createTitle": "新規ステータス",
+    "editTitle": "ステータスを編集",
+    "name": "名前",
+    "namePlaceholder": "例：コードレビュー",
+    "category": "カテゴリ",
+    "categoryLocked": "ステータスのカテゴリは作成後に変更できません。",
+    "color": "色",
+    "description": "説明",
+    "descriptionPlaceholder": "このステータスがチームにとって何を意味するか",
+    "created": "ステータスを作成しました。ツールや API では {{key}} として参照されます。",
+    "builtin": "組み込み",
+    "builtinLocked": "組み込みステータスはシステムの動作を左右するため、編集・アーカイブできません。",
+    "edit": "編集",
+    "archive": "アーカイブ",
+    "archived": "ステータスをアーカイブしました",
+    "actions": "{{name}} の操作",
+    "archiveTitle": "「{{name}}」をアーカイブしますか？",
+    "archiveDesc": "ボードとステータスメニューから削除されます。タスク（完了・キャンセル済みを含む）が使用中、またはワークフローに含まれている場合はアーカイブできません。",
+    "usedBy_one": "· {{count}} 件のワークフローで使用中",
+    "usedBy_other": "· {{count}} 件のワークフローで使用中",
+    "unused": "· どのワークフローでも使用されていません",
+    "moveUp": "上に移動",
+    "moveDown": "下に移動",
+    "reorder": "{{name}} を並べ替え",
+    "nameTooLong": "名前は {{max}} 文字までです。",
+    "descriptionTooLong": "説明は {{max}} 文字までです。"
+  },
+  "templates": {
+    "delivery": {
+      "name": "デリバリー",
+      "summary": "開発、レビュー、QA を経て完了",
+      "statuses": {
+        "qa": "QA"
+      }
+    },
+    "content": {
+      "name": "コンテンツ",
+      "summary": "執筆、編集、公開予約",
+      "statuses": {
+        "drafting": "執筆中",
+        "editing": "編集中",
+        "scheduled": "公開予約済み"
+      }
+    },
+    "community": {
+      "name": "コミュニティ",
+      "summary": "トリアージ、返信、報告者待ち",
+      "statuses": {
+        "triage": "トリアージ",
+        "replying": "返信中",
+        "waiting": "報告者待ち"
+      }
+    }
+  },
+  "createHandoffHint": "作成後に {{name}} へ引き継ぎます",
+  "handsOffTo": "{{name}} へ引き継ぎます",
+  "menu": {
+    "viewFlow": "フロー全体を表示",
+    "switch": "ワークフローを切り替え"
+  },
+  "flow": {
+    "title": "「{{workflow}}」ワークフロー",
+    "scopeOwn": "このワークフローを使用しているのはこのプロジェクトのみです。",
+    "scopeShared_one": "{{count}} 件のプロジェクトがこのワークフローを使用しています。引き継ぎは使用するすべてのプロジェクトに適用されます。",
+    "scopeShared_other": "{{count}} 件のプロジェクトがこのワークフローを使用しています。引き継ぎは使用するすべてのプロジェクトに適用されます。",
+    "noHandoffHere": "引き継ぎなし"
+  },
+  "detail": {
+    "followsProject": "（プロジェクトに準拠）",
+    "cardTitle": "「{{workflow}}」· プロジェクト「{{project}}」に準拠"
+  }
+}

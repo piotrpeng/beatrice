@@ -1,0 +1,343 @@
+{
+  "page": {
+    "title": "Goals",
+    "new": "New goal",
+    "count_one": "{{count}} goal",
+    "count_other": "{{count}} goals",
+    "empty": "No goals yet",
+    "emptyDescription": "A goal is the outcome you're working toward. Its tasks and progress show up under it."
+  },
+  "group": {
+    "paused": "Paused"
+  },
+  "status": {
+    "running": "Running",
+    "achieved": "Achieved",
+    "cancelled": "Cancelled"
+  },
+  "field": {
+    "title": "Title",
+    "description": "Description",
+    "owner": "Owner",
+    "ownerNone": "Pick an AI employee or squad",
+    "employees": "AI employees",
+    "squads": "Squads",
+    "dueDate": "Due date",
+    "goal": "Goal",
+    "status": "Status",
+    "proposer": "Proposer",
+    "ladder": "Escalation ladder",
+    "tokenBudget": "Token budget"
+  },
+  "create": {
+    "title": "New goal",
+    "budgetHint": "Leave empty for no limit. With a limit, the goal pauses when it is used up."
+  },
+  "action": {
+    "cancel": "Cancel",
+    "create": "Create",
+    "reopen": "Reopen",
+    "reopenNote": "What is still missing (optional)",
+    "pause": "Pause",
+    "cancelGoal": "Cancel goal",
+    "cancelTitle": "Cancel \"{{name}}\"?",
+    "cancelHint": "The owner stops working on it. Its issues stay as they are.",
+    "edit": "Edit"
+  },
+  "picker": {
+    "none": "No goal"
+  },
+  "detail": {
+    "notFound": "This goal does not exist or has been deleted.",
+    "properties": "Properties",
+    "usage": "Usage",
+    "usageSummary": "{{runs}} runs · {{cost}}",
+    "usageTokens": "{{tokens}} tokens",
+    "noUsage": "Nothing spent yet",
+    "issues": "Issues",
+    "noIssues": "No issues under this goal yet.",
+    "progress": "Progress",
+    "budgetUsage": "Budget & usage",
+    "budget": "Token budget",
+    "used": "Used",
+    "burn": "Last 24 hours",
+    "conditionCount_one": "{{count}} condition",
+    "conditionCount_other": "{{count}} conditions",
+    "issueProgress": "{{done}} / {{total}} done",
+    "dueIn_one": "{{count}} day left",
+    "dueIn_other": "{{count}} days left",
+    "dueToday": "Due today",
+    "overdue_one": "{{count}} day overdue",
+    "overdue_other": "{{count}} days overdue",
+    "none": "None"
+  },
+  "tree": {
+    "unassigned": "Unassigned",
+    "running": "Running"
+  },
+  "timeline": {
+    "title": "Progress",
+    "comment": "Comment",
+    "commentPlaceholder": "Steer the digital employee or add context…",
+    "send": "Comment",
+    "system": "System",
+    "commented": "commented"
+  },
+  "event": {
+    "achieved": "Goal achieved",
+    "reopened": "Reopened",
+    "cancelled": "Cancelled",
+    "paused": "Goal paused",
+    "resumed": "Goal resumed",
+    "checks_passed": "Re-check passed: all checks are green",
+    "checks_failed": "Re-check failed",
+    "merge_requested": "The employee submitted a merge request",
+    "merge_approved": "Merge approved",
+    "merge_rejected": "Merge rejected",
+    "merged": "Merged",
+    "merge_failed": "Merge failed",
+    "question": "The employee asked a question",
+    "verifier_proposed": "The owner proposed the verifier",
+    "verifier_confirmed": "Verifier confirmed",
+    "verified": "All checks passed",
+    "escalated": "Handed to you for a decision",
+    "ladder": "Changed course",
+    "decision_answered": "Decision answered",
+    "merge_gate_failed": "Merge gate failed",
+    "goal_changed": "Goal changed",
+    "submitted": "The owner thinks it's done and submitted an audit",
+    "evaluation_failed": "Evaluation not passed",
+    "merge_review_failed": "Merge review not passed",
+    "plan_submitted": "The owner submitted a plan"
+  },
+  "project": {
+    "title": "Goals"
+  },
+  "error": {
+    "generic": "Something went wrong. Try again later.",
+    "team_goal_not_found": "The goal doesn't exist. It may have been deleted.",
+    "team_goal_forbidden": "Only the proposer or a team-space owner or admin can do this.",
+    "team_invoke_forbidden": "You don't have access to this owner, so you can't assign work to it.",
+    "team_goal_owner_invalid": "The owner must be an active digital employee or squad in this team space.",
+    "team_goal_done_when_required": "Done conditions are required. Say what counts as done.",
+    "team_goal_budget_invalid": "Leave the token budget empty (no limit), or enter a whole number of at least 1.",
+    "team_goal_budget_exceeded": "The token budget is used up. Raise it to continue.",
+    "team_goal_status_invalid": "The goal's current status doesn't allow this.",
+    "team_goal_already_paused": "The goal is already paused.",
+    "team_goal_not_paused": "The goal isn't paused.",
+    "team_goal_overdue": "The goal is past its due date. Change the due date first.",
+    "team_goal_ledger_not_found": "That entry is no longer on this goal.",
+    "team_goal_ledger_invalid": "That entry isn't valid. Check it and submit again.",
+    "team_goal_not_evaluation": "This evaluation is no longer waiting for a verdict.",
+    "team_goal_not_in_iteration": "Submit from the goal's own run for this round.",
+    "team_goal_next_not_owner": "Only the owner's own run for this round can schedule the next step.",
+    "team_goal_next_invalid": "The next step isn't valid. Check the action and the time.",
+    "team_goal_engine_unavailable": "The goal engine isn't available right now. Try again later.",
+    "team_goal_invalid": "The goal isn't valid. Check the title and due date, then try again."
+  },
+  "pause": {
+    "reason": {
+      "budget": "Budget used up, goal paused",
+      "deadline": "Past the due date, goal paused",
+      "question": "The employee has a question for you, goal paused",
+      "escalated": "The AI employee tried several ways without progress and needs your decision",
+      "stop_condition": "A stop condition was hit; the goal stopped",
+      "evaluation_capped": "The evaluation failed 3 times in a row; the goal is paused",
+      "done_when_missing": "No done conditions yet; the goal is paused",
+      "installed": "Installed from a template; waiting for you to look it over",
+      "manual": "This goal was paused manually. Click Continue to go on",
+      "owner_unavailable": "The owner was archived or can no longer be run; the goal is paused. Pick another owner, then click Continue",
+      "runs_failed": "The owner's runs kept failing to start; goal paused. Fix the environment, then Resume"
+    },
+    "budgetDetail": "Used {{used}} of {{limit}} tokens. Raise the token budget in the side panel, or clear it for no limit, and the goal resumes on its own.",
+    "deadlineDetail": "The due date {{date}} has passed. Set a new due date in the right panel, then click Continue.",
+    "resume": "Continue",
+    "resumeNote": "Anything to tell the employee (optional)",
+    "reply": "Reply and continue",
+    "replyPlaceholder": "Write your reply",
+    "summary": "Where it stands",
+    "tried": "What was tried",
+    "options": "Ways forward",
+    "recommendation": "Recommendation",
+    "partial": "What can be delivered now",
+    "condition": "Stop condition",
+    "cappedDetail": "Latest evaluation: {{summary}}",
+    "installedDetail": "Read the goal terms and budget, then press Resume to start.",
+    "doneWhenMissingDetail": "Add done conditions under Goal terms, then press Resume.",
+    "background": "Where it stands, what was tried, what can ship now",
+    "runsFailedDetail": "Failed to start {{count}} iterations in a row ({{reason}}). Last error:"
+  },
+  "merge": {
+    "title": "Merge requests",
+    "openGitlab": "Open in GitLab",
+    "rejectedReason": "Review not passed: {{reason}}",
+    "state": {
+      "verifying": "Under review",
+      "merging": "Merging",
+      "merged": "Merged",
+      "rejected": "Review not passed",
+      "failed": "Merge failed",
+      "open": "Submitted, not merged"
+    }
+  },
+  "wait": {
+    "paused": "Paused",
+    "starting": "Next iteration starting soon",
+    "retry": "The last iteration did not run; retrying {{time}}",
+    "iterating": "Iteration {{n}} in progress",
+    "quota": "Quota used up; resumes after {{time}}",
+    "work": "Iteration {{n}}: waiting for {{runs}} runs to finish",
+    "evaluating": "Iteration {{n}}: the independent evaluation is checking",
+    "throttled": "{{limit}} automatic iterations in the last hour, next at {{time}}"
+  },
+  "ledger": {
+    "milestones": "Milestones",
+    "attempts": "Attempts",
+    "facts": "Known facts",
+    "detail": "Details"
+  },
+  "milestone": {
+    "todo": "To do",
+    "doing": "In progress",
+    "done": "Done",
+    "dropped": "Dropped"
+  },
+  "attempt": {
+    "worked": "Worked",
+    "failed": "Failed",
+    "partial": "Partial",
+    "regressed": "Regressed"
+  },
+  "iteration": {
+    "seq": "Iteration {{n}}",
+    "abandoned": "Did not run (environment problem)",
+    "role": {
+      "work": "Work",
+      "restart": "Started over",
+      "escalate": "Escalated"
+    },
+    "submitted": "Audit submitted"
+  },
+  "usage": {
+    "budget": "Used {{used}} / limit {{limit}} · {{pct}}%"
+  },
+  "changedField": {
+    "title": "Title",
+    "description": "Description",
+    "due_date": "Due date",
+    "token_budget": "Token budget",
+    "checks": "Checks",
+    "scope": "scope",
+    "constraints": "constraints",
+    "done_when": "done conditions",
+    "stop_if": "stop conditions"
+  },
+  "changedFieldSep": ", ",
+  "protection": {
+    "title": "Merge protection",
+    "loading": "Checking merge protection…",
+    "failed": "Merge protection could not be checked",
+    "protected": "In effect",
+    "notEffective": "Not in effect: {{reason}}",
+    "unprotected": "Target branch is not protected",
+    "unknown": "Cannot tell for now",
+    "no_connection": "Project is not connected to GitLab",
+    "not_git": "Not a Git project"
+  },
+  "budget": {
+    "edit": "Edit token budget",
+    "save": "Save",
+    "unlimited": "No limit"
+  },
+  "section": {
+    "title": "Goal terms",
+    "objective": "Objective",
+    "objectivePlaceholder": "What should be achieved",
+    "descriptionPlaceholder": "Background and details (optional)",
+    "scope": "Scope",
+    "scopeHint": "Which files, modules or projects may change; nothing outside them.",
+    "scopePlaceholder": "e.g. only web/**; prototype/ is read-only",
+    "constraints": "Constraints",
+    "constraintsHint": "What must not be done, one per line.",
+    "constraintsPlaceholder": "e.g. no scripts that convert pages in bulk; migrate each page by hand",
+    "done_when": "Done when",
+    "done_whenHint": "Each line must be verifiable: read the code, run a command, read a report. Anything that cannot be verified is judged not met; an independent AI evaluation checks every line, and the goal is achieved only when all are met.",
+    "done_whenVisible": "Say how to verify each condition.",
+    "done_whenPlaceholder": "One per line, each saying how to verify it, e.g.\nLoad-test every public endpoint: p95 response time under 3 s\nEvery public endpoint reads the cache first, DB only on a miss (read the code)",
+    "stop_if": "Stop if",
+    "stop_ifHint": "When to stop and come to you instead of going on, one per line.",
+    "stop_ifPlaceholder": "e.g. finishing it needs a database schema change",
+    "none": "Not set",
+    "editTitle": "Edit goal",
+    "save": "Save",
+    "doneTitle": "What counts as done",
+    "vagueExample": "✗ Not verifiable: endpoints are noticeably faster",
+    "doneHelp": "How to write done conditions",
+    "boundsTitle": "Boundaries (optional)",
+    "boundsSummary": "Scope, constraints, stop conditions"
+  },
+  "evaluation": {
+    "title": "Latest evaluation",
+    "when": "Iteration {{n}} evaluation · {{time}}",
+    "none": "Not evaluated yet. When the owner thinks it's done, it audits its own work, then an independent evaluation checks every condition.",
+    "verdict": {
+      "met": "Achieved",
+      "not_met": "Not achieved",
+      "stop": "Stop condition hit"
+    },
+    "items": "Per condition",
+    "progress": "{{met}} / {{total}} met",
+    "evidence": "Evidence",
+    "notEvaluated": "Not evaluated"
+  },
+  "work": {
+    "title": "Work record"
+  },
+  "round": {
+    "running": "in progress",
+    "evaluating": "evaluating",
+    "evaluation": "Evaluation",
+    "failed": "run failed",
+    "started_one": "started {{count}} issue",
+    "started_other": "started {{count}} issues",
+    "evaluated": "evaluation: {{verdict}}",
+    "auditDone": "submitted the completion audit",
+    "tokens": "{{tokens}} tokens",
+    "waited": "now waiting"
+  },
+  "blockers": {
+    "label": "Blocked on",
+    "waiting": "{{list}} wait on it",
+    "noAsk": "no ask given"
+  },
+  "hold": {
+    "waiting": "Waiting on other tasks; continues by itself when they change",
+    "blocked": "{{count}} thing(s) need someone; continues by itself once handled",
+    "stalled": "The last round made no progress; continues when something changes or you reply",
+    "waitingOn": "Waiting on:",
+    "until": "Looks again at {{time}}",
+    "asks": "Who needs to do what:"
+  },
+  "platform": {
+    "pause": {
+      "budget": "Paused: token budget used up ({{used}} of {{budget}} tokens).",
+      "deadline": "Paused: past the due date {{due_date}}.",
+      "stopCondition": "Stopped on a stop condition: {{condition}}",
+      "evaluationCapped": "Paused: the evaluation found the goal not achieved {{times}} times in a row. Latest: {{summary}}",
+      "installed": "Installed from a template: read its sections and budget, then resume it to start.",
+      "doneWhenMissing": "Paused: the goal has no done conditions yet. Fill them in, then resume it.",
+      "question": "The owner stopped to ask: {{question}}",
+      "escalated": "The owner tried every way it could and needs a decision: {{summary}}",
+      "manual": "Paused by a person. Resume it to go on.",
+      "runsFailed": "Paused: the owner's runs failed to start {{times}} times in a row ({{failure_reason}}). Fix the environment, then resume it.",
+      "other": "Paused ({{reason}})."
+    },
+    "ladder": "No progress for {{threshold}} iterations: escalation level {{level}} ({{action}}){{why}}.",
+    "ladderWhy": "; {{why}}",
+    "ladderAction": {
+      "1": "start over in a fresh session",
+      "2": "narrow down and hand to a human"
+    },
+    "mergeReviewFailed": "{{source_branch}} → {{target_branch}}: the review did not pass, not merged."
+  }
+}

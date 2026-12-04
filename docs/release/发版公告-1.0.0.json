@@ -1,0 +1,912 @@
+{
+  "schemaVersion": 1,
+  "contributors": ["Marcus"],
+  "contentByLocale": {
+    "zh-CN": {
+      "intro": "本次更新带来侧栏改版、侧边对话、文档直出、会话记忆与任务导入等新能力，并修复了登录后白屏、网络波动丢半轮回答、任务永久转圈，以及一批远程项目上的功能缺失。",
+      "topics": [
+        {
+          "id": "sidebar-redesign",
+          "emoji": "🗂️",
+          "title": "侧栏整个重做了",
+          "text": "项目和散着的对话混排成一个列表，多了一种更紧凑的列表视图。空白处右键打开整理菜单，挑要显示哪些信息、按什么排序；菜单改成点击展开、选项带图标，勾完筛选不会立刻收起，也不影响置顶区。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "sidebar-sort",
+          "emoji": "🔀",
+          "title": "排序改成四档",
+          "text": "等你处理的排最前，然后是未读、运行中、其余。正在看的那条读完不会立刻跳走，刚发出去的任务马上按运行中排，不用等它回话。项目顺序从任务排序里独立出来，可以自己拖；「最早优先」去掉了，时间档改叫「按时间排序」。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "sidebar-search",
+          "emoji": "🔎",
+          "title": "侧栏搜索理顺了",
+          "text": "进出搜索列表不再跳动，鼠标还按着时不会中途还原位置，换一个词回到顶部，结果行会标出它来自哪个项目。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "sidebar-breathing",
+          "emoji": "🫧",
+          "title": "跑着的任务图标会呼吸",
+          "text": "任务正在跑的时候，左侧图标会轻微呼吸。以前完全没有这个提示，扫一眼列表就知道哪条还在动。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "sidebar-info-slots",
+          "emoji": "🏷️",
+          "title": "任务行显示什么由你定",
+          "text": "任务信息按你勾选的顺序显示；文字视图下这块会按内容收缩，不再空占一截宽度。关联的 PR 改成状态图标加编号，一眼看出是开着、合了还是有未解决的评论。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "sidebar-group-status",
+          "emoji": "⚫",
+          "title": "分组收起也看得出状态",
+          "text": "项目收起时会把里面所有子任务的状态汇总成一个点；定时任务分组收着时，没处理的告警仍然露在外面。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "sidebar-restore",
+          "emoji": "📁",
+          "title": "移除过的项目会自己回来",
+          "text": "之前从侧栏移除的项目，等你再选中那个目录时会自动恢复，不用重新添加一遍。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "sidebar-cleanup",
+          "emoji": "🧹",
+          "title": "侧栏不再自己变乱",
+          "text": "不再冒出空壳的「未命名任务」；列表不再随当天活跃度越堆越长；会话只在你发送和一轮结束时上浮，不再时不时自己跳位置；项目图标统一成文件夹和云，服务器项目只留一个图标并藏掉内部用的临时工作区。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "sidebar-defaults",
+          "emoji": "⚙️",
+          "title": "新装的默认排序和视图变了",
+          "text": "全新安装默认是优先级排序加文字视图。已经在用的客户端存过你自己的选择，升级后看到的和以前一样。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "side-chat",
+          "emoji": "💬",
+          "title": "随时开一条侧边对话",
+          "text": "主任务跑到一半想岔开问一句，不用新开任务打断它——在右侧栏点 + 或者输入 /side，就地开一条独立对话，项目、目录、模型、权限都跟主任务一样，顶部标着它是从哪条任务接过来的。远程项目和服务器项目都能用。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "docs-export",
+          "emoji": "📄",
+          "title": "直接出 PDF、Word、PPT、Excel",
+          "text": "任何一条任务都可以让它直接生成文档，做完落在项目的工作区里，不用再自己复制粘贴到别的软件里排版。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "session-tools",
+          "emoji": "⏱️",
+          "title": "会话里能排定时任务了",
+          "text": "以前会话看不到定时任务、也看不到你其它的会话，现在都接上了：可以让它帮你排一个每天跑的任务，也可以让它去看另一条任务进行到哪儿了。新建和修改定时任务会先来问你——它会在你不在场时反复执行。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "session-queue",
+          "emoji": "📋",
+          "title": "能看到会话的排队情况",
+          "text": "可以查一条会话手上还排着哪些活儿，等待你确认的动作也能正确对上是哪一次调用，不会张冠李戴。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "memory",
+          "emoji": "🧠",
+          "title": "会话记得住你的偏好",
+          "text": "你说过的习惯、纠正过的做法会存下来，下次直接生效，不用每条任务重讲一遍。不想要的话，关掉记忆开关它就真的不记了。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "task-import",
+          "emoji": "📥",
+          "title": "本机的旧任务可以接管",
+          "text": "本机 Codex 上做了一半的会话可以导入进来，变成能接着往下干的 Kwork 任务，不用从头再说一遍上下文。已经被清理掉记录的会话不会再列出来让你白点。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "undo-changes",
+          "emoji": "⏪",
+          "title": "改动可以撤销和重新应用",
+          "text": "会话改过的文件在改动卡上就能撤销，改主意了还能再应用回去。远程项目和服务器项目都支持，修改类的文件也能撤。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "fork",
+          "emoji": "🌿",
+          "title": "从任意一条消息分叉",
+          "text": "想换个思路重来时，可以从中间某条消息拉出一条新任务，原来那条留着不动。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "suggestions",
+          "emoji": "✨",
+          "title": "输入框会提示下一句",
+          "text": "一轮回复结束、输入框空着时，会浮出一句建议的下一步，按 Tab 或点右边的徽标就能用上。不想要可以在设置里关掉。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "aux-model",
+          "emoji": "🪄",
+          "title": "标题、摘要和自动审阅回来了",
+          "text": "自动起标题、摘要、/help 路由和自动审阅以前是悄悄失效的——标题退回成第一句话的截断、摘要根本不生成、自动审阅一直显示不可用。现在都恢复了。自动审阅恢复后会真正做出判断，一部分动作不再弹确认卡。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "subagent-panel",
+          "emoji": "👥",
+          "title": "子任务面板能看到内容了",
+          "text": "任务派出去的子任务现在能在面板里看到，也能点进去看它具体做了什么。之前这个面板一直是空的。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "ssh-projects",
+          "emoji": "🖥️",
+          "title": "服务器项目补齐了一大批功能",
+          "text": "@ 引用文件会去远端找、文件能下载、右键可以查看文件、可以作为导入目标和「移动到项目」的去处，侧栏段头也能直接添加；右侧栏开关和订阅用量统计也补上了。以前有些操作会被本机的检查挡住发不出去，现在不会了。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "ssh-scheduler",
+          "emoji": "⛔",
+          "title": "服务器项目上做不到的事会明说",
+          "text": "定时任务里依赖本机目录的部分在服务器项目上会被明确拦下并说明原因，不再悄悄跑到你自己电脑上、事后你在服务器上找不到文件。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "reconnect",
+          "emoji": "🔌",
+          "title": "断线能自己接上",
+          "text": "网络抖一下就把正在出的那半轮回答丢掉，是这版重点修的问题。现在断了会自动重连、从断点接着往下推，回答不会断在半截；判定断线的时间也放宽了，跨地区的慢链路不再被误判成掉线。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "bridge-error",
+          "emoji": "🧩",
+          "title": "断线不再弹出看不懂的编号",
+          "text": "连接断开导致这一轮被取消时，以前会弹一串内部编号；现在会正常说明发生了什么。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "startup",
+          "emoji": "⚡",
+          "title": "登录后不再白屏",
+          "text": "启动时清理历史附件的活儿挪到后台，不再挡住主界面，聊天记录多的机器原本要等几十秒。清理入口移到了设置的「存储管理」里，需要时自己点。大量历史的机器上写入和搜索也做了优化，不再一卡一卡的。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "spinner",
+          "emoji": "🔄",
+          "title": "任务不再永久转圈",
+          "text": "后台子任务完成得比预期晚时，侧栏会一直转圈停不下来。现在超过一分钟没等到后续动作就自动收口，转圈会停。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "empty-response",
+          "emoji": "↩️",
+          "title": "回答空掉能自己接上",
+          "text": "网络退化导致模型返回空内容时，以前整轮就断在那里，现在会自动重试续上，不用手动重发。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "compaction",
+          "emoji": "📦",
+          "title": "聊到一半前面的内容不再莫名消失",
+          "text": "上下文没那么长的模型以前会远没到上限就自动压缩，聊着聊着前面说过的事就没了。现在按模型真实的长度来判断，自动压缩也不会再把正在跑的目标任务误停成「你插话了」。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "permission-mode",
+          "emoji": "🔓",
+          "title": "中途能切到「完全访问」",
+          "text": "会话开始后再把权限切到完全访问，以前切不过去、仍旧一步步来问你，现在能正常生效。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "model-mismatch",
+          "emoji": "🎯",
+          "title": "不再显示一个模型、发另一个",
+          "text": "会话上记的模型如果已经不在可用列表里，会先对账再发，不会界面上写着一个、实际跑的是另一个。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "bg-command",
+          "emoji": "🖳",
+          "title": "后台命令不再假装跑完了",
+          "text": "后台命令和异步子任务刚启动时的回执以前会被当成「已完成」，看着结束了其实还在跑，现在等它真结束才算完。侧栏里的后台命令行也能点进去看详情和原始命令。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "stream-fade",
+          "emoji": "🌊",
+          "title": "出字不再一顿一顿",
+          "text": "文字会按实际到达的节奏浮现，慢的时候不再攒一批猛地蹦出来，中间也不会出现透明的空洞。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "stream-error",
+          "emoji": "🚫",
+          "title": "中断不再报成莫名其妙的错误",
+          "text": "回答流中途断掉时，以前会弹一个和实际情况无关的「OpenAI API error」，现在会如实说明是中断。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "work-timer",
+          "emoji": "⏲️",
+          "title": "「工作 N 秒」不再偏短",
+          "text": "任务卡上的耗时改成从这一轮开场就开始计，显示的数值和实际花的时间对得上了。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "model-picker",
+          "emoji": "🤖",
+          "title": "模型下拉的两处修复",
+          "text": "换过模型后思考档和 Fast 面板打不开的问题修好了；在任务里换过的模型，下次新建对话会沿用这次选择。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "loop-guard",
+          "emoji": "🛡️",
+          "title": "模型转圈会被拦下",
+          "text": "模型反复调用同几个工具停不下来时会自动中断本轮并提示，不再空转。判定按每个子任务自己用的模型来算，不会误伤主任务。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "chat-view",
+          "emoji": "🧭",
+          "title": "会话看着更稳",
+          "text": "发送后自动跟到最新、滚回底部会恢复贴底、删掉靠前的消息位置不乱跳。切走再切回不重复加载同一页历史，定时任务之类从外部塞进来的消息不再把你正在看的位置拽到底部。「跳到底部」按钮不再和计划模式条叠在一起，步骤胶囊也会避开底部导航和计划详情。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "nav-rail",
+          "emoji": "🧷",
+          "title": "消息导航条更好用",
+          "text": "可以拖着快速定位，预览从「本轮第一句」改成「本轮最终回答」，扫一眼就知道那轮答了什么。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "chat-preview",
+          "emoji": "👁️",
+          "title": "侧栏预览不再跳回上一轮",
+          "text": "一轮回完之后，侧栏上那条任务的预览会停在最新内容，不再倒回去显示上一轮说了什么。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "ask-card",
+          "emoji": "❓",
+          "title": "提问卡结束后仍能回答",
+          "text": "模型问你问题、你还没来得及点，这一轮就结束了——以前那张卡就废了，现在仍然可以作答。暂停回复也不会被重复保存。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "composer",
+          "emoji": "⌨️",
+          "title": "输入框的几处顺手改动",
+          "text": "发送后立即清空、不再和气泡叠在一起；快速切任务时草稿不会串到别的任务上；切 /plan 也不会把写了一半的内容弄丢；在新建对话页发送不会让输入框凭空长出两行。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "slash-commands",
+          "emoji": "⌘",
+          "title": "命令面板补齐了",
+          "text": "/help 里补上了 /plan 和 /side，/context 卡默认展开，插件行不再重复显示「插件」标签。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "review",
+          "emoji": "🔍",
+          "title": "审查面板更好用",
+          "text": "摘要模式会列出全部文件、默认折叠、可以同时展开多个，文件多也不卡，批量暂存和还原也补回来了。切走再回来记得你刚才看的是哪一档、哪个文件。展开 diff 白屏的问题修好了，撤销也快了。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "review-history",
+          "emoji": "🕰️",
+          "title": "看历史快照不会误操作",
+          "text": "翻到历史消息的快照时，提交、推送、丢弃这些按钮会置灰并说明原因，不会拿着旧快照去动当前的文件。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "review-confirm",
+          "emoji": "🪟",
+          "title": "审查确认改成独立窗口",
+          "text": "需要你确认时会单独弹一个窗，不会被主界面盖住。自动审阅出故障、确认卡没送到时，也不再错报成「你拒绝了」。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "images",
+          "emoji": "🖼️",
+          "title": "图片更好用了",
+          "text": "从钉钉、微信复制的图片粘进输入框会显示成文件卡；拖进来的图现在模型真的看得见了——以前在服务器上跑的会话根本收不到图。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "obsidian",
+          "emoji": "📎",
+          "title": "支持 Obsidian 的图片语法",
+          "text": "笔记里用 ![[图片]] 写的引用现在能正常预览了。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "math",
+          "emoji": "🧮",
+          "title": "公式不再被染成红色",
+          "text": "模型写错的数学公式以前会被整段标成刺眼的错误红，现在按普通文字显示。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "usage",
+          "emoji": "📊",
+          "title": "用量看得更清楚",
+          "text": "用量页新增「当天」档并默认选中，按 24 小时展示；运行中的状态栏会显示当前出字速度；会话里能看到共享订阅还剩多少。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "automation",
+          "emoji": "🔁",
+          "title": "自动化任务",
+          "text": "项目下拉能选服务器项目了；脚本模式下会隐藏它用不了的选项并恢复「对话」选项；来源切回默认时能真正清掉；排期文案本地化；侧栏分组默认收起；失败的红点可以点掉，被系统中止的不再一直红着。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "theme",
+          "emoji": "🎨",
+          "title": "换了一套配色",
+          "text": "浅色模式改成暖象牙底，暗色模式改成中性近黑，整体更柔和、文字层次更清楚。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "settings-header",
+          "emoji": "📐",
+          "title": "设置页顶栏对齐了",
+          "text": "设置页的标题栏收成和聊天区一样高，来回切换时顶部不再错位。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "i18n",
+          "emoji": "🌏",
+          "title": "五种语言补全",
+          "text": "补齐了此前缺失的界面文案，切到任一支持的语言都不会再看到半中半英的残缺文字。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "tools-trim",
+          "emoji": "🧰",
+          "title": "去掉了用不上的入口",
+          "text": "移除了五个在 Kwork 上用不到的内置工具，不再显示「连接供应商」的引导，浏览器开关也只留在「电脑使用」页一处。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "help-assistant",
+          "emoji": "❔",
+          "title": "帮助内容按现状重写",
+          "text": "帮助助手不再指向已经不存在的功能，回答的是 Kwork 现在实际有的东西。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "file-locate",
+          "emoji": "📍",
+          "title": "预览里的定位按钮能用了",
+          "text": "文本预览上的定位按钮在远程会话里改成打开侧栏文件浏览器，不再指向一个你本机没有的路径。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "line-clamp",
+          "emoji": "✂️",
+          "title": "卡片文字恢复正常截断",
+          "text": "幻灯片封面卡和会话搜索结果的多行截断恢复生效，不再撑破卡片。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "rsb-window",
+          "emoji": "🗔",
+          "title": "独立的侧栏窗口更稳",
+          "text": "把侧栏拆成独立窗口后，在同一个项目里切任务不会把文件浏览器整个重建一遍，不再闪一下。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "device-mismatch",
+          "emoji": "🔐",
+          "title": "换设备只登出这一台",
+          "text": "登录身份和本机对不上时，只登出当前这个进程，不会清掉你本地的数据。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "windows",
+          "emoji": "🪟",
+          "title": "Windows 上的卡顿和崩溃",
+          "text": "打开含 Markdown 文件的目录不再发卡，主窗按钮不再贴边，右侧栏浏览器打开某些网页导致的卡死也修好了；一类偶发的整体崩溃不再发生。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "about-logs",
+          "emoji": "🧾",
+          "title": "出问题能一键上传日志",
+          "text": "设置的「关于」里，崩溃日志和手动上传现在真的能用了：日志投到你当前登录的服务器，把拿到的编号报给管理员，他就能直接查到。Claude Code 的版本号也改成显示服务器上真正在跑的那份，不再一直是「尚未就绪」。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "security",
+          "emoji": "🔒",
+          "title": "收紧了几处安全边界",
+          "text": "不再能通过 .env 文件、符号链接或输入重定向绕开审批读取凭证；没有归类过的命令一律交给你确认；不同账号之间的模型可见性和会话数据也做了隔离。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "issue-privacy",
+          "emoji": "🛟",
+          "title": "提反馈前先确认隐私",
+          "text": "公开提交问题反馈时必须先勾选隐私确认，避免把日志里的敏感内容一起发出去。",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "commit-signature",
+          "emoji": "✍️",
+          "title": "提交不再带 Claude 的署名",
+          "text": "让它提交代码时不会再自动加上 Claude 的共同作者行，提交记录里只有你自己。",
+          "contributors": ["Marcus"]
+        }
+      ]
+    },
+    "en": {
+      "intro": "This release brings a redesigned sidebar, side chats, direct document export, session memory, and task import, plus fixes for the white screen after login, half-finished answers lost to network hiccups, tasks that spun forever, and a batch of gaps in remote projects.",
+      "topics": [
+        {
+          "id": "sidebar-redesign",
+          "emoji": "🗂️",
+          "title": "The sidebar was rebuilt",
+          "text": "Projects and loose chats now share one list, with a new compact list view. Right-click empty space to open the organize menu and pick what to show and how to sort; it opens on click, options carry icons, ticking a filter no longer closes it, and it leaves your pinned section alone.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "sidebar-sort",
+          "emoji": "🔀",
+          "title": "Sorting now has four tiers",
+          "text": "Waiting on you first, then unread, running, and the rest. The task you are reading does not jump away until you are done with it, and a task you just sent sorts as running immediately instead of waiting for a reply. Project order is now its own setting you can drag; oldest-first was dropped, and the time option is called sort by time.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "sidebar-search",
+          "emoji": "🔎",
+          "title": "Sidebar search straightened out",
+          "text": "Entering and leaving search no longer shifts the list, it will not snap back while your pointer is still down, a new query returns to the top, and each result shows which project it came from.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "sidebar-breathing",
+          "emoji": "🫧",
+          "title": "Running tasks breathe",
+          "text": "While a task is running, its icon pulses gently. There was no such cue before, so a glance down the list now tells you what is still moving.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "sidebar-info-slots",
+          "emoji": "🏷️",
+          "title": "You choose what each row shows",
+          "text": "Task details appear in the order you ticked them, and in text view the slot shrinks to its content instead of reserving a fixed strip. Linked PRs show as a status icon plus number, so you can tell open from merged from unresolved at a glance.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "sidebar-group-status",
+          "emoji": "⚫",
+          "title": "Collapsed groups still show status",
+          "text": "A collapsed project rolls its subtasks up into a single status dot, and a collapsed scheduled-task group still surfaces unhandled alerts.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "sidebar-restore",
+          "emoji": "📁",
+          "title": "Removed projects come back",
+          "text": "A project you removed from the sidebar reappears on its own when you next open that directory, instead of having to be added again.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "sidebar-cleanup",
+          "emoji": "🧹",
+          "title": "The sidebar stops making a mess",
+          "text": "Empty \"Untitled task\" rows are gone; the list no longer grows with the day's activity; a chat moves to the top only when you send and when a turn ends, instead of shuffling on its own; and project icons are unified to a folder and a cloud, with server projects showing one icon and hiding the internal scratch workspace.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "sidebar-defaults",
+          "emoji": "⚙️",
+          "title": "New defaults for fresh installs",
+          "text": "A fresh install now starts with priority sorting and text view. Clients already in use keep whatever you picked, so an upgrade changes nothing.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "side-chat",
+          "emoji": "💬",
+          "title": "Open a side chat anytime",
+          "text": "When you want to ask something in the middle of a running task, you no longer have to interrupt it. Hit + in the right sidebar or type /side to open an independent chat right there, inheriting the same project, directory, model, and permissions, labeled with the task it came from. Works for remote and server projects too.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "docs-export",
+          "emoji": "📄",
+          "title": "Export PDF, Word, PPT, and Excel",
+          "text": "Any task can now produce a finished document directly into the project workspace, instead of you copying text out into another app to lay it out.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "session-tools",
+          "emoji": "⏱️",
+          "title": "Schedule tasks from a chat",
+          "text": "Sessions could not see your scheduled tasks or your other chats before. Both are connected now: you can have it set up a daily job, or check how another task is progressing. Creating or changing a scheduled task asks you first — it runs repeatedly while you are away.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "session-queue",
+          "emoji": "📋",
+          "title": "See what a session has queued",
+          "text": "You can check what work a session still has lined up, and actions waiting on your approval are matched to the right call instead of being mixed up.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "memory",
+          "emoji": "🧠",
+          "title": "Sessions remember your preferences",
+          "text": "Habits you have stated and corrections you have made carry over, instead of being re-explained in every task. And if you would rather they did not, turning memory off actually turns it off.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "task-import",
+          "emoji": "📥",
+          "title": "Take over local tasks",
+          "text": "A half-finished Codex session on your machine can be imported and continued as a Kwork task, without walking through the context again. Sessions whose records were already cleaned up are no longer listed for you to click in vain.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "undo-changes",
+          "emoji": "⏪",
+          "title": "Undo and reapply changes",
+          "text": "Files a session changed can be undone straight from the change card, and reapplied if you change your mind. Remote and server projects are both supported, including edits to existing files.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "fork",
+          "emoji": "🌿",
+          "title": "Fork from any message",
+          "text": "To try a different direction, branch a new task off a message in the middle while leaving the original untouched.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "suggestions",
+          "emoji": "✨",
+          "title": "The composer suggests a next line",
+          "text": "When a turn finishes and the composer is empty, a suggested next step appears — press Tab or tap the badge to take it. You can turn it off in settings.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "aux-model",
+          "emoji": "🪄",
+          "title": "Titles, summaries, and auto-review are back",
+          "text": "Automatic titles, summaries, /help routing, and auto-review had been silently failing — titles fell back to a truncated first message, summaries never appeared, and auto-review always reported itself unavailable. They all work again. With auto-review restored, it actually makes decisions, so some actions no longer stop for a confirmation card.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "subagent-panel",
+          "emoji": "👥",
+          "title": "The subtask panel has content again",
+          "text": "Subtasks a session spawns now show up in the panel, and you can open one to see what it actually did. This panel used to be empty.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "ssh-projects",
+          "emoji": "🖥️",
+          "title": "Server projects caught up",
+          "text": "@ file references look on the remote host, files can be downloaded, the context menu can open the file view, and a server project can be an import target or a \"move to project\" destination, added straight from the sidebar header — with the right sidebar toggle and subscription usage along for the ride. Actions that used to be blocked by a local check now go through.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "ssh-scheduler",
+          "emoji": "⛔",
+          "title": "What a server project cannot do is said out loud",
+          "text": "The parts of a scheduled task that depend on a local directory are refused explicitly with a reason on a server project, instead of quietly running on your own machine and leaving you unable to find the files on the server afterward.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "reconnect",
+          "emoji": "🔌",
+          "title": "Dropped connections resume by themselves",
+          "text": "Losing half an answer to a brief network hiccup was the main target of this release. A dropped connection now reconnects and resumes from where it stopped, so the answer is not cut off mid-sentence, and the timeout was widened so slow cross-region links are no longer mistaken for a disconnect.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "bridge-error",
+          "emoji": "🧩",
+          "title": "No more cryptic ids on a disconnect",
+          "text": "When a dropped connection cancels the turn, it used to surface a string of internal identifiers. It now explains what happened in plain terms.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "startup",
+          "emoji": "⚡",
+          "title": "No more white screen after login",
+          "text": "Cleaning up old attachments moved to the background instead of blocking the main window — on machines with long histories that used to take tens of seconds. The cleanup now lives under Storage in settings, to run when you want it. Writes and search on very large histories were optimized as well.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "spinner",
+          "emoji": "🔄",
+          "title": "Tasks stop spinning forever",
+          "text": "When a background subtask finishes later than expected, the sidebar used to spin indefinitely. It now settles on its own after a minute without follow-up activity.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "empty-response",
+          "emoji": "↩️",
+          "title": "Empty responses resume on their own",
+          "text": "A degraded connection returning empty content used to end the turn. It is now retried automatically, so you do not have to resend.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "compaction",
+          "emoji": "📦",
+          "title": "Earlier context stops vanishing mid-conversation",
+          "text": "Models with a smaller context window used to compact long before their real limit, so things you had said earlier quietly disappeared. The real window is used now, and compaction no longer stops a running goal as if you had interrupted it.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "permission-mode",
+          "emoji": "🔓",
+          "title": "Switching to full access mid-session works",
+          "text": "Raising the permission level to full access after a session has started used to have no effect and kept asking for each step. It now applies.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "model-mismatch",
+          "emoji": "🎯",
+          "title": "No more showing one model and using another",
+          "text": "If the model recorded on a session is no longer available, it is reconciled before sending, so the interface and the model actually running always match.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "bg-command",
+          "emoji": "🖳",
+          "title": "Background commands stop claiming they finished",
+          "text": "The launch acknowledgement from a background command or an async subtask used to be read as completion, so things looked done while still running; completion now waits for the real end. Background command rows in the sidebar can also be opened to see details and the original command.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "stream-fade",
+          "emoji": "🌊",
+          "title": "Smoother text output",
+          "text": "Text now appears at the pace it actually arrives, so a slow connection no longer makes it land in lurching batches, and the fade no longer leaves transparent gaps.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "stream-error",
+          "emoji": "🚫",
+          "title": "Interruptions report themselves honestly",
+          "text": "A stream cut off mid-answer used to raise an unrelated \"OpenAI API error\". It now says it was interrupted.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "work-timer",
+          "emoji": "⏲️",
+          "title": "\"Worked N seconds\" is accurate",
+          "text": "The task card now times from the start of the turn, so the number matches how long it actually took.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "model-picker",
+          "emoji": "🤖",
+          "title": "Two model picker fixes",
+          "text": "The thinking-level and Fast panel reopens after switching models, and a model picked inside a task carries over to your next new conversation.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "loop-guard",
+          "emoji": "🛡️",
+          "title": "Tool loops get cut off",
+          "text": "A model stuck calling the same few tools is interrupted with an explanation instead of spinning. The check uses the model each subtask is actually running, so the main task is not caught by mistake.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "chat-view",
+          "emoji": "🧭",
+          "title": "Steadier conversation view",
+          "text": "Sending follows the latest message, scrolling back to the bottom re-sticks, and deleting an earlier message keeps your position. Switching away and back no longer reloads the same page of history, and messages injected from outside no longer yank you to the bottom. The jump-to-bottom button no longer overlaps the plan bar, and step chips keep clear of the bottom navigation and the plan detail popover.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "nav-rail",
+          "emoji": "🧷",
+          "title": "Better message navigation rail",
+          "text": "You can drag to scrub through it, and the preview now shows the turn's final answer instead of its first line.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "chat-preview",
+          "emoji": "👁️",
+          "title": "Sidebar previews stay current",
+          "text": "After a turn ends, the preview on the sidebar row stays on the latest content instead of reverting to what the previous turn said.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "ask-card",
+          "emoji": "❓",
+          "title": "Answer a question card after the turn ends",
+          "text": "If the model asked you something and the turn ended before you answered, the card used to be dead. You can still answer it now, and a paused reply is no longer saved twice.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "composer",
+          "emoji": "⌨️",
+          "title": "Composer polish",
+          "text": "It clears immediately on send and no longer overlaps the bubble; drafts no longer leak between tasks when you switch quickly; toggling /plan keeps what you have already typed; and sending from the new-chat page no longer makes the box grow two lines out of nowhere.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "slash-commands",
+          "emoji": "⌘",
+          "title": "The command palette is complete",
+          "text": "/help now lists /plan and /side, the /context card starts expanded, and plugin rows no longer repeat the \"plugin\" label.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "review",
+          "emoji": "🔍",
+          "title": "A better review panel",
+          "text": "Summary mode lists every file, starts collapsed, lets you expand several at once without slowing down, and has the stage-all and revert-all controls back. Leaving and coming back remembers which view and which file you were on. Expanding a diff no longer blanks the panel, and undo is faster.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "review-history",
+          "emoji": "🕰️",
+          "title": "Historical snapshots are read-only",
+          "text": "Under a snapshot from an earlier message, commit, push, and discard are disabled with a reason, so an old snapshot cannot act on your current files.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "review-confirm",
+          "emoji": "🪟",
+          "title": "Review confirmations get their own window",
+          "text": "Approvals open in a separate window instead of hiding behind the main one. When auto-review fails and the confirmation never arrives, it is no longer reported as if you had rejected it.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "images",
+          "emoji": "🖼️",
+          "title": "Images work better",
+          "text": "Images copied from chat apps paste into the composer as file cards, and a picture you drag in is finally visible to the model — sessions running on the server never actually received images before.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "obsidian",
+          "emoji": "📎",
+          "title": "Obsidian image syntax is supported",
+          "text": "References written as ![[image]] in your notes now preview correctly.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "math",
+          "emoji": "🧮",
+          "title": "Math is no longer painted red",
+          "text": "A malformed formula used to be marked in glaring error red. It now renders as ordinary text.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "usage",
+          "emoji": "📊",
+          "title": "Clearer usage numbers",
+          "text": "The usage page adds a Today view, selected by default and shown across 24 hours; the running status bar shows current output speed; and the session shows how much of the shared subscription is left.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "automation",
+          "emoji": "🔁",
+          "title": "Scheduled tasks",
+          "text": "The project picker offers server projects; script mode hides the options it cannot use and restores the chat option; switching the source back to default actually clears it; schedule text is localized; sidebar groups start collapsed; and failure dots can be dismissed, with a run stopped by the system no longer staying red.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "theme",
+          "emoji": "🎨",
+          "title": "New color scheme",
+          "text": "Light mode moves to a warm ivory base and dark mode to a neutral near-black, with softer contrast and clearer text hierarchy.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "settings-header",
+          "emoji": "📐",
+          "title": "The settings header lines up",
+          "text": "The settings title bar is now the same height as the chat header, so the top no longer shifts as you switch between them.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "i18n",
+          "emoji": "🌏",
+          "title": "Five languages filled in",
+          "text": "Missing interface strings were completed, so switching to any supported language no longer leaves you with half-translated text.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "tools-trim",
+          "emoji": "🧰",
+          "title": "Entry points that did nothing are gone",
+          "text": "Five built-in tools that do not apply to Kwork were removed, the \"connect a provider\" prompt no longer appears, and the browser toggle lives in exactly one place, under Computer Use.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "help-assistant",
+          "emoji": "❔",
+          "title": "Help content matches reality",
+          "text": "The help assistant no longer points at features that are not there, and answers about what Kwork actually has today.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "file-locate",
+          "emoji": "📍",
+          "title": "The locate button in previews works",
+          "text": "In a remote session, the locate button on a text preview now opens the sidebar file browser instead of pointing at a path your own machine does not have.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "line-clamp",
+          "emoji": "✂️",
+          "title": "Card text clamps again",
+          "text": "Multi-line clamping works again on slide cover cards and chat search results, so long text no longer breaks the card.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "rsb-window",
+          "emoji": "🗔",
+          "title": "Steadier detached sidebar window",
+          "text": "With the sidebar detached into its own window, switching between tasks in the same project no longer rebuilds the file browser and flashes.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "device-mismatch",
+          "emoji": "🔐",
+          "title": "A device mismatch signs out only this machine",
+          "text": "When the signed-in identity does not match this machine, only the current process is signed out; your local data is left alone.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "windows",
+          "emoji": "🪟",
+          "title": "Windows stalls and crashes",
+          "text": "Folders containing Markdown files no longer stutter, main window controls no longer hug the edge, and the sidebar browser no longer locks up on certain pages. One class of intermittent crash is gone.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "about-logs",
+          "emoji": "🧾",
+          "title": "Upload logs in one click",
+          "text": "Under About in settings, crash reports and manual log upload actually work now: logs go to the server you are signed in to, and the ID you get back is all an administrator needs to pull them up. The Claude Code version also shows the build actually running on the server instead of always reading \"not ready\".",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "security",
+          "emoji": "🔒",
+          "title": "Tighter security boundaries",
+          "text": "Credentials can no longer be read around approval through .env files, symlinks, or input redirection; uncategorized commands always ask you; and model visibility and session data are isolated between accounts.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "issue-privacy",
+          "emoji": "🛟",
+          "title": "Confirm privacy before filing feedback",
+          "text": "Filing public feedback now requires ticking a privacy confirmation first, so sensitive content does not go out with the report.",
+          "contributors": ["Marcus"]
+        },
+        {
+          "id": "commit-signature",
+          "emoji": "✍️",
+          "title": "Commits no longer carry Claude's name",
+          "text": "Having it commit code no longer appends a Claude co-author line, so the history shows only you.",
+          "contributors": ["Marcus"]
+        }
+      ]
+    }
+  }
+}

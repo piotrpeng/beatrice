@@ -1,0 +1,61 @@
+# Offline/intranet rebuild path.
+# Reuses the last locally available Kwork execution image when Docker Hub is
+# unavailable, then replaces all application code and installs current Python
+# requirements from the configured pip index.
+#
+# The base image supplies the apt packages, ripgrep and fd-find included. A
+# base built before either was added still runs, but workspace search /
+# directory listing report fs_grep_unavailable / fs_tree_unavailable until the
+# base is rebuilt online.
+ARG LOCAL_BASE_IMAGE=awb-server:lab
+FROM ${LOCAL_BASE_IMAGE} AS current-base
+
+WORKDIR /opt/awb
+COPY server/requirements.txt /opt/awb/server/requirements.txt
+RUN pip install --no-cache-dir -r /opt/awb/server/requirements.txt
+COPY server/shared/awb_common /opt/awb/server/shared/awb_common
+# 沙箱包装脚本的 shebang 容不下 CRLF（内核会去找 "sh\r"），
+# 无论构建机的 git 怎么配置都在这里兜一道。
+RUN sed -i 's/\r$//' /opt/awb/server/shared/awb_common/libexec/*.sh
+COPY deploy/docker/entrypoint.sh /entrypoint.sh
+RUN sed -i 's/\r$//' /entrypoint.sh \
+    && chmod +x /entrypoint.sh \
+    && chown -R awb:awb /opt/awb
+
+FROM current-base AS control-plane
+ENV AWB_ROLE=control-plane PYTHONPATH=/opt/awb/server/shared:/opt/awb/server/control-plane
+COPY server/control-plane/awb_cp /opt/awb/server/control-plane/awb_cp
+RUN rm -rf /opt/awb/cc-mgr \
+    && rm -rf /opt/awb/codex \
+    && rm -f /usr/local/bin/claude
+EXPOSE 8788
+USER root
+ENTRYPOINT ["/entrypoint.sh"]
+
+FROM current-base AS execution-node
+ENV AWB_ROLE=execution-node PYTHONPATH=/opt/awb/server/shared:/opt/awb/server/execution-node AWB_CLAUDE_BIN=claude
+COPY server/execution-node/awb_node /opt/awb/server/execution-node/awb_node
+COPY client/packages/maker-cc-manager/dist/cc-mgr.mjs /opt/awb/cc-mgr/cc-mgr.mjs
+COPY client/packages/maker-kwork-ssh/dist/kwork-ssh.cjs /opt/awb/cc-mgr/kwork-ssh.cjs
+COPY client/packages/maker-kwork-ssh/dist/file-service.mjs /opt/awb/cc-mgr/file-service.mjs
+COPY client/packages/maker-kwork-helper/dist/kwork-helper.cjs /opt/awb/cc-mgr/kwork-helper.cjs
+COPY client/packages/maker-kwork-mcp-proxy/dist/kwork-mcp-proxy.cjs /opt/awb/cc-mgr/kwork-mcp-proxy.cjs
+COPY client/packages/maker-kwork-memory/dist/kwork-memory.cjs /opt/awb/cc-mgr/kwork-memory.cjs
+# 同 Dockerfile：COPY 会带进构建机的 mode，而这批 bundle 由 operator 身份读取
+# （非属主、不在 awb 组），0640 会让 cc-mgr daemon 启动即 EACCES。构建期归一化，
+# 不依赖构建机的文件权限。
+# 服务端代码也要人人可读：读写用户目录的 RPC 在线程里换成用户身份执行，期间按需 import 的模块
+# 由这个身份去读；0640 / 0770 会让 import 报 ModuleNotFoundError。代码里没有秘密，沙箱里也看不到这棵树。
+RUN chmod -R a+rX /opt/awb/server \
+    && chmod 0755 /opt/awb/cc-mgr \
+    && chmod 0644 /opt/awb/cc-mgr/* \
+    && node /opt/awb/cc-mgr/cc-mgr.mjs --version \
+    && node /opt/awb/cc-mgr/kwork-ssh.cjs --version \
+    && node /opt/awb/cc-mgr/file-service.mjs --version \
+    && node /opt/awb/cc-mgr/kwork-helper.cjs --version \
+    && node /opt/awb/cc-mgr/kwork-mcp-proxy.cjs --version \
+    && node --no-warnings /opt/awb/cc-mgr/kwork-memory.cjs --version \
+    && chown -R awb:awb /opt/awb/cc-mgr
+EXPOSE 8788
+USER root
+ENTRYPOINT ["/entrypoint.sh"]

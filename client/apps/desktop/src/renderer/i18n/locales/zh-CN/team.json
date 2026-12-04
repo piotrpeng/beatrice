@@ -1,0 +1,170 @@
+{
+  "switcher": {
+    "pinSpace": "固定{{name}}",
+    "unpinSpace": "取消固定{{name}}",
+    "label": "切换模式",
+    "solo": "个人",
+    "team": "团队",
+    "spaces": "团队空间",
+    "createSpace": "新建团队空间",
+    "unreadInSpace": "{{name}} {{count}} 条未读"
+  },
+  "nav": {
+    "ariaLabel": "团队导航",
+    "inbox": "收件箱",
+    "myIssues": "我的任务",
+    "chat": "对话",
+    "goals": "目标",
+    "issues": "任务",
+    "projects": "项目",
+    "autopilots": "自动化",
+    "employees": "数字员工",
+    "squads": "小队",
+    "skills": "Skills",
+    "usage": "用量",
+    "settings": "设置",
+    "unpin": "取消置顶",
+    "unread": "未读",
+    "showMorePins": "再显示 {{count}} 项…",
+    "showFewerPins": "收起",
+    "groups": {
+      "work": "工作",
+      "aiTeam": "AI 团队",
+      "pinned": "置顶"
+    }
+  },
+  "settings": {
+    "general": "空间信息",
+    "members": "成员",
+    "templates": "团队模板",
+    "labels": "标签",
+    "properties": "属性",
+    "workflows": "状态与工作流",
+    "quick-actions": "快捷操作",
+    "wakeups": "唤醒",
+    "notifications": "通知",
+    "code": "代码",
+    "mcp": "MCP 服务器",
+    "groups": {
+      "workspace": "团队空间",
+      "issues": "任务与工作流",
+      "personal": "个人",
+      "connections": "连接"
+    },
+    "resizeAside": "拖动调整右栏宽度，双击还原",
+    "preferences": "偏好设置",
+    "search": "搜索设置",
+    "searchClear": "清除搜索",
+    "searchEmpty": "没有匹配的设置",
+    "searchResults": "{{count}} 个结果",
+    "adminOnly": "只有所有者和管理员可以修改",
+    "readOnly": {
+      "title": "你只能查看此页",
+      "description": "只有所有者和管理员可以修改这些设置。",
+      "contact": "只有所有者和管理员可以修改这些设置。如需修改，请联系 {{names}}。",
+      "separator": "、"
+    },
+    "scope": {
+      "account": "账号",
+      "device": "仅这台电脑",
+      "space": "团队空间「{{name}}」"
+    },
+    "saveState": {
+      "saving": "保存中…",
+      "saved": "已保存",
+      "error": "保存失败"
+    },
+    "run": {
+      "title": "运行"
+    },
+    "channels": "消息渠道"
+  },
+  "search": {
+    "trigger": "搜索",
+    "placeholder": "搜索，或输入要做的事…",
+    "empty": "没有找到结果",
+    "failed": "搜索失败，请稍后再试",
+    "groups": {
+      "views": "视图",
+      "new": "新建",
+      "pages": "页面",
+      "commands": "命令",
+      "members": "成员",
+      "spaces": "团队空间",
+      "projects": "项目",
+      "issues": "任务",
+      "cancelled": "已取消",
+      "recent": "最近",
+      "employees": "数字员工",
+      "squads": "小队",
+      "autopilots": "自动化"
+    },
+    "builtinViews": {
+      "all_issues": "全部任务",
+      "my_work": "我的工作",
+      "working": "执行中",
+      "subscribed": "已订阅",
+      "snoozed": "已延后"
+    },
+    "commands": {
+      "newIssue": "新建任务",
+      "newProject": "新建项目",
+      "copyIdentifier": "复制编号（{{identifier}}）",
+      "foldAllComments": "收起全部评论",
+      "unfoldAllComments": "展开全部评论",
+      "light": "切换到浅色主题",
+      "dark": "切换到深色主题",
+      "system": "跟随系统主题",
+      "currentTheme": "当前主题",
+      "copyLink": "复制任务链接",
+      "chat": "和数字员工对话",
+      "askEmployee": "和数字员工私聊这个任务"
+    },
+    "copied": "已复制 {{identifier}}",
+    "linkCopied": "已复制任务链接，粘贴到评论或描述里会变成任务卡片",
+    "typeToFindIssue": "输入关键词查找任务",
+    "typeToFindPeople": "输入关键词查找成员和数字员工",
+    "types": {
+      "issue": "任务",
+      "project": "项目",
+      "employee": "数字员工",
+      "autopilot": "自动化"
+    },
+    "footer": {
+      "navigate": "选择",
+      "select": "执行",
+      "openInWindow": "在新窗口打开",
+      "commands": "命令",
+      "issues": "任务",
+      "people": "人和数字员工"
+    }
+  },
+  "list": {
+    "filter": "筛选",
+    "filterCount_other": "{{count}} 项筛选",
+    "clearFilters": "清除筛选",
+    "display": "显示",
+    "sortBy": "排序",
+    "direction": "排序方向",
+    "asc": "升序",
+    "desc": "降序",
+    "columns": "列",
+    "selected_other": "已选 {{count}} 项",
+    "clearSelection": "取消选择",
+    "selectAll": "全选",
+    "select": "选中 {{name}}",
+    "resultCount": "{{shown}} / {{total}}",
+    "resultTitle": "当前结果 / 全部",
+    "view": "视图",
+    "viewTable": "表格",
+    "viewCards": "卡片",
+    "clearSearch": "清除搜索",
+    "clearFiltersAndSearch": "清除筛选和搜索"
+  },
+  "state": {
+    "loading": "加载中",
+    "loadFailed": "加载失败",
+    "retry": "重试",
+    "error": "加载失败"
+  }
+}

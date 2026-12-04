@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "contentByLocale": {
+    "zh-CN": {
+      "intro": "本次更新补齐历史对话、置顶和个人设置的升级迁移。请用原服务器和账号打开，在本机确认后恢复旧设置。配合 Kwork 2.0.0 服务端使用。",
+      "topics": [
+        {"id":"history-without-active-model","category":"fix","title":"恢复已核验的历史对话时，即使当前引擎没有可用模型也能迁回"},
+        {"id":"restore-pinned-state","category":"fix","title":"保留可核验会话的置顶状态及已有置顶顺序"},
+        {"id":"restore-local-preferences","category":"fix","title":"本机确认后恢复自定义提示词、已有个人偏好和自定义工具设置，保留升级后保存的设置"}
+      ]
+    },
+    "en": {
+      "intro": "This update restores eligible conversation history, pins, and personal settings. Open the app with the original server and account, then confirm the settings restore on this device. Use with Kwork Server 2.0.0.",
+      "topics": [
+        {"id":"history-without-active-model","category":"fix","title":"Restore verified conversation history even if the engine has no model currently available"},
+        {"id":"restore-pinned-state","category":"fix","title":"Preserve pins for verified conversations and keep the saved pin order"},
+        {"id":"restore-local-preferences","category":"fix","title":"Restore custom prompts, saved personal preferences, and custom tool settings after confirmation while keeping settings saved since the upgrade"}
+      ]
+    }
+  }
+}

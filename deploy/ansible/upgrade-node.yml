@@ -1,0 +1,188 @@
+# 把选中的 Execution Node 升级到指定版本。由执行器（AWB_ROLE=node-upgrader）调用，
+# 不手工跑；inventory 写法见 inventory.example.ini。
+#
+# 顺序与生产升级规程一致：所有目标先装好镜像，再全部停服（可选备份），再全部起新版。
+# 任一台在停服前出错，整批中止、谁都不停；起新版失败的那台自动换回旧镜像。
+#
+# 执行器传入：version、image_tar（执行器本地、已验签的镜像包）、image_sha256。
+- name: 升级 Execution Node
+  hosts: all
+  gather_facts: false
+  any_errors_fatal: true
+  vars:
+    image: "kwork-execution-node:{{ version }}"
+    image_dir: "{{ node_image_dir | default('/var/lib/kwork/node-images') }}"
+    remote_tar: "{{ image_dir }}/kwork-execution-node-{{ version }}.tar"
+  tasks:
+    - name: 准备镜像包目录
+      ansible.builtin.file:
+        path: "{{ image_dir }}"
+        state: directory
+        mode: "0700"
+
+    - name: 分发镜像包
+      ansible.builtin.copy:
+        src: "{{ image_tar }}"
+        dest: "{{ remote_tar }}"
+        mode: "0600"
+
+    - name: 核对镜像包哈希
+      ansible.builtin.stat:
+        path: "{{ remote_tar }}"
+        checksum_algorithm: sha256
+      register: tar_stat
+
+    - ansible.builtin.assert:
+        that: tar_stat.stat.checksum == image_sha256
+        fail_msg: 节点上的镜像包与签名哈希不一致
+
+    - name: 导入镜像
+      ansible.builtin.command: docker load -i {{ remote_tar }}
+      register: loaded
+      changed_when: true
+
+    - ansible.builtin.assert:
+        that: '("Loaded image: " ~ image) in loaded.stdout'
+        fail_msg: 镜像包里不是 {{ image }}
+
+    - name: 将旧节点的 MySQL CA 迁到持久目录
+      vars:
+        legacy_ca: /run/secrets/mysql-ca.pem
+        legacy_mount: "-v {{ legacy_ca }}:{{ legacy_ca }}:ro"
+        persistent_ca_dir: /etc/kwork/node-cas
+        persistent_ca: "{{ persistent_ca_dir }}/{{ node_container }}.pem"
+      when: (' ' ~ legacy_mount ~ ' ') in (' ' ~ node_run_args ~ ' ')
+      block:
+        - ansible.builtin.assert:
+            that: node_container is match('^[A-Za-z0-9][A-Za-z0-9_.-]*$')
+            fail_msg: 无法为此容器名生成持久 CA 路径
+
+        - ansible.builtin.file:
+            path: "{{ persistent_ca_dir }}"
+            state: directory
+            owner: root
+            group: root
+            mode: "0700"
+
+        - ansible.builtin.stat:
+            path: "{{ persistent_ca }}"
+          register: saved_ca
+
+        - name: 首次升级时复制当前 CA
+          when: not saved_ca.stat.exists
+          block:
+            - ansible.builtin.stat:
+                path: "{{ legacy_ca }}"
+              register: source_ca
+            - ansible.builtin.assert:
+                that:
+                  - source_ca.stat.isreg | default(false)
+                  - source_ca.stat.size | default(0) > 0
+                fail_msg: 旧节点缺少可迁移的 MySQL CA，恢复 CA 文件后再升级
+            - ansible.builtin.copy:
+                src: "{{ legacy_ca }}"
+                dest: "{{ persistent_ca }}"
+                remote_src: true
+                force: false
+                owner: root
+                group: root
+                mode: "0644"
+
+        - ansible.builtin.stat:
+            path: "{{ persistent_ca }}"
+          register: installed_ca
+
+        - ansible.builtin.assert:
+            that:
+              - installed_ca.stat.isreg | default(false)
+              - installed_ca.stat.size | default(0) > 0
+            fail_msg: MySQL CA 持久文件不可用，检查后再升级
+
+        - name: 为新版和回滚容器使用持久 CA
+          ansible.builtin.set_fact:
+            node_upgrade_run_args: >-
+              {{ (' ' ~ node_run_args ~ ' ') | replace(' ' ~ legacy_mount ~ ' ',
+                 ' --mount type=bind,src=' ~ persistent_ca ~ ',dst=' ~ legacy_ca ~ ',readonly ') | trim }}
+
+    - name: 记下当前镜像 ID（回滚用）
+      ansible.builtin.command: docker inspect --format {% raw %}'{{.Image}}'{% endraw %} {{ node_container }}
+      register: old_image
+      changed_when: false
+
+    - name: 停服、换镜像
+      block:
+        - name: 停止节点容器
+          ansible.builtin.command: docker stop -t 60 {{ node_container }}
+
+        - name: 备份 /data
+          when: node_backup_dir is defined
+          ansible.builtin.command: >-
+            docker run --rm --entrypoint tar --volumes-from {{ node_container }}
+            -v {{ node_backup_dir }}:/backup {{ old_image.stdout }}
+            -czf /backup/{{ node_container }}-{{ lookup('pipe', 'date +%Y%m%d%H%M%S') }}.tar.gz -C /data .
+
+        - name: 删除旧容器
+          ansible.builtin.command: docker rm {{ node_container }}
+
+        - name: 用新镜像起容器
+          ansible.builtin.shell: docker run -d --name {{ node_container }} --init {{ node_upgrade_run_args | default(node_run_args) }} {{ image }}
+
+        - name: 等节点就绪
+          ansible.builtin.command: docker exec {{ node_container }} curl -fsS http://127.0.0.1:8788/ready
+          register: ready
+          until: ready.rc == 0
+          retries: "{{ node_ready_retries | default(60) }}"
+          delay: "{{ node_ready_delay | default(5) }}"
+          changed_when: false
+      rescue:
+        # 回滚目标必须是**镜像 ID**，不能是 tag：如果这次升级的版本号复用了旧 tag，
+        # 或者 docker load 把同名 tag 指到了新镜像，按 tag 回滚等于又起了新镜像。
+        - name: 回滚到旧镜像
+          ansible.builtin.shell: >-
+            docker rm -f {{ node_container }};
+            docker run -d --name {{ node_container }} --init {{ node_upgrade_run_args | default(node_run_args) }} {{ old_image.stdout }}
+
+        - name: 等回滚后的节点就绪
+          ansible.builtin.command: docker exec {{ node_container }} curl -fsS http://127.0.0.1:8788/ready
+          register: rollback_ready
+          until: rollback_ready.rc == 0
+          retries: "{{ node_rollback_ready_retries | default(24) }}"
+          delay: "{{ node_ready_delay | default(5) }}"
+          changed_when: false
+          failed_when: false
+
+        - name: 检查回滚容器状态
+          ansible.builtin.command: docker inspect --format {% raw %}'{{.State.Status}}'{% endraw %} {{ node_container }}
+          register: rollback_state
+          changed_when: false
+          failed_when: false
+
+        # 旧镜像不一定起得来：这一版可能已经 ALTER 过库结构，旧代码启动即退出。
+        # 那种情况下「已回滚」是假的——节点其实已经停了，必须如实报出来。
+        - name: 回滚结果
+          ansible.builtin.fail:
+            msg: >-
+              {%- if rollback_ready.rc | default(1) == 0 -%}
+              {{ node_container }} 升级到 {{ version }} 失败，已回滚到镜像 {{ old_image.stdout }}
+              {%- else -%}
+              {{ node_container }} 升级到 {{ version }} 失败；旧镜像 {{ old_image.stdout }}
+              无法启动（状态 {{ rollback_state.stdout | default('unknown') }}），节点已停。
+              多半是本版已升级数据库结构、旧镜像不兼容：请修复新镜像后重跑升级，
+              或按部署手册手工恢复节点；不要反复重试回滚。
+              {%- endif -%}
+
+    - name: 清理其他版本的镜像包
+      ansible.builtin.shell: find {{ image_dir }} -name '*.tar' ! -name 'kwork-execution-node-{{ version }}.tar' -delete
+      changed_when: false
+
+    # 只留当前版和上一版（回滚用）；还有容器在用的镜像（含停着的）一律不动
+    - name: 清理其他版本的节点镜像
+      ansible.builtin.shell: |
+        new=$(docker image inspect --format {% raw %}'{{.Id}}'{% endraw %} {{ image }})
+        used=$(docker ps -aq | xargs -r docker inspect --format {% raw %}'{{.Image}}'{% endraw %})
+        for id in $(docker images --no-trunc --format {% raw %}'{{.ID}}'{% endraw %} kwork-execution-node | sort -u); do
+          [ "$id" = "$new" ] || [ "$id" = "{{ old_image.stdout }}" ] && continue
+          printf '%s\n' "$used" | grep -qx "$id" && continue
+          docker image rm -f "$id" >/dev/null 2>&1 || true
+        done
+      changed_when: false
